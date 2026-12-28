@@ -1,2 +1,33 @@
-# SmartBiz-AI
-SmartBiz AI is an all-in-one AI-powered business assistant that helps entrepreneurs and small businesses create professional content, manage customers, generate invoices, develop business plans and grow their businesses. Available worldwide in English and French.
+SmartBiz AI
+
+Your Business, Smarter with AI.
+
+SmartBiz AI is an international AI-powered business assistant.
+
+Features
+
+- AI Writer
+- AI Marketing
+- AI Business Plan
+- AI Invoice
+- AI Translator
+- AI Assistant
+
+Languages
+
+- English
+- French
+
+Subscription Plans
+
+- Free
+- Starter
+- Pro
+- Business
+
+Technology
+
+- Next.js
+- React
+- Supabase
+- OpenAI API
