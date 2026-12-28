@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBiz AI - Create Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>SmartBiz AI</h1>
+    <a href="index.html">Home</a>
+</header>
+
+<main class="admin-container">
+    <section class="admin-card">
+        <h2>Create Your Account</h2>
+        <p>Join SmartBiz AI today.</p>
+
+        <input type="text" id="name" placeholder="Full name">
+        <input type="email" id="email" placeholder="Email address">
+        <input type="password" id="password" placeholder="Create password">
+
+        <button onclick="registerUser()">Create Account</button>
+
+        <p id="message"></p>
+
+        <p>Already have an account? <a href="login.html">Sign in</a></p>
+    </section>
+</main>
+
+<script>
+function registerUser() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    if (!name || !email || !password) {
+        message.textContent = "Please fill in all fields.";
+        return;
+    }
+
+    if (password.length < 8) {
+        message.textContent = "Password must contain at least 8 characters.";
+        return;
+    }
+
+    // Temporary demonstration only. This does not create a secure account.
+    localStorage.setItem("smartbiz_name", name);
+    localStorage.setItem("smartbiz_email", email);
+
+    message.textContent = "Demo registration successful!";
+    setTimeout(() => {
+        window.location.href = "dashboard.html";
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
