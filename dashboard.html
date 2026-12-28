@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBiz AI - Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.dashboard {
+    padding: 30px 7%;
+}
+.welcome {
+    background: #071a36;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+.tool {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #ddd;
+}
+.tool button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SmartBiz <span>AI</span></div>
+<nav>
+<a href="index.html">Home</a>
+<button onclick="logout()">Logout</button>
+</nav>
+</header>
+
+<main class="dashboard">
+
+<div class="welcome">
+<h1>Welcome to SmartBiz AI!</h1>
+<p>Your business assistant is ready.</p>
+</div>
+
+<h2>AI Business Tools</h2>
+
+<div class="tool-grid">
+
+<div class="tool">
+<h3>AI Writer</h3>
+<p>Create professional texts.</p>
+<button onclick="aiAssistant()">Open Tool</button>
+</div>
+
+<div class="tool">
+<h3>AI Marketing</h3>
+<p>Create advertising campaigns.</p>
+<button onclick="aiAssistant()">Open Tool</button>
+</div>
+
+<div class="tool">
+<h3>AI Business Plan</h3>
+<p>Build your business plan.</p>
+<button onclick="aiAssistant()">Open Tool</button>
+</div>
+
+<div class="tool">
+<h3>AI Invoice</h3>
+<p>Create professional invoices.</p>
+<button onclick="aiAssistant()">Open Tool</button>
+</div>
+
+<div class="tool">
+<h3>AI Translator</h3>
+<p>Translate business documents.</p>
+<button onclick="aiAssistant()">Open Tool</button>
+</div>
+
+<div class="tool">
+<h3>AI Assistant</h3>
+<p>Ask questions about your business.</p>
+<button onclick="aiAssistant()">Open Tool</button>
+</div>
+
+</
