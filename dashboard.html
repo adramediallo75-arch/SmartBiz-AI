@@ -1,9 +1,13 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SmartBiz AI - Dashboard</title>
-<link rel="stylesheet" href="style.css"><style>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
 .dashboard {
     padding: 30px 7%;
 }
@@ -30,7 +34,9 @@
     box-shadow: 0 4px 12px #ddd;
 }
 
-.tool button {
+.tool button,
+.tool a {
+    display: inline-block;
     background: #2563eb;
     color: white;
     border: none;
@@ -38,6 +44,7 @@
     border-radius: 6px;
     margin-top: 15px;
     cursor: pointer;
+    text-decoration: none;
 }
 
 .logout-btn {
@@ -48,68 +55,39 @@
     border-radius: 6px;
     cursor: pointer;
 }
+</style>
+</head>
 
-</style></head><body><header>
-    <div class="logo">SmartBiz <span>AI</span></div><nav>
-    <a href="index.html">Home</a>
-    <button class="logout-btn" onclick="logout()">Logout</button>
-</nav>
+<body>
 
-</header><main class="dashboard"><div class="welcome">
-    <h1>Welcome to SmartBiz AI!</h1>
-    <p>Hello, <strong id="userName">Entrepreneur</strong>!</p>
-    <p>Your business assistant is ready.</p>
-</div>
+<header>
+    <div class="logo">SmartBiz <span>AI</span></div>
 
-<h2>AI Business Tools</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </nav>
+</header>
 
-<div class="tool-grid">
+<main class="dashboard">
 
-    <div class="tool">
-        <h3>✍️ AI Writer</h3>
-        <p>Create professional texts for your business.</p>
-        <button onclick="openTool('AI Writer')">Open Tool</button>
+    <div class="welcome">
+        <h1>Welcome to SmartBiz AI!</h1>
+        <p>Hello, <strong id="userName">Entrepreneur</strong>!</p>
+        <p>Your business assistant is ready.</p>
     </div>
 
-    <div class="tool">
-        <h3>📢 AI Marketing</h3>
-        <p>Create advertising campaigns.</p>
-        <button onclick="openTool('AI Marketing')">Open Tool</button>
-    </div>
+    <h2>AI Business Tools</h2>
 
-    <div class="tool">
-        <h3>📊 AI Business Plan</h3>
-        <p>Build your business plan.</p>
-        <button onclick="openTool('AI Business Plan')">Open Tool</button>
-    </div>
+    <div class="tool-grid">
 
-    <div class="tool">
-        <h3>🧾 AI Invoice</h3>
-        <p>Create professional invoices.</p>
-        <button onclick="openTool('AI Invoice')">Open Tool</button>
-    </div>
+        <div class="tool">
+            <h3>✍️ AI Writer</h3>
+            <p>Create professional texts for your business.</p>
+            <a href="writer.html">Open Tool</a>
+        </div>
 
-    <div class="tool">
-        <h3>🌍 AI Translator</h3>
-        <p>Translate business documents.</p>
-        <button onclick="openTool('AI Translator')">Open Tool</button>
-    </div>
-
-    <div class="tool">
-        <h3>🤖 AI Assistant</h3>
-        <p>Ask questions about your business.</p>
-        <button onclick="openTool('AI Assistant')">Open Tool</button>
-    </div>
-
-</div>
-
-</main><script src="script.js"></script><script>
-document.getElementById("userName").textContent =
-    localStorage.getItem("smartbiz_name") || "Entrepreneur";
-
-function openTool(toolName) {
-    alert(toolName + " is currently a demonstration. AI integration is coming soon.");
-}
-
-</script></body>
-</html>
+        <div class="tool">
+            <h3>📢 AI Marketing</h3>
+            <p>Create advertising campaigns.</p>
+            <button onclick="openTool('AI
