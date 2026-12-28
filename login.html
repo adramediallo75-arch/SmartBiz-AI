@@ -1,50 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartBiz AI - Login</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-<header>
+<body><header>
     <h1>SmartBiz AI</h1>
     <a href="index.html">Home</a>
-</header>
-
-<main class="admin-container">
+</header><main class="admin-container">
     <section class="admin-card">
         <h2>Welcome Back</h2>
-        <p>Sign in to your SmartBiz AI account.</p>
+        <p>Sign in to your SmartBiz AI account.</p>    <input type="email" id="email" placeholder="Email address">
+    <input type="password" id="password" placeholder="Password">
 
-        <input type="email" id="email" placeholder="Email address">
-        <input type="password" id="password" placeholder="Password">
+    <button onclick="loginUser()">Sign In</button>
 
-        <button onclick="loginUser()">Sign In</button>
+    <p id="message"></p>
 
-        <p id="message"></p>
+    <p>Don't have an account? <a href="register.html">Create account</a></p>
+</section>
 
-        <p>Don't have an account? <a href="register.html">Create account</a></p>
-    </section>
-</main>
-
-<script>
-function loginUser() {
-    const email = document.getElementById("email").value;
+</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
+async function loginUser() {
+    const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
     const message = document.getElementById("message");
 
-    if (email === "" || password === "") {
+    if (!email || !password) {
         message.textContent = "Please fill in all fields.";
         return;
     }
 
-    // Temporary demonstration only: no real account verification.
-    localStorage.setItem("smartbiz_email", email);
+    message.textContent = "Signing in...";
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    localStorage.setItem(
+        "smartbiz_name",
+        data.user.user_metadata.full_name || ""
+    );
+
+    localStorage.setItem("smartbiz_email", data.user.email);
+
+    message.textContent = "Login successful!";
+
     window.location.href = "dashboard.html";
 }
-</script>
-
-</body>
+</script></body>
 </html>
