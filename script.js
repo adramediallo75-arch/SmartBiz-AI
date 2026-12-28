@@ -1,55 +1,77 @@
-// SmartBiz AI - Main JavaScript
+// SMARTBIZ AI - MAIN JAVASCRIPT
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    console.log("SmartBiz AI is ready!");
+console.log("SmartBiz AI is ready!");
 
-    // Language selection
-    function changeLanguage(language) {
-        localStorage.setItem("smartbiz_language", language);
-        alert("Language changed to " + language);
+// LANGUAGE
+function changeLanguage(language) {
+    localStorage.setItem("smartbiz_language", language);
+    alert("Language preference saved: " + language);
+}
+
+// WELCOME USER
+function welcomeUser() {
+    const user = localStorage.getItem("smartbiz_name");
+    const email = localStorage.getItem("smartbiz_email");
+
+    if (user || email) {
+        console.log("Welcome to SmartBiz AI!");
+    }
+}
+
+// LOGIN
+function login() {
+    window.location.href = "login.html";
+}
+
+// LOGOUT
+function logout() {
+    localStorage.removeItem("smartbiz_name");
+    localStorage.removeItem("smartbiz_email");
+    localStorage.removeItem("smartbiz_user");
+
+    alert("You have logged out.");
+    window.location.href = "index.html";
+}
+
+// AI ASSISTANT DEMO
+function aiAssistant() {
+    const question = prompt("What do you need help with?");
+
+    if (question && question.trim() !== "") {
+        alert("Your request has been received. Real AI integration is coming soon!");
+    }
+}
+
+// OPEN AI TOOLS
+function openTool(toolName) {
+
+    const tools = [
+        "AI Writer",
+        "AI Marketing",
+        "AI Business Plan",
+        "AI Invoice",
+        "AI Translator",
+        "AI Assistant"
+    ];
+
+    if (!tools.includes(toolName)) {
+        alert("Unknown tool.");
+        return;
     }
 
-    // Welcome message
-    function welcomeUser() {
-        const user = localStorage.getItem("smartbiz_user");
+    alert(toolName + " is ready for future AI integration.");
+}
 
-        if (user) {
-            console.log("Welcome back, " + user);
-        }
-    }
+// REGISTER FUNCTIONS
+window.changeLanguage = changeLanguage;
+window.welcomeUser = welcomeUser;
+window.login = login;
+window.logout = logout;
+window.aiAssistant = aiAssistant;
+window.openTool = openTool;
 
-    // Demo login
-    function login() {
-        const email = prompt("Enter your email:");
-
-        if (email) {
-            localStorage.setItem("smartbiz_user", email);
-            alert("Welcome to SmartBiz AI!");
-        }
-    }
-
-    // Logout
-    function logout() {
-        localStorage.removeItem("smartbiz_user");
-        alert("You have logged out.");
-    }
-
-    // AI demo
-    function aiAssistant() {
-        const question = prompt("What do you need help with?");
-
-        if (question) {
-            alert("Your request has been received. AI integration coming soon!");
-        }
-    }
-
-    // Make functions available
-    window.changeLanguage = changeLanguage;
-    window.login = login;
-    window.logout = logout;
-    window.aiAssistant = aiAssistant;
-
-    welcomeUser();
+welcomeUser();
 
 });
