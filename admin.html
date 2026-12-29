@@ -1,88 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartBiz AI - Admin</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .admin-container {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-        .admin-card {
-            background: #172554;
-            padding: 25px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-        }
-        .admin-card input, .admin-card textarea {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border-radius: 6px;
-            border: none;
-            box-sizing: border-box;
-        }
-        .admin-card button {
-            padding: 12px 20px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SmartBiz AI - Administration</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#f3f6fc;
+ font-family:Arial,sans-serif;
+ color:#172033;
+}
+
+.admin-header{
+ background:#10234b;
+ color:white;
+ padding:20px;
+}
+
+.admin-header a{
+ color:white;
+ text-decoration:none;
+}
+
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:20px;
+}
+
+.warning{
+ background:#fff4d6;
+ color:#795400;
+ padding:15px;
+ border-radius:8px;
+ margin-bottom:20px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:15px;
+}
+
+.card{
+ background:white;
+ padding:22px;
+ border-radius:12px;
+ box-shadow:0 3px 12px #0000000d;
+ margin-bottom:20px;
+}
+
+.stat{
+ font-size:30px;
+ font-weight:bold;
+ color:#1769e0;
+ margin:10px 0;
+}
+
+.card h3{
+ margin-top:0;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+}
+
+td,th{
+ padding:12px;
+ border-bottom:1px solid #e5e9f0;
+ text-align:left;
+}
+
+button{
+ background:#1769e0;
+ color:white;
+ border:0;
+ border-radius:7px;
+ padding:12px 17px;
+ font-weight:bold;
+}
+
+button:disabled{
+ background:#9aa8bd;
+ cursor:not-allowed;
+}
+
+footer{
+ text-align:center;
+ padding:25px;
+ color:#667085;
+}
+
+@media(max-width:600px){
+ .container{padding:12px}
+ .card{padding:15px}
+}
+</style>
 </head>
+
 <body>
 
-<header>
-    <h1>SmartBiz AI – Admin Panel</h1>
-    <a href="index.html">Back to Home</a>
+<header class="admin-header">
+ <h2>SMARTBIZ AI</h2>
+ <p>Administration Dashboard</p>
+ <a href="dashboard.html">← Back to Dashboard</a>
 </header>
 
-<main class="admin-container">
-    <section class="admin-card">
-        <h2>Administrator Login</h2>
-        <input type="password" id="adminPassword" placeholder="Admin password">
-        <button onclick="adminLogin()">Login</button>
-        <p id="loginMessage"></p>
-    </section>
+<main class="container">
 
-    <section class="admin-card" id="adminPanel" style="display:none;">
-        <h2>Dashboard Management</h2>
-        <p>Welcome to the SmartBiz AI administration area.</p>
+<div class="warning">
+ <strong>Demonstration mode</strong><br>
+ This page is a visual administration prototype.
+ Statistics are examples. No real user management or administrative permissions are active.
+</div>
 
-        <h3>Project information</h3>
-        <p>Manage your website content and future services here.</p>
+<h1>Administration Overview</h1>
 
-        <button onclick="adminLogout()">Logout</button>
-    </section>
+<p>Welcome to the SmartBiz AI administration interface.</p>
+
+<div class="grid">
+
+ <div class="card">
+  <h3>Total Users</h3>
+  <div class="stat">--</div>
+  <p>Database connection not configured.</p>
+ </div>
+
+ <div class="card">
+  <h3>AI Tools</h3>
+  <div class="stat">6</div>
+  <p>Tools planned for the platform.</p>
+ </div>
+
+ <div class="card">
+  <h3>Platform Status</h3>
+  <div class="stat">Demo</div>
+  <p>Development in progress.</p>
+ </div>
+
+ <div class="card">
+  <h3>Languages</h3>
+  <div class="stat">2</div>
+  <p>English and French.</p>
+ </div>
+
+</div>
+
+<div class="card">
+
+ <h2>Platform Management</h2>
+
+ <table>
+  <tr>
+   <th>Service</th>
+   <th>Status</th>
+  </tr>
+
+  <tr>
+   <td>AI Writer</td>
+   <td>Demo</td>
+  </tr>
+
+  <tr>
+   <td>AI Marketing</td>
+   <td>Demo</td>
+  </tr>
+
+  <tr>
+   <td>Business Plan</td>
+   <td>Demo</td>
+  </tr>
+
+  <tr>
+   <td>AI Invoice</td>
+   <td>Demo</td>
+  </tr>
+
+  <tr>
+   <td>AI Translator</td>
+   <td>Demo</td>
+  </tr>
+
+  <tr>
+   <td>AI Assistant</td>
+   <td>Demo</td>
+  </tr>
+
+ </table>
+
+</div>
+
+<div class="card">
+
+ <h2>Administration Features</h2>
+
+ <p>These features are planned for a future secure version.</p>
+
+ <ul>
+  <li>User account management</li>
+  <li>Platform activity monitoring</li>
+  <li>AI service configuration</li>
+  <li>Subscription management</li>
+  <li>Platform settings</li>
+  <li>Reports and statistics</li>
+ </ul>
+
+ <button disabled>Management coming soon</button>
+
+</div>
+
+<footer>
+ SmartBiz AI - Your Business, Smarter with AI.
+</footer>
+
 </main>
-
-<script>
-    // DEMO ONLY: this password is visible in the page source.
-    // Do not use this as real security.
-    const ADMIN_PASSWORD = "const ADMIN_PASSWORD = "DIALLO04";   ";
-
-    function adminLogin() {
-        const password = document.getElementById("adminPassword").value;
-
-        if (password === ADMIN_PASSWORD) {
-            document.getElementById("adminPanel").style.display = "block";
-            document.getElementById("loginMessage").textContent = "Login successful!";
-            document.getElementById("adminPassword").value = "";
-        } else {
-            document.getElementById("loginMessage").textContent = "Incorrect password.";
-        }
-    }
-
-    function adminLogout() {
-        document.getElementById("adminPanel").style.display = "none";
-        document.getElementById("loginMessage").textContent = "Logged out.";
-    }
-</script>
 
 </body>
 </html>
