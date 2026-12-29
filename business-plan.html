@@ -1,22 +1,31 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!DOCTYPE html><html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Business Plan - SmartBiz AI</title>
-<link rel="stylesheet" href="style.css">
-<style>
+<link rel="stylesheet" href="style.css"><style>
 body {
     font-family: Arial, sans-serif;
     background: #f4f6fb;
     margin: 0;
     color: #172033;
 }
+
+#app {
+    display: none;
+}
+
+#loading {
+    text-align: center;
+    padding: 60px 20px;
+}
+
 .container {
     max-width: 900px;
     margin: 25px auto;
     padding: 20px;
 }
+
 .header {
     background: #10234b;
     color: white;
@@ -24,7 +33,12 @@ body {
     border-radius: 10px;
     margin-bottom: 20px;
 }
-.header a { color: white; text-decoration: none; }
+
+.header a {
+    color: white;
+    text-decoration: none;
+}
+
 .card {
     background: white;
     padding: 22px;
@@ -32,11 +46,13 @@ body {
     margin-bottom: 20px;
     box-shadow: 0 2px 10px #00000010;
 }
+
 label {
     display: block;
     font-weight: bold;
     margin-top: 14px;
 }
+
 input, textarea, select {
     width: 100%;
     box-sizing: border-box;
@@ -46,7 +62,11 @@ input, textarea, select {
     border-radius: 7px;
     font-size: 15px;
 }
-textarea { min-height: 85px; }
+
+textarea {
+    min-height: 85px;
+}
+
 button {
     background: #1769e0;
     color: white;
@@ -57,118 +77,180 @@ button {
     cursor: pointer;
     font-weight: bold;
 }
-button:hover { background: #0d4eae; }
+
+button:hover {
+    background: #0d4eae;
+}
+
 #result {
     white-space: pre-wrap;
     line-height: 1.6;
     overflow-wrap: anywhere;
 }
+
 footer {
     text-align: center;
     padding: 20px;
     color: #667085;
 }
+
 @media print {
-    .no-print, .header, footer { display: none !important; }
-    body { background: white; }
-    .card { box-shadow: none; }
+    .no-print, .header, footer {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .card {
+        box-shadow: none;
+    }
 }
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-<div class="header no-print">
+</style></head><body><div id="loading">
+    <h2>Loading SmartBiz AI...</h2>
+    <p>Please wait.</p>
+</div><div id="app"><div class="container"><div class="header no-print">
     <h2>SMARTBIZ AI</h2>
     <a href="dashboard.html">← Dashboard</a>
-</div>
+</div><div class="card no-print"><h1>AI Business Plan</h1>
 
-<div class="card no-print">
-    <h1>AI Business Plan</h1>
-    <p>Create a detailed business plan for your company or project.</p>
+<p>Create a detailed business plan for your company or project.</p>
 
-    <label>Business Plan Type</label>
-    <select id="planType">
-        <option value="Simple">Simple</option>
-        <option value="Professional">Professional</option>
-        <option value="Financing">Financing</option>
-    </select>
+<label>Business Plan Type</label>
+<select id="planType">
+    <option value="Simple">Simple</option>
+    <option value="Professional">Professional</option>
+    <option value="Financing">Financing</option>
+</select>
 
-    <label>Language</label>
-    <select id="language">
-        <option value="Français">Français</option>
-        <option value="English">English</option>
-    </select>
+<label>Language</label>
+<select id="language">
+    <option value="Français">Français</option>
+    <option value="English">English</option>
+</select>
 
-    <label>Business Name</label>
-    <input id="businessName" placeholder="Company name">
+<label>Business Name</label>
+<input id="businessName" placeholder="Company name">
 
-    <label>Business Sector</label>
-    <input id="sector" placeholder="Agriculture, technology, commerce...">
+<label>Business Sector</label>
+<input id="sector" placeholder="Agriculture, technology, commerce...">
 
-    <label>Business Location</label>
-    <input id="location" placeholder="City, country">
+<label>Business Location</label>
+<input id="location" placeholder="City, country">
 
-    <label>Promoter Name</label>
-    <input id="promoter" placeholder="Promoter name">
+<label>Promoter Name</label>
+<input id="promoter" placeholder="Promoter name">
 
-    <label>Project Description</label>
-    <textarea id="description"></textarea>
+<label>Project Description</label>
+<textarea id="description"></textarea>
 
-    <label>Starting Budget (FCFA)</label>
-    <input id="budget" type="number" min="0" placeholder="0">
+<label>Starting Budget (FCFA)</label>
+<input id="budget" type="number" min="0" placeholder="0">
 
-    <label>Products or Services</label>
-    <textarea id="products"></textarea>
+<label>Products or Services</label>
+<textarea id="products"></textarea>
 
-    <label>Target Customers</label>
-    <textarea id="customers"></textarea>
+<label>Target Customers</label>
+<textarea id="customers"></textarea>
 
-    <label>Competitors</label>
-    <textarea id="competitors"></textarea>
+<label>Competitors</label>
+<textarea id="competitors"></textarea>
 
-    <label>Marketing Strategy</label>
-    <textarea id="marketing"></textarea>
+<label>Marketing Strategy</label>
+<textarea id="marketing"></textarea>
 
-    <label>Human Resources</label>
-    <textarea id="humanResources"></textarea>
+<label>Human Resources</label>
+<textarea id="humanResources"></textarea>
 
-    <label>Equipment and Materials</label>
-    <textarea id="equipment"></textarea>
+<label>Equipment and Materials</label>
+<textarea id="equipment"></textarea>
 
-    <label>Expected Monthly Sales (FCFA)</label>
-    <input id="sales" type="number" min="0" placeholder="0">
+<label>Expected Monthly Sales (FCFA)</label>
+<input id="sales" type="number" min="0" placeholder="0">
 
-    <label>Expected Monthly Expenses (FCFA)</label>
-    <input id="expenses" type="number" min="0" placeholder="0">
+<label>Expected Monthly Expenses (FCFA)</label>
+<input id="expenses" type="number" min="0" placeholder="0">
 
-    <label>Other Information</label>
-    <textarea id="other"></textarea>
+<label>Other Information</label>
+<textarea id="other"></textarea>
 
-    <button onclick="generatePlan()">Generate Business Plan</button>
-    <button onclick="window.print()">Download / Save as PDF</button>
-    <button onclick="copyPlan()">Copy Business Plan</button>
-</div>
+<button onclick="generatePlan()">Generate Business Plan</button>
 
-<div class="card">
-    <h2>Generated Business Plan</h2>
-    <div id="result">Your business plan will appear here.</div>
-</div>
+<button onclick="window.print()">Download / Save as PDF</button>
 
-</div>
+<button onclick="copyPlan()">Copy Business Plan</button>
 
-<footer>
+</div><div class="card"><h2>Generated Business Plan</h2>
+
+<div id="result">Your business plan will appear here.</div>
+
+</div></div><footer>
 SmartBiz AI - Your Business, Smarter with AI.
-</footer>
+</footer></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
 
-<script>
+const loading = document.getElementById("loading");
+const app = document.getElementById("app");
+
+async function checkUser() {
+
+    try {
+
+        if (typeof supabaseClient === "undefined") {
+            throw new Error("Supabase client unavailable");
+        }
+
+        const { data, error } =
+            await supabaseClient.auth.getSession();
+
+        if (error) throw error;
+
+        if (!data.session) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        const { data: enabled, error: toolError } =
+            await supabaseClient.rpc("check_ai_tool", {
+                p_tool_key: "business-plan"
+            });
+
+        if (toolError) throw toolError;
+
+        if (!enabled) {
+
+            loading.innerHTML = `
+                <h2>AI Business Plan temporarily unavailable</h2>
+                <p>This tool has been disabled by the administrator.</p>
+                <a href="dashboard.html">Return to Dashboard</a>
+            `;
+
+            return;
+        }
+
+        loading.style.display = "none";
+        app.style.display = "block";
+
+    } catch (error) {
+
+        console.error(error);
+
+        loading.innerHTML = `
+            <h2>Connection error</h2>
+            <p>Please refresh the page and try again.</p>
+            <a href="dashboard.html">Dashboard</a>
+        `;
+    }
+}
+
+checkUser();
+
 function value(id) {
     return document.getElementById(id).value.trim();
 }
 
 function generatePlan() {
+
     const language = value("language");
     const type = value("planType");
 
@@ -177,15 +259,19 @@ function generatePlan() {
     const location = value("location") || "Not provided";
     const promoter = value("promoter") || "Not provided";
     const description = value("description") || "Not provided";
+
     const budget = Number(value("budget")) || 0;
+
     const products = value("products") || "Not provided";
     const customers = value("customers") || "Not provided";
     const competitors = value("competitors") || "Not provided";
     const marketing = value("marketing") || "Not provided";
     const human = value("humanResources") || "Not provided";
     const equipment = value("equipment") || "Not provided";
+
     const sales = Number(value("sales")) || 0;
     const expenses = Number(value("expenses")) || 0;
+
     const other = value("other") || "Not provided";
 
     const balance = sales - expenses;
@@ -193,6 +279,7 @@ function generatePlan() {
     let output = "";
 
     if (language === "Français") {
+
         output = `
 PLAN D'AFFAIRES
 ================================
@@ -238,8 +325,11 @@ ${equipment}
 9. PLAN FINANCIER
 
 Budget initial : ${budget.toLocaleString("fr-FR")} FCFA
+
 Ventes mensuelles prévues : ${sales.toLocaleString("fr-FR")} FCFA
+
 Dépenses mensuelles prévues : ${expenses.toLocaleString("fr-FR")} FCFA
+
 Solde mensuel prévisionnel : ${balance.toLocaleString("fr-FR")} FCFA
 
 10. INFORMATIONS COMPLÉMENTAIRES
@@ -254,7 +344,9 @@ Ce projet présente une proposition d'activité qui devra être étudiée et ada
 SMARTBIZ AI
 Your Business, Smarter with AI.
 `;
+
     } else {
+
         output = `
 BUSINESS PLAN
 ================================
@@ -300,8 +392,11 @@ ${equipment}
 9. FINANCIAL PLAN
 
 Initial budget: ${budget.toLocaleString("en-US")} FCFA
+
 Expected monthly sales: ${sales.toLocaleString("en-US")} FCFA
+
 Expected monthly expenses: ${expenses.toLocaleString("en-US")} FCFA
+
 Estimated monthly balance: ${balance.toLocaleString("en-US")} FCFA
 
 10. ADDITIONAL INFORMATION
@@ -322,32 +417,25 @@ Your Business, Smarter with AI.
 }
 
 function copyPlan() {
+
     const text = document.getElementById("result").innerText;
 
     if (!text || text === "Your business plan will appear here.") {
+
         alert("Generate your business plan first.");
         return;
     }
 
     navigator.clipboard.writeText(text)
-        .then(() => alert("Business plan copied successfully!"))
-        .catch(() => alert("Copy failed. Please select and copy the text manually."));
+
+        .then(() => {
+            alert("Business plan copied successfully!");
+        })
+
+        .catch(() => {
+            alert("Copy failed. Please select and copy the text manually.");
+        });
 }
-</script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-
-<script>
-(async function () {
-    const { data, error } = await supabaseClient.auth.getSession();
-
-    if (error || !data.session) {
-        alert("Veuillez vous connecter pour accéder au Business Plan.");
-        window.location.href = "login.html";
-    }
-})();
-</script>
-
-</body>
+</script></body>
 </html>
