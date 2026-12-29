@@ -1,113 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartBiz AI - Dashboard</title>
-<link rel="stylesheet" href="style.css">
-
-<style>
-.dashboard { padding: 30px 7%; }
-.welcome {
-    background: #071a36;
-    color: white;
-    padding: 30px;
-    border-radius: 12px;
-    margin-bottom: 30px;
-}
-.tool-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-.tool {
-    background: white;
-    color: #071a36;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px #ddd;
-}
-.tool button, .tool a {
-    display: inline-block;
-    background: #2563eb;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 6px;
-    margin-top: 15px;
-    cursor: pointer;
-    text-decoration: none;
-}
-.logout-btn {
-    background: #dc2626;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBiz AI - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header>
-    <div class="logo">SmartBiz <span>AI</span></div>
+    <h2>SmartBiz AI</h2>
     <nav>
         <a href="index.html">Home</a>
-        <button class="logout-btn" onclick="logout()">Logout</button>
+        <button onclick="logout()">Logout</button>
     </nav>
 </header>
 
-<main class="dashboard">
+<main class="container">
+    <section>
+        <h1>Welcome to SmartBiz AI</h1>
+        <p>Your Business, Smarter with AI.</p>
+        <p>Choose an AI tool to manage and grow your business.</p>
+    </section>
 
-    <div class="welcome">
-        <h1>Welcome to SmartBiz AI!</h1>
-        <p>Hello, <strong id="userName">Entrepreneur</strong>!</p>
-        <p>Your business assistant is ready.</p>
-    </div>
+    <section class="features">
 
-    <h2>AI Business Tools</h2>
-
-    <div class="tool-grid">
-
-        <div class="tool">
-            <h3>✍️ AI Writer</h3>
-            <p>Create professional texts for your business.</p>
-            <a href="writer.html">Open Tool</a>
+        <div class="feature-card">
+            <h3>AI Writer</h3>
+            <p>Create professional content and business documents.</p>
+            <a href="writer.html" class="btn">Open Tool</a>
         </div>
 
-        <div class="tool">
-            <h3>📢 AI Marketing</h3>
-            <p>Create advertising campaigns.</p>
-            <a href="marketing.html">Open Tool</a>
+        <div class="feature-card">
+            <h3>AI Marketing</h3>
+            <p>Prepare marketing strategies and campaigns.</p>
+            <a href="marketing.html" class="btn">Open Tool</a>
         </div>
 
-        <div class="tool">
-            <h3>📊 AI Business Plan</h3>
-            <p>Develop business plans and projects.</p>
-            <a href="business-plan.html">Open Tool</a>
+        <div class="feature-card">
+            <h3>AI Business Plan</h3>
+            <p>Prepare your business plan.</p>
+            <a href="business-plan.html" class="btn">Open Tool</a>
         </div>
 
-        <div class="tool">
-            <h3>🧾 AI Invoice</h3>
-            <p>Create professional business invoices.</p>
-            <button onclick="openTool('AI Invoice')">Open Tool</button>
+        <div class="feature-card">
+            <h3>AI Invoice</h3>
+            <p>Create and calculate professional invoices.</p>
+            <a href="invoice.html" class="btn">Open Tool</a>
         </div>
 
-        <div class="tool">
-            <h3>🌍 AI Translator</h3>
-            <p>Translate your business documents.</p>
-            <button onclick="openTool('AI Translator')">Open Tool</button>
+        <div class="feature-card">
+            <h3>AI Translator</h3>
+            <p>Translation tool interface.</p>
+            <a href="translator.html" class="btn">Open Tool</a>
         </div>
 
-        <div class="tool">
-            <h3>🤖 AI Assistant</h3>
-            <p>Get help with everyday business tasks.</p>
-            <button onclick="openTool('AI Assistant')">Open Tool</button>
+        <div class="feature-card">
+            <h3>AI Assistant</h3>
+            <p>Get help with business questions.</p>
+            <a href="assistant.html" class="btn">Open Tool</a>
         </div>
 
-    </div>
+    </section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -118,17 +72,11 @@ async function logout() {
     const { error } = await supabaseClient.auth.signOut();
 
     if (error) {
-        alert("Logout failed: " + error.message);
+        alert("Logout failed. Please try again.");
         return;
     }
 
-    localStorage.removeItem("smartbiz_name");
-    localStorage.removeItem("smartbiz_user");
     window.location.href = "login.html";
-}
-
-function openTool(name) {
-    alert(name + " will be available soon!");
 }
 </script>
 
