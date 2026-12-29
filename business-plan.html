@@ -1,57 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SmartBiz AI - Business Plan</title>
-<link rel="stylesheet" href="style.css">
 
 <style>
-.container {
-    max-width: 850px;
-    margin: 35px auto;
-    padding: 25px;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f4f9;
+ color:#17233b;
 }
-.container h1, .container .intro {
-    text-align: center;
+header{
+ background:#101d38;
+ color:white;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
 }
-.container label {
-    display: block;
-    margin-top: 18px;
-    font-weight: bold;
+header a{color:white;text-decoration:none}
+.container{
+ max-width:1000px;
+ margin:25px auto;
+ padding:15px;
 }
-.container input,
-.container select,
-.container textarea {
-    width: 100%;
-    padding: 13px;
-    margin-top: 8px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    box-sizing: border-box;
+.card{
+ background:white;
+ padding:22px;
+ margin-bottom:20px;
+ border-radius:12px;
+ box-shadow:0 3px 12px #00000010;
 }
-.container textarea {
-    min-height: 110px;
+h1,h2{color:#173c76}
+label{
+ display:block;
+ font-weight:bold;
+ margin-top:15px;
 }
-.container button {
-    margin-top: 20px;
-    padding: 13px 20px;
-    border: none;
-    border-radius: 8px;
-    background: #2563eb;
-    color: white;
-    cursor: pointer;
-    font-weight: bold;
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ margin-top:7px;
+ border:1px solid #ccd4e0;
+ border-radius:7px;
+ font-size:15px;
 }
-#result {
-    display: none;
-    margin-top: 25px;
-    padding: 22px;
-    background: #eef3ff;
-    color: #17233d;
-    border-radius: 10px;
-    white-space: pre-wrap;
-    line-height: 1.6;
+textarea{min-height:110px;resize:vertical}
+button{
+ border:0;
+ padding:13px 18px;
+ border-radius:7px;
+ cursor:pointer;
+ font-weight:bold;
+ margin-top:15px;
+}
+.primary{background:#1765d1;color:white}
+.secondary{background:#e8edf5;color:#17233b}
+.levels{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:12px;
+}
+.level{
+ border:2px solid #dce3ee;
+ border-radius:9px;
+ padding:15px;
+}
+.level input{width:auto}
+#result{
+ display:none;
+ background:white;
+ padding:25px;
+ border-radius:10px;
+ margin-top:25px;
+}
+#document{
+ line-height:1.7;
+}
+#document h2{
+ border-bottom:2px solid #1765d1;
+ padding-bottom:8px;
+ margin-top:30px;
+}
+#document h3{color:#315b91}
+.note{
+ background:#fff4d6;
+ padding:12px;
+ border-radius:7px;
+ margin-top:15px;
+}
+.actions button{margin-right:8px}
+footer{text-align:center;padding:25px;color:#667}
+@media print{
+ header,.container .card,.actions,footer{display:none!important}
+ body{background:white}
+ #result{display:block!important;margin:0;padding:15px}
+ #document{font-size:12px}
 }
 </style>
 </head>
@@ -59,152 +107,284 @@
 <body>
 
 <header>
-    <div class="logo">SmartBiz <span>AI</span></div>
-    <nav>
-        <a href="dashboard.html">Dashboard</a>
-    </nav>
+ <h2 style="color:white;margin:0">SMARTBIZ AI</h2>
+ <a href="dashboard.html">← Dashboard</a>
 </header>
 
-<main class="container">
+<div class="container">
 
-<h1>📊 AI Business Plan</h1>
+<div class="card">
+<h1>AI Business Plan</h1>
+<p>Create a detailed business plan for your company or project.</p>
 
-<p class="intro">
-Create a professional business plan for your project.
-</p>
+<label>Business Plan Type</label>
 
-<label>Business Name</label>
-<input type="text" id="businessName"
-placeholder="Example: SmartBiz Company">
+<div class="levels">
 
-<label>Business Sector</label>
-<select id="sector">
-    <option>Retail and Commerce</option>
-    <option>Agriculture and Farming</option>
-    <option>Technology</option>
-    <option>Food and Restaurant</option>
-    <option>Transport and Logistics</option>
-    <option>Education and Training</option>
-    <option>Health and Services</option>
-    <option>Other</option>
-</select>
+<div class="level">
+<label>
+<input type="radio" name="level" value="simple" checked>
+Simple
+</label>
+<p>5 à 10 pages environ.</p>
+</div>
+
+<div class="level">
+<label>
+<input type="radio" name="level" value="professional">
+Professional
+</label>
+<p>20 à 30 pages environ.</p>
+</div>
+
+<div class="level">
+<label>
+<input type="radio" name="level" value="financing">
+Financing
+</label>
+<p>30 à 40 pages environ.</p>
+</div>
+
+</div>
 
 <label>Language</label>
 <select id="language">
-    <option>English</option>
-    <option>French</option>
+<option value="fr">Français</option>
+<option value="en">English</option>
 </select>
 
-<label>Project Description</label>
-<textarea id="description"
-placeholder="Describe your business project..."></textarea>
+<label>Business Name</label>
+<input id="name" placeholder="Ex: Diallo Poultry Farm">
 
-<label>Starting Budget</label>
-<input type="number" id="budget"
-placeholder="Enter your budget">
+<label>Business Sector</label>
+<input id="sector" placeholder="Ex: Agriculture, élevage, commerce">
 
 <label>Business Location</label>
-<input type="text" id="location"
-placeholder="City and country">
+<input id="location" placeholder="Ex: Mboss, Kaolack, Sénégal">
 
-<button onclick="generatePlan()">Generate Business Plan</button>
+<label>Promoter Name</label>
+<input id="promoter" placeholder="Nom du promoteur">
 
-<div id="result"></div>
+<label>Project Description</label>
+<textarea id="description" placeholder="Décrivez votre projet en détail..."></textarea>
 
-<button id="copyButton" onclick="copyPlan()" style="display:none;">
-Copy Business Plan
+<label>Starting Budget (FCFA)</label>
+<input id="budget" type="number" min="0" placeholder="Ex: 2000000">
+
+<label>Products or Services</label>
+<textarea id="products" placeholder="Quels produits ou services allez-vous proposer ?"></textarea>
+
+<label>Target Customers</label>
+<textarea id="customers" placeholder="Qui sont vos clients ?"></textarea>
+
+<label>Competitors</label>
+<textarea id="competitors" placeholder="Quels sont vos principaux concurrents ?"></textarea>
+
+<label>Marketing Strategy</label>
+<textarea id="marketing" placeholder="Comment allez-vous trouver vos clients ?"></textarea>
+
+<label>Human Resources</label>
+<textarea id="staff" placeholder="Combien de personnes travailleront dans l'entreprise ?"></textarea>
+
+<label>Equipment and Materials</label>
+<textarea id="equipment" placeholder="Quels équipements et matériels sont nécessaires ?"></textarea>
+
+<label>Expected Monthly Sales (FCFA)</label>
+<input id="sales" type="number" min="0" placeholder="Estimation si connue">
+
+<label>Expected Monthly Expenses (FCFA)</label>
+<input id="expenses" type="number" min="0" placeholder="Estimation si connue">
+
+<label>Other Information</label>
+<textarea id="other" placeholder="Informations supplémentaires..."></textarea>
+
+<button class="primary" onclick="generatePlan()">
+Generate Business Plan
 </button>
 
-<p style="font-size:13px;text-align:center;">
-Demo version: real AI business plan generation will be connected later.
-</p>
+</div>
 
-</main>
+<div id="result">
+<div class="actions">
+<button class="primary" onclick="window.print()">Download / Save as PDF</button>
+<button class="secondary" onclick="copyPlan()">Copy Business Plan</button>
+</div>
+
+<div id="document"></div>
+
+</div>
+
+</div>
+
+<footer>
+SmartBiz AI - Your Business, Smarter with AI.
+</footer>
 
 <script>
-function generatePlan() {
 
-    const name = document.getElementById("businessName").value.trim();
-    const sector = document.getElementById("sector").value;
-    const language = document.getElementById("language").value;
-    const description = document.getElementById("description").value.trim();
-    const budget = document.getElementById("budget").value;
-    const location = document.getElementById("location").value.trim();
-
-    if (!name || !description || !budget || !location) {
-        alert("Please complete all the required fields.");
-        return;
-    }
-
-    const result = document.getElementById("result");
-
-    let plan;
-
-    if (language === "French") {
-
-        plan =
-"SMARTBIZ AI - PLAN D'AFFAIRES\n\n" +
-"1. PRÉSENTATION DU PROJET\n" +
-"Nom : " + name + "\n" +
-"Secteur : " + sector + "\n" +
-"Localisation : " + location + "\n\n" +
-"2. DESCRIPTION DE L'ACTIVITÉ\n" +
-description + "\n\n" +
-"3. BUDGET DE DÉMARRAGE\n" +
-"Budget annoncé : " + budget + "\n\n" +
-"4. OBJECTIFS DU PROJET\n" +
-"Définir les objectifs commerciaux, financiers et opérationnels du projet.\n\n" +
-"5. CLIENTÈLE CIBLE\n" +
-"Identifier les clients potentiels et leurs besoins.\n\n" +
-"6. STRATÉGIE COMMERCIALE\n" +
-"Développer une stratégie de vente et de communication adaptée au marché.\n\n" +
-"7. ORGANISATION\n" +
-"Définir les ressources humaines, matérielles et techniques nécessaires.\n\n" +
-"8. ANALYSE DES RISQUES\n" +
-"Identifier les difficultés possibles et prévoir des solutions adaptées.\n\n" +
-"9. PLAN D'ACTION\n" +
-"Établir les étapes de lancement, de suivi et de développement.\n\n" +
-"NOTE : Modèle de démonstration. Les données financières et les prévisions détaillées doivent être étudiées avant toute décision.";
-
-    } else {
-
-        plan =
-"SMARTBIZ AI - BUSINESS PLAN\n\n" +
-"1. PROJECT PRESENTATION\n" +
-"Name: " + name + "\n" +
-"Sector: " + sector + "\n" +
-"Location: " + location + "\n\n" +
-"2. BUSINESS DESCRIPTION\n" +
-description + "\n\n" +
-"3. STARTING BUDGET\n" +
-"Declared budget: " + budget + "\n\n" +
-"4. BUSINESS OBJECTIVES\n" +
-"Define the commercial, financial and operational objectives of the project.\n\n" +
-"5. TARGET CUSTOMERS\n" +
-"Identify potential customers and their needs.\n\n" +
-"6. MARKETING STRATEGY\n" +
-"Develop a sales and communication strategy adapted to the market.\n\n" +
-"7. ORGANIZATION\n" +
-"Define the human, material and technical resources required.\n\n" +
-"8. RISK ANALYSIS\n" +
-"Identify possible challenges and prepare suitable solutions.\n\n" +
-"9. ACTION PLAN\n" +
-"Establish the steps for launching, monitoring and developing the business.\n\n" +
-"NOTE: Demonstration template. Detailed financial data and forecasts must be studied before making decisions.";
-    }
-
-    result.textContent = plan;
-    result.style.display = "block";
-    document.getElementById("copyButton").style.display = "inline-block";
+function getValue(id){
+return document.getElementById(id).value.trim();
 }
 
-function copyPlan() {
-    const text = document.getElementById("result").textContent;
-
-    navigator.clipboard.writeText(text)
-    .then(() => alert("Business plan copied successfully!"))
-    .catch(() => alert("Please select and copy the text manually."));
+function escapeHTML(value){
+return value.replace(/[&<>"']/g,function(c){
+return {
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c];
+});
 }
+
+function generatePlan(){
+
+const name=getValue("name");
+const sector=getValue("sector");
+const location=getValue("location");
+const promoter=getValue("promoter");
+const description=getValue("description");
+const budget=getValue("budget");
+const products=getValue("products");
+const customers=getValue("customers");
+const competitors=getValue("competitors");
+const marketing=getValue("marketing");
+const staff=getValue("staff");
+const equipment=getValue("equipment");
+const sales=getValue("sales");
+const expenses=getValue("expenses");
+const other=getValue("other");
+
+const language=getValue("language");
+const level=document.querySelector('input[name="level"]:checked').value;
+
+if(!name || !sector || !location || !description || !budget){
+alert(language==="fr"?
+"Veuillez remplir au minimum le nom, le secteur, la localisation, la description et le budget.":
+"Please complete the business name, sector, location, description and budget.");
+return;
+}
+
+const fr=language==="fr";
+const money=n=>Number(n||0).toLocaleString("fr-FR")+" FCFA";
+
+let sections=[];
+
+if(level==="simple"){
+sections=[
+["Présentation du projet","Résumé du projet et de ses principales activités."],
+["Étude du marché","Présentation des clients, de leurs besoins et du marché visé."],
+["Produits et services","Description de l'offre commerciale."],
+["Stratégie commerciale","Méthodes pour attirer et fidéliser les clients."],
+["Organisation","Ressources humaines et matérielles nécessaires."],
+["Budget et finances","Présentation du budget et des dépenses prévisionnelles."],
+["Risques et solutions","Identification des difficultés possibles."],
+["Plan d'action","Étapes de lancement et de développement."]
+];
+}else{
+sections=[
+["Résumé exécutif","Synthèse du projet, de son potentiel et de ses objectifs."],
+["Présentation du promoteur","Expérience, compétences et responsabilités du promoteur."],
+["Présentation générale du projet","Origine, justification et description du projet."],
+["Étude du secteur d'activité","Analyse du secteur et de ses perspectives."],
+["Étude du marché","Demande, offre, tendances et environnement commercial."],
+["Analyse de la clientèle","Identification des clients et de leurs besoins."],
+["Analyse de la concurrence","Présentation des concurrents et positionnement du projet."],
+["Produits et services","Description détaillée de l'offre."],
+["Stratégie marketing","Communication, publicité et acquisition des clients."],
+["Stratégie commerciale","Distribution, prix et méthodes de vente."],
+["Organisation et gestion","Organisation administrative et fonctionnement."],
+["Ressources humaines","Personnel, missions et compétences nécessaires."],
+["Moyens matériels et techniques","Équipements, installations et outils nécessaires."],
+["Plan d'investissement","Détail des investissements à réaliser."],
+["Charges d'exploitation","Dépenses régulières et coûts de fonctionnement."],
+["Prévisions des ventes","Objectifs commerciaux et estimation des recettes."],
+["Analyse financière","Analyse des recettes, dépenses et résultats attendus."],
+["Plan de financement","Sources de financement et besoins financiers."],
+["Analyse des risques","Risques commerciaux, techniques et financiers."],
+["Mesures de prévention","Solutions pour réduire les risques."],
+["Calendrier de réalisation","Étapes et calendrier de mise en œuvre."],
+["Suivi et évaluation","Indicateurs permettant de suivre les résultats."],
+["Perspectives de développement","Possibilités d'expansion et de croissance."],
+["Conclusion et recommandations","Synthèse et recommandations pour la réalisation."]
+];
+}
+
+let data=[
+["Nom de l'entreprise",name],
+["Secteur d'activité",sector],
+["Localisation",location],
+["Promoteur",promoter],
+["Description du projet",description],
+["Budget de démarrage",money(budget)],
+["Produits et services",products],
+["Clients cibles",customers],
+["Concurrence",competitors],
+["Stratégie marketing",marketing],
+["Ressources humaines",staff],
+["Équipements et matériels",equipment],
+["Ventes mensuelles estimées",sales?money(sales):"Non renseignées"],
+["Dépenses mensuelles estimées",expenses?money(expenses):"Non renseignées"],
+["Informations complémentaires",other]
+];
+
+let title=fr?"PLAN D'AFFAIRES":"BUSINESS PLAN";
+
+let html=`
+<h1 style="text-align:center">${title}</h1>
+<h2 style="text-align:center">${escapeHTML(name)}</h2>
+<p style="text-align:center">${escapeHTML(location)}</p>
+<hr>
+<h2>${fr?"Informations générales":"General Information"}</h2>
+`;
+
+data.forEach(item=>{
+html+=`<h3>${escapeHTML(item[0])}</h3>
+<p>${escapeHTML(item[1]||"Non renseigné")}</p>`;
+});
+
+html+=`<h2>${fr?"Développement du business plan":"Business Plan Development"}</h2>`;
+
+sections.forEach((section,i)=>{
+html+=`
+<h2>${i+1}. ${escapeHTML(section[0])}</h2>
+<p>${escapeHTML(section[1])}</p>
+<p><strong>${fr?"Analyse à compléter :":"Analysis to be completed:"}</strong></p>
+<p>${fr?
+"Cette partie doit être développée à partir des informations réelles du projet, des données du marché et des justificatifs disponibles.":
+"This section must be developed using real project information, market data and available supporting documents."}</p>
+`;
+});
+
+html+=`
+<div class="note">
+<strong>${fr?"Important :":"Important:"}</strong>
+${fr?
+"Ce document est une base de travail structurée. Les prévisions financières, l'étude du marché et les données non renseignées doivent être vérifiées avant toute demande de financement ou décision commerciale.":
+"This document is a structured working draft. Financial forecasts, market research and missing information must be verified before any financing application or business decision."}
+</div>
+`;
+
+document.getElementById("document").innerHTML=html;
+document.getElementById("result").style.display="block";
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
+
+}
+
+function copyPlan(){
+const text=document.getElementById("document").innerText;
+if(navigator.clipboard){
+navigator.clipboard.writeText(text).then(()=>{
+alert("Business Plan copied!");
+}).catch(()=>{
+alert("Copy unavailable. You can use the print option.");
+});
+}else{
+alert("Use the print option to save your document as PDF.");
+}
+}
+
 </script>
 
 </body>
