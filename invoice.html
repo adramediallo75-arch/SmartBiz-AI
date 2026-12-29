@@ -1,111 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartBiz AI - Invoice</title>
-<link rel="stylesheet" href="style.css">
+<title>Professional Invoice - SmartBiz AI</title>
 
 <style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    color: #172033;
+    margin: 0;
+}
 .container {
-    max-width: 850px;
-    margin: 35px auto;
-    padding: 25px;
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
 }
-.container h1, .intro {
-    text-align: center;
-}
-.container label {
-    display: block;
-    margin-top: 16px;
-    font-weight: bold;
-}
-.container input, .container select {
-    width: 100%;
-    padding: 12px;
-    margin-top: 7px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-    box-sizing: border-box;
-}
-.item-row {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 10px;
-    margin-top: 12px;
-}
-.item-row input {
-    min-width: 0;
-}
-button {
-    margin-top: 18px;
-    padding: 12px 18px;
-    border: 0;
-    border-radius: 7px;
-    background: #2563eb;
+.header {
+    background: #10234b;
     color: white;
-    cursor: pointer;
-}
-#invoiceResult {
-    display: none;
-    margin-top: 25px;
-    padding: 25px;
-    background: white;
-    color: #17233d;
-    border: 1px solid #ddd;
+    padding: 20px;
     border-radius: 10px;
 }
-.total {
-    font-size: 22px;
-    font-weight: bold;
-    text-align: right;
+.header a {
+    color: white;
+    text-decoration: none;
+}
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
     margin-top: 20px;
+    box-shadow: 0 2px 10px #00000010;
+}
+h2 {
+    color: #173d78;
+}
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+input, textarea, select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    margin-top: 5px;
+    border: 1px solid #ccd3df;
+    border-radius: 6px;
+}
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #1769e0;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px 5px 0 0;
+}
+button:hover {
+    background: #104fae;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 9px;
+    text-align: left;
+}
+th {
+    background: #eaf0fa;
+}
+td input {
+    min-width: 65px;
+}
+.total {
+    text-align: right;
+    line-height: 2;
+    font-weight: bold;
+}
+.invoice-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.logo-preview {
+    max-width: 130px;
+    max-height: 100px;
+    display: block;
+    margin-top: 10px;
+}
+#invoicePreview {
+    overflow-wrap: anywhere;
+}
+@media(max-width:600px) {
+    .container { padding: 10px; }
+    .card { padding: 12px; }
+    table { font-size: 12px; }
 }
 @media print {
-    body * {
-        visibility: hidden;
-    }
-    #invoiceResult, #invoiceResult * {
-        visibility: visible;
-    }
-    #invoiceResult {
-        display: block !important;
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        border: none;
-    }
-    .no-print {
-        display: none !important;
-    }
+    body { background: white; }
+    .no-print { display: none !important; }
+    .container { max-width: none; padding: 0; }
+    .card { box-shadow: none; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">SmartBiz <span>AI</span></div>
-    <nav><a href="dashboard.html">Dashboard</a></nav>
-</header>
+<div class="container">
 
-<main class="container">
+<div class="header no-print">
+    <h2 style="color:white">SMARTBIZ AI</h2>
+    <a href="dashboard.html">← Dashboard</a>
+</div>
 
-<h1>🧾 AI Invoice Generator</h1>
-<p class="intro">Create professional invoices for your business.</p>
+<div class="card no-print">
+
+<h1>Professional Invoice Generator</h1>
+<p>Create professional invoices for your business.</p>
+
+<h2>1. Company Information</h2>
 
 <label>Company Name</label>
 <input id="company" placeholder="Your company name">
 
-<label>Customer Name</label>
-<input id="customer" placeholder="Customer name">
+<label>Company Logo URL (optional)</label>
+<input id="logo" placeholder="https://example.com/logo.png">
+
+<label>Company Address</label>
+<textarea id="companyAddress"></textarea>
+
+<label>Email</label>
+<input id="companyEmail" type="email">
+
+<label>Phone</label>
+<input id="companyPhone">
+
+<label>Business Registration / Tax Number</label>
+<input id="taxNumber">
+
+<h2>2. Invoice Information</h2>
 
 <label>Invoice Number</label>
-<input id="invoiceNumber" placeholder="Example: INV-001">
+<input id="invoiceNumber">
 
 <label>Invoice Date</label>
-<input type="date" id="invoiceDate">
+<input id="invoiceDate" type="date">
+
+<label>Due Date</label>
+<input id="dueDate" type="date">
 
 <label>Currency</label>
 <select id="currency">
@@ -115,137 +166,301 @@ button {
     <option value="GBP">GBP</option>
 </select>
 
-<h3>Products or Services</h3>
+<h2>3. Customer Information</h2>
 
-<div id="items">
-    <div class="item-row">
-        <input class="description" placeholder="Product or service">
-        <input class="quantity" type="number" min="1" value="1" placeholder="Quantity">
-        <input class="price" type="number" min="0" step="0.01" placeholder="Unit price">
-    </div>
+<label>Customer Name</label>
+<input id="customer">
+
+<label>Customer Address</label>
+<textarea id="customerAddress"></textarea>
+
+<label>Customer Email</label>
+<input id="customerEmail" type="email">
+
+<h2>4. Products and Services</h2>
+
+<table>
+<thead>
+<tr>
+<th>Description</th>
+<th>Qty</th>
+<th>Unit Price</th>
+<th>Total</th>
+<th class="no-print">Action</th>
+</tr>
+</thead>
+<tbody id="items"></tbody>
+</table>
+
+<button type="button" onclick="addItem()">+ Add Product</button>
+
+<h2>5. Taxes and Discounts</h2>
+
+<label>Discount (%)</label>
+<input id="discount" type="number" min="0" max="100" value="0"
+oninput="calculate()">
+
+<label>VAT / Tax (%)</label>
+<input id="vat" type="number" min="0" max="100" value="0"
+oninput="calculate()">
+
+<div class="total">
+    <p>Subtotal: <span id="subtotal">0</span></p>
+    <p>Discount: <span id="discountAmount">0</span></p>
+    <p>Tax: <span id="taxAmount">0</span></p>
+    <h2>Total: <span id="grandTotal">0</span></h2>
 </div>
 
-<button type="button" onclick="addItem()">+ Add Item</button>
-<br>
+<h2>6. Payment Information</h2>
+
+<label>Payment Method</label>
+<select id="payment">
+    <option>Bank Transfer</option>
+    <option>Cash</option>
+    <option>Mobile Money</option>
+    <option>Card</option>
+    <option>Other</option>
+</select>
+
+<label>Payment Details</label>
+<textarea id="paymentDetails"
+placeholder="Bank details or payment instructions"></textarea>
+
+<label>Terms and Conditions</label>
+<textarea id="terms"
+placeholder="Payment due within the agreed period."></textarea>
 
 <label>Additional Notes</label>
-<input id="notes" placeholder="Payment terms or additional information">
+<textarea id="notes"></textarea>
 
-<button type="button" onclick="generateInvoice()">Generate Invoice</button>
+<br>
 
-<div id="invoiceResult"></div>
-
-<button id="printButton" class="no-print" onclick="window.print()" style="display:none;">
-Print / Save as PDF
+<button type="button" onclick="generateInvoice()">
+Generate Invoice
 </button>
 
-</main>
+<button type="button" onclick="window.print()">
+Download / Save as PDF
+</button>
+
+<button type="button" onclick="copyInvoice()">
+Copy Invoice
+</button>
+
+</div>
+
+<div class="card" id="invoicePreview">
+<h1>INVOICE</h1>
+<p>Complete the form and click Generate Invoice.</p>
+</div>
+
+<footer style="text-align:center;padding:20px">
+SmartBiz AI - Your Business, Smarter with AI.
+</footer>
+
+</div>
 
 <script>
-document.getElementById("invoiceDate").value =
-    new Date().toISOString().slice(0, 10);
+const currencyFormat = number =>
+    Number(number).toLocaleString("en-US", {
+        maximumFractionDigits: 2
+    });
+
+function money(number) {
+    return currencyFormat(number) + " " +
+        document.getElementById("currency").value;
+}
 
 function addItem() {
-    const row = document.createElement("div");
-    row.className = "item-row";
+    const row = document.createElement("tr");
 
     row.innerHTML = `
-        <input class="description" placeholder="Product or service">
-        <input class="quantity" type="number" min="1" value="1" placeholder="Quantity">
-        <input class="price" type="number" min="0" step="0.01" placeholder="Unit price">
+        <td><input class="description" placeholder="Product or service"></td>
+        <td><input class="quantity" type="number" min="0" value="1" oninput="calculate()"></td>
+        <td><input class="price" type="number" min="0" value="0" oninput="calculate()"></td>
+        <td class="lineTotal">0</td>
+        <td class="no-print">
+            <button type="button" onclick="this.closest('tr').remove();calculate()">Remove</button>
+        </td>
     `;
 
     document.getElementById("items").appendChild(row);
+    calculate();
+}
+
+function calculate() {
+    let subtotal = 0;
+
+    document.querySelectorAll("#items tr").forEach(row => {
+        const quantity = Number(row.querySelector(".quantity").value) || 0;
+        const price = Number(row.querySelector(".price").value) || 0;
+
+        const total = quantity * price;
+        subtotal += total;
+
+        row.querySelector(".lineTotal").textContent = money(total);
+    });
+
+    const discountRate = Math.min(100, Math.max(0,
+        Number(document.getElementById("discount").value) || 0
+    ));
+
+    const vatRate = Math.min(100, Math.max(0,
+        Number(document.getElementById("vat").value) || 0
+    ));
+
+    const discount = subtotal * discountRate / 100;
+    const taxable = subtotal - discount;
+    const tax = taxable * vatRate / 100;
+    const total = taxable + tax;
+
+    document.getElementById("subtotal").textContent = money(subtotal);
+    document.getElementById("discountAmount").textContent = money(discount);
+    document.getElementById("taxAmount").textContent = money(tax);
+    document.getElementById("grandTotal").textContent = money(total);
+
+    return {subtotal, discount, tax, total};
+}
+
+function getValue(id) {
+    return document.getElementById(id).value.trim();
 }
 
 function generateInvoice() {
-    const company = document.getElementById("company").value.trim();
-    const customer = document.getElementById("customer").value.trim();
-    const number = document.getElementById("invoiceNumber").value.trim();
-    const date = document.getElementById("invoiceDate").value;
-    const currency = document.getElementById("currency").value;
-    const notes = document.getElementById("notes").value.trim();
+    const totals = calculate();
 
-    if (!company || !customer || !number || !date) {
-        alert("Please complete all invoice information.");
-        return;
-    }
+    const company = getValue("company") || "Company";
+    const customer = getValue("customer") || "Customer";
 
-    const descriptions = document.querySelectorAll(".description");
-    const quantities = document.querySelectorAll(".quantity");
-    const prices = document.querySelectorAll(".price");
+    const logo = getValue("logo");
 
     let rows = "";
-    let total = 0;
 
-    for (let i = 0; i < descriptions.length; i++) {
-        const desc = descriptions[i].value.trim();
-        const qty = Number(quantities[i].value);
-        const price = Number(prices[i].value);
-
-        if (!desc || !Number.isFinite(qty) || !Number.isFinite(price) ||
-            qty <= 0 || price < 0) {
-            alert("Please check every product, quantity and price.");
-            return;
-        }
-
-        const subtotal = qty * price;
-        total += subtotal;
+    document.querySelectorAll("#items tr").forEach(row => {
+        const description = row.querySelector(".description").value;
+        const quantity = Number(row.querySelector(".quantity").value) || 0;
+        const price = Number(row.querySelector(".price").value) || 0;
 
         rows += `
-            <tr>
-                <td>${escapeHTML(desc)}</td>
-                <td>${qty}</td>
-                <td>${price.toLocaleString()}</td>
-                <td>${subtotal.toLocaleString()}</td>
-            </tr>
-        `;
-    }
+        <tr>
+            <td>${escapeHTML(description)}</td>
+            <td>${quantity}</td>
+            <td>${money(price)}</td>
+            <td>${money(quantity * price)}</td>
+        </tr>`;
+    });
 
-    const result = document.getElementById("invoiceResult");
+    const logoHTML = logo
+        ? `<img src="${escapeHTML(logo)}" style="max-width:120px;max-height:90px" alt="Company logo">`
+        : "";
 
-    result.innerHTML = `
-        <h1>INVOICE</h1>
-        <h3>${escapeHTML(company)}</h3>
-        <p><strong>Invoice:</strong> ${escapeHTML(number)}</p>
-        <p><strong>Date:</strong> ${escapeHTML(date)}</p>
-        <p><strong>Bill To:</strong> ${escapeHTML(customer)}</p>
-
-        <table style="width:100%;border-collapse:collapse;margin-top:25px;">
-            <thead>
-                <tr>
-                    <th align="left">Description</th>
-                    <th>Qty</th>
-                    <th>Unit Price</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-        </table>
-
-        <div class="total">
-            TOTAL: ${total.toLocaleString()} ${currency}
+    const preview = `
+    <div class="invoice-head">
+        <div>
+            ${logoHTML}
+            <h2>${escapeHTML(company)}</h2>
+            <p>${escapeHTML(getValue("companyAddress"))}</p>
+            <p>${escapeHTML(getValue("companyEmail"))}</p>
+            <p>${escapeHTML(getValue("companyPhone"))}</p>
+            <p>${escapeHTML(getValue("taxNumber"))}</p>
         </div>
+        <div>
+            <h1>INVOICE</h1>
+            <p><strong>Number:</strong> ${escapeHTML(getValue("invoiceNumber"))}</p>
+            <p><strong>Date:</strong> ${escapeHTML(getValue("invoiceDate"))}</p>
+            <p><strong>Due date:</strong> ${escapeHTML(getValue("dueDate"))}</p>
+        </div>
+    </div>
 
-        <p><strong>Notes:</strong> ${escapeHTML(notes || "Thank you for your business.")}</p>
+    <hr>
+
+    <h3>Bill To</h3>
+    <p><strong>${escapeHTML(customer)}</strong></p>
+    <p>${escapeHTML(getValue("customerAddress"))}</p>
+    <p>${escapeHTML(getValue("customerEmail"))}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+    </table>
+
+    <div class="total">
+        <p>Subtotal: ${money(totals.subtotal)}</p>
+        <p>Discount: ${money(totals.discount)}</p>
+        <p>Tax: ${money(totals.tax)}</p>
+        <h2>GRAND TOTAL: ${money(totals.total)}</h2>
+    </div>
+
+    <hr>
+
+    <h3>Payment Information</h3>
+    <p>${escapeHTML(getValue("payment"))}</p>
+    <p>${escapeHTML(getValue("paymentDetails"))}</p>
+
+    <h3>Terms and Conditions</h3>
+    <p>${escapeHTML(getValue("terms"))}</p>
+
+    <h3>Additional Notes</h3>
+    <p>${escapeHTML(getValue("notes"))}</p>
+
+    <hr>
+    <p style="text-align:center">
+        Thank you for your business!
+    </p>
     `;
 
-    result.style.display = "block";
-    document.getElementById("printButton").style.display = "inline-block";
+    document.getElementById("invoicePreview").innerHTML = preview;
 }
 
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, function(char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        }[char];
-    });
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
 }
+
+function copyInvoice() {
+    const text = document.getElementById("invoicePreview").innerText;
+
+    if (text.includes("Complete the form")) {
+        alert("Generate the invoice first.");
+        return;
+    }
+
+    navigator.clipboard.writeText(text)
+        .then(() => alert("Invoice copied successfully!"))
+        .catch(() => alert("Copy failed. Please copy manually."));
+}
+
+function setDefaults() {
+    const today = new Date().toISOString().slice(0, 10);
+
+    document.getElementById("invoiceDate").value = today;
+
+    const due = new Date();
+    due.setDate(due.getDate() + 30);
+
+    document.getElementById("dueDate").value =
+        due.toISOString().slice(0, 10);
+
+    document.getElementById("invoiceNumber").value =
+        "INV-" + Date.now().toString().slice(-8);
+}
+
+setDefaults();
+addItem();
 </script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
@@ -254,10 +469,11 @@ function escapeHTML(value) {
     const { data, error } = await supabaseClient.auth.getSession();
 
     if (error || !data.session) {
-        alert("Veuillez vous connecter pour accéder à la page Facture.");
+        alert("Please sign in to access SmartBiz AI.");
         window.location.href = "login.html";
     }
 })();
 </script>
+
 </body>
 </html>
