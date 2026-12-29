@@ -2,105 +2,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartBiz AI - Admin</title><link rel="stylesheet" href="style.css"><style>
+<title>SmartBiz AI - Admin</title>
+<link rel="stylesheet" href="style.css"><style>
 *{box-sizing:border-box}
-
-body{
-margin:0;
-background:#f3f6fc;
-font-family:Arial,sans-serif;
-color:#172033;
-}
-
-header{
-background:#10234b;
-color:white;
-padding:20px;
-}
-
-header a{
-color:white;
-text-decoration:none;
-}
-
-.container{
-max-width:1100px;
-margin:auto;
-padding:20px;
-}
-
-.card{
-background:white;
-padding:22px;
-border-radius:12px;
-margin-bottom:20px;
-box-shadow:0 3px 12px #0000000d;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-gap:15px;
-}
-
-.stat{
-font-size:28px;
-font-weight:bold;
-color:#1769e0;
-margin:10px 0;
-}
-
-button{
-background:#1769e0;
-color:white;
-border:0;
-padding:12px 18px;
-border-radius:7px;
-cursor:pointer;
-font-weight:bold;
-}
-
-button:hover{
-background:#104fae;
-}
-
-button:disabled{
-opacity:.6;
-cursor:wait;
-}
-
-#adminContent{
-display:none;
-}
-
-#message{
-padding:20px;
-background:white;
-border-radius:10px;
-}
-
-footer{
-text-align:center;
-padding:20px;
-color:#667085;
-}
-
-.small{
-color:#667085;
-font-size:14px;
-}
-
+body{margin:0;background:#f3f6fc;font-family:Arial,sans-serif;color:#172033}
+header{background:#10234b;color:white;padding:20px}
+header a{color:white;text-decoration:none}
+.container{max-width:1100px;margin:auto;padding:20px}
+.card{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #0000000d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+.stat{font-size:28px;font-weight:bold;color:#1769e0;margin:10px 0}
+button{background:#1769e0;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.6;cursor:wait}
+#adminContent{display:none}
+#message{padding:20px;background:white;border-radius:10px}
+footer{text-align:center;padding:20px;color:#667085}
+.small{color:#667085;font-size:14px}
+.tool-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #eee}
+.tool-row:last-child{border-bottom:0}
+.tool-status{font-weight:bold;margin-right:10px}
+.on{color:#16803c}
+.off{color:#d12b2b}
 @media(max-width:600px){
 .container{padding:12px}
 .card{padding:16px}
+.tool-row{flex-wrap:wrap}
 }
 </style></head><body><header>
 <h2>SMARTBIZ AI</h2>
 <p>Administrator Dashboard</p>
 <a href="dashboard.html">← Dashboard</a>
-</header><main class="container"><div id="message">
-Checking administrator access...
-</div><div id="adminContent"><h1>Administration Overview</h1>
+</header><main class="container"><div id="message">Checking administrator access...</div><div id="adminContent"><h1>Administration Overview</h1>
 <p>Welcome to SmartBiz AI Administration.</p><div class="grid"><div class="card">
 <h3>Total Users</h3>
 <div class="stat" id="usersCount">Loading...</div>
@@ -125,82 +57,72 @@ Checking administrator access...
 <h3>Languages</h3>
 <div class="stat">2</div>
 <p>English and French</p>
-</div></div><div class="card"><h2>User Management</h2><p>Manage platform registration statistics.</p><p>
-<strong>Registered accounts:</strong>
-<span id="managedUsers">Loading...</span>
-</p><p class="small" id="lastUpdated">
-Last update: Not yet updated
-</p><button id="refreshButton" onclick="loadStats()">
-Refresh Statistics
-</button><p class="small" id="refreshMessage"></p></div><div class="card"><h2>Platform Services</h2><ul>
+</div></div><div class="card">
+<h2>User Management</h2>
+<p>Registered accounts: <strong id="managedUsers">Loading...</strong></p>
+<p class="small" id="lastUpdated">Last update: Not yet updated</p>
+<button id="refreshButton" onclick="loadStats()">Refresh Statistics</button>
+<p class="small" id="refreshMessage"></p>
+</div><div class="card">
+<h2>AI Tools Management</h2>
+<p>Activate or deactivate platform tools.</p>
+<p class="small">Changes are saved in Supabase.</p><div id="toolsList">Loading AI tools...</div><p id="toolsMessage" class="small"></p><button id="reloadToolsButton" onclick="loadTools()">
+Refresh AI Tools
+</button>
+</div><div class="card">
+<h2>Platform Services</h2>
+<ul>
 <li>AI Writer</li>
 <li>AI Marketing</li>
 <li>AI Business Plan</li>
 <li>AI Invoice</li>
 <li>AI Translator</li>
 <li>AI Assistant</li>
-</ul></div><div class="card"><h2>Administrator Account</h2><p id="adminEmail"></p><button onclick="logout()">Logout</button>
-
-</div></div></main><footer>
+</ul>
+</div><div class="card">
+<h2>Administrator Account</h2>
+<p id="adminEmail"></p>
+<button onclick="logout()">Logout</button>
+</div></div>
+</main><footer>
 SmartBiz AI - Your Business, Smarter with AI.
 </footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
-
-let adminAuthorized = false;
+let adminAuthorized=false;
 
 async function initializeAdmin(){
 
-const message = document.getElementById("message");
+const message=document.getElementById("message");
 
 try{
 
-const {data,error} =
-await supabaseClient.auth.getSession();
+const {data,error}=await supabaseClient.auth.getSession();
 
 if(error || !data.session){
-
 window.location.replace("login.html");
 return;
-
 }
 
-const {data:isAdmin,error:adminError} =
+const {data:isAdmin,error:adminError}=
 await supabaseClient.rpc("is_admin");
 
-if(adminError){
-
-message.textContent =
-"Administrator verification failed.";
-
-console.error(adminError);
+if(adminError || isAdmin!==true){
+message.textContent="Access denied. Administrator permission required.";
 return;
-
 }
 
-if(isAdmin !== true){
+adminAuthorized=true;
+message.style.display="none";
+document.getElementById("adminContent").style.display="block";
 
-message.textContent =
-"Access denied. Administrator permission required.";
-
-return;
-
-}
-
-adminAuthorized = true;
-
-message.style.display = "none";
-
-document.getElementById("adminContent").style.display = "block";
-
-document.getElementById("adminEmail").textContent =
-"Connected account: " + data.session.user.email;
+document.getElementById("adminEmail").textContent=
+"Connected account: "+data.session.user.email;
 
 await loadStats();
+await loadTools();
 
 }catch(error){
 
-message.textContent =
-"Connection error. Please try again.";
-
+message.textContent="Connection error. Please try again.";
 console.error(error);
 
 }
@@ -209,64 +131,151 @@ console.error(error);
 
 async function loadStats(){
 
-if(!adminAuthorized) return;
+if(!adminAuthorized)return;
 
-const button = document.getElementById("refreshButton");
+const button=document.getElementById("refreshButton");
+const refreshMessage=document.getElementById("refreshMessage");
 
-const refreshMessage =
-document.getElementById("refreshMessage");
-
-button.disabled = true;
-
-button.textContent = "Loading...";
-
-refreshMessage.textContent = "Updating statistics...";
+button.disabled=true;
+button.textContent="Loading...";
 
 try{
 
-const {data,error} =
-await supabaseClient.rpc("admin_user_stats");
+const {data,error}=await supabaseClient.rpc("admin_user_stats");
 
-if(error) throw error;
+if(error)throw error;
 
-const result = Array.isArray(data) ? data[0] : data;
+const result=Array.isArray(data)?data[0]:data;
 
-if(!result){
+if(!result)throw new Error("No statistics returned.");
 
-throw new Error("No statistics returned.");
+document.getElementById("usersCount").textContent=result.total_users;
+document.getElementById("users7Days").textContent=result.users_last_7_days;
+document.getElementById("users30Days").textContent=result.users_last_30_days;
+document.getElementById("managedUsers").textContent=result.total_users;
 
-}
+document.getElementById("lastUpdated").textContent=
+"Last update: "+new Date().toLocaleString();
 
-document.getElementById("usersCount").textContent =
-result.total_users;
-
-document.getElementById("users7Days").textContent =
-result.users_last_7_days;
-
-document.getElementById("users30Days").textContent =
-result.users_last_30_days;
-
-document.getElementById("managedUsers").textContent =
-result.total_users;
-
-document.getElementById("lastUpdated").textContent =
-"Last update: " + new Date().toLocaleString();
-
-refreshMessage.textContent =
-"Statistics updated successfully.";
+refreshMessage.textContent="Statistics updated successfully.";
 
 }catch(error){
 
-console.error("Statistics error:",error);
-
-refreshMessage.textContent =
-"Unable to update statistics. Please try again.";
+console.error(error);
+refreshMessage.textContent="Unable to update statistics.";
 
 }finally{
 
-button.disabled = false;
+button.disabled=false;
+button.textContent="Refresh Statistics";
 
-button.textContent = "Refresh Statistics";
+}
+
+}
+
+async function loadTools(){
+
+if(!adminAuthorized)return;
+
+const list=document.getElementById("toolsList");
+const button=document.getElementById("reloadToolsButton");
+const message=document.getElementById("toolsMessage");
+
+button.disabled=true;
+list.textContent="Loading AI tools...";
+message.textContent="";
+
+try{
+
+const {data,error}=await supabaseClient.rpc("admin_get_ai_tools");
+
+if(error)throw error;
+
+list.innerHTML="";
+
+if(!data || data.length===0){
+list.textContent="No AI tools found.";
+return;
+}
+
+data.forEach(tool=>{
+
+const row=document.createElement("div");
+row.className="tool-row";
+
+const name=document.createElement("strong");
+name.textContent=tool.tool_name;
+
+const controls=document.createElement("div");
+
+const status=document.createElement("span");
+status.className="tool-status "+(tool.enabled?"on":"off");
+status.textContent=tool.enabled?"ON":"OFF";
+
+const toggle=document.createElement("button");
+toggle.textContent=tool.enabled?"Deactivate":"Activate";
+
+toggle.addEventListener("click",()=>{
+toggleTool(tool.tool_key,!tool.enabled,toggle);
+});
+
+controls.appendChild(status);
+controls.appendChild(toggle);
+
+row.appendChild(name);
+row.appendChild(controls);
+
+list.appendChild(row);
+
+});
+
+}catch(error){
+
+console.error("AI tools error:",error);
+list.textContent="Unable to load AI tools.";
+message.textContent="Please check your Supabase configuration.";
+
+}finally{
+
+button.disabled=false;
+
+}
+
+}
+
+async function toggleTool(toolKey,enabled,button){
+
+if(!adminAuthorized)return;
+
+button.disabled=true;
+
+try{
+
+const {data,error}=await supabaseClient.rpc(
+"admin_set_ai_tool",
+{
+p_tool_key:toolKey,
+p_enabled:enabled
+}
+);
+
+if(error)throw error;
+
+if(data!==true)throw new Error("Update not confirmed.");
+
+document.getElementById("toolsMessage").textContent=
+"Tool updated successfully.";
+
+await loadTools();
+
+}catch(error){
+
+console.error("Tool update error:",error);
+
+document.getElementById("toolsMessage").textContent=
+"Unable to update this tool.";
+
+button.disabled=false;
 
 }
 
@@ -275,12 +284,10 @@ button.textContent = "Refresh Statistics";
 async function logout(){
 
 await supabaseClient.auth.signOut();
-
 window.location.replace("login.html");
 
 }
 
 initializeAdmin();
-
 </script></body>
 </html>
