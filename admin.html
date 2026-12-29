@@ -3,8 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SmartBiz AI - Admin</title>
-<link rel="stylesheet" href="style.css">
-<style>
+<link rel="stylesheet" href="style.css"><style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6fc;font-family:Arial,sans-serif;color:#172033}
 header{background:#10234b;color:white;padding:20px}
@@ -15,15 +14,16 @@ header a{color:white;text-decoration:none}
 .stat{font-size:28px;font-weight:bold;color:#1769e0;margin:10px 0}
 button{background:#1769e0;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer;font-weight:bold}
 button:hover{background:#104fae}
+button:disabled{opacity:.6;cursor:wait}
 #adminContent{display:none}
 #message{padding:20px;background:white;border-radius:10px}
 footer{text-align:center;padding:20px;color:#667085}
+.small{color:#667085;font-size:14px}
 @media(max-width:600px){
 .container{padding:12px}
 .card{padding:16px}
 }
-</style>
-</head><body><header>
+</style></head><body><header>
 <h2>SMARTBIZ AI</h2>
 <p>Administrator Dashboard</p>
 <a href="dashboard.html">← Dashboard</a>
@@ -53,6 +53,12 @@ footer{text-align:center;padding:20px;color:#667085}
 <div class="stat">2</div>
 <p>English and French</p>
 </div></div><div class="card">
+<h2>User Management</h2>
+<p>Manage platform registration statistics.</p><p><strong>Registered accounts:</strong>
+<span id="managedUsers">Loading...</span></p><p class="small" id="lastUpdated">Last update: Not yet updated</p><button id="refreshButton" onclick="loadStats()">
+Refresh Statistics
+</button><p class="small" id="refreshMessage"></p>
+</div><div class="card">
 <h2>Platform Services</h2>
 <ul>
 <li>AI Writer</li>
@@ -70,6 +76,9 @@ footer{text-align:center;padding:20px;color:#667085}
 </main><footer>
 SmartBiz AI - Your Business, Smarter with AI.
 </footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
+
+let adminAuthorized=false;
+
 (async function(){
 
 const message=document.getElementById("message");
@@ -86,18 +95,12 @@ return;
 const {data:isAdmin,error:adminError}=
 await supabaseClient.rpc("is_admin");
 
-if(adminError){
-message.textContent="Administrator verification failed.";
+if(adminError || isAdmin!==true){
+message.textContent="Access denied. Administrator permission required.";
 return;
 }
 
-if(isAdmin!==true){
-message.textContent="Access denied. Administrator permission required.";
-setTimeout(()=>{
-window.location.replace("dashboard.html");
-},2000);
-return;
-}
+adminAuthorized=true;
 
 message.style.display="none";
 document.getElementById("adminContent").style.display="block";
@@ -105,29 +108,7 @@ document.getElementById("adminContent").style.display="block";
 document.getElementById("adminEmail").textContent=
 "Connected account: "+data.session.user.email;
 
-// Load administrator statistics from Supabase
-const {data:stats,error:statsError}=
-await supabaseClient.rpc("admin_user_stats");
-
-if(statsError){
-console.error("Statistics error:",statsError);
-document.getElementById("usersCount").textContent="Error";
-document.getElementById("users7Days").textContent="Error";
-document.getElementById("users30Days").textContent="Error";
-return;
-}
-
-const result=Array.isArray(stats)?stats[0]:stats;
-
-if(result){
-document.getElementById("usersCount").textContent=result.total_users;
-document.getElementById("users7Days").textContent=result.users_last_7_days;
-document.getElementById("users30Days").textContent=result.users_last_30_days;
-}else{
-document.getElementById("usersCount").textContent="0";
-document.getElementById("users7Days").textContent="0";
-document.getElementById("users30Days").textContent="0";
-}
+await loadStats();
 
 }catch(error){
 
@@ -138,9 +119,62 @@ console.error(error);
 
 })();
 
+async function loadStats(){
+
+if(!adminAuthorized)return;
+
+const button=document.getElementById("refreshButton");
+const refreshMessage=document.getElementById("refreshMessage");
+
+button.disabled=true;
+button.textContent="Loading...";
+refreshMessage.textContent="Updating statistics...";
+
+try{
+
+const {data,error}=await supabaseClient.rpc("admin_user_stats");
+
+if(error)throw error;
+
+const result=Array.isArray(data)?data[0]:data;
+
+if(!result)throw new Error("No statistics returned.");
+
+document.getElementById("usersCount").textContent=result.total_users;
+document.getElementById("users7Days").textContent=result.users_last_7_days;
+document.getElementById("users30Days").textContent=result.users_last_30_days;
+
+document.getElementById("managedUsers").textContent=result.total_users;
+
+const now=new Date();
+
+document.getElementById("lastUpdated").textContent=
+"Last update: "+now.toLocaleString();
+
+refreshMessage.textContent="Statistics updated successfully.";
+
+}catch(error){
+
+console.error("Statistics error:",error);
+
+refreshMessage.textContent=
+"Unable to update statistics. Please try again.";
+
+}catchDummyPlaceholder{
+
+}
+
+button.disabled=false;
+button.textContent="Refresh Statistics";
+
+}
+
 async function logout(){
+
 await supabaseClient.auth.signOut();
 window.location.replace("login.html");
+
 }
+
 </script></body>
 </html>
