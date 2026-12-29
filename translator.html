@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBiz AI - Translator</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 25px;
+}
+h1, .intro { text-align: center; }
+label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+}
+select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+textarea { min-height: 180px; }
+button {
+    margin-top: 18px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+#result {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #eef3ff;
+    color: #17233d;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SmartBiz <span>AI</span></div>
+    <nav><a href="dashboard.html">Dashboard</a></nav>
+</header>
+
+<main class="container">
+
+<h1>🌍 AI Translator</h1>
+<p class="intro">
+Translate business texts and professional documents.
+</p>
+
+<label>Source Language</label>
+<select id="source">
+    <option value="Auto">Detect Language</option>
+    <option value="English">English</option>
+    <option value="French">French</option>
+    <option value="Spanish">Spanish</option>
+    <option value="Portuguese">Portuguese</option>
+    <option value="Arabic">Arabic</option>
+    <option value="German">German</option>
+    <option value="Italian">Italian</option>
+</select>
+
+<label>Target Language</label>
+<select id="target">
+    <option value="French">French</option>
+    <option value="English">English</option>
+    <option value="Spanish">Spanish</option>
+    <option value="Portuguese">Portuguese</option>
+    <option value="Arabic">Arabic</option>
+    <option value="German">German</option>
+    <option value="Italian">Italian</option>
+</select>
+
+<label>Text to Translate</label>
+<textarea id="inputText"
+placeholder="Enter the text you want to translate..."></textarea>
+
+<button onclick="translateText()">Translate Text</button>
+
+<div id="result"></div>
+
+<button id="copyButton" onclick="copyTranslation()" style="display:none;">
+Copy Translation
+</button>
+
+<p style="font-size:13px;text-align:center;">
+Demo version: real AI translation will be connected later.
+</p>
+
+</main>
+
+<script>
+function translateText() {
+    const source = document.getElementById("source").value;
+    const target = document.getElementById("target").value;
+    const input = document.getElementById("inputText").value.trim();
+
+    if (!input) {
+        alert("Please enter a text to translate.");
+        return;
+    }
+
+    if (source === target) {
+        alert("Choose two different languages.");
+        return;
+    }
+
+    const result = document.getElementById("result");
+
+    result.textContent =
+        "SMARTBIZ AI - TRANSLATION\n\n" +
+        "Source language: " + source + "\n" +
+        "Target language: " + target + "\n\n" +
+        "Original text:\n" + input + "\n\n" +
+        "Translation:\n" +
+        "[Your translated text will appear here when the translation engine is connected.]\n\n" +
+        "Demo version: this is not an actual translation.";
+
+    result.style.display = "block";
+    document.getElementById("copyButton").style.display = "inline-block";
+}
+
+function copyTranslation() {
+    const text = document.getElementById("result").textContent;
+
+    navigator.clipboard.writeText(text)
+    .then(() => alert("Text copied successfully!"))
+    .catch(() => alert("Please select and copy the text manually."));
+}
+</script>
+
+</body>
+</html>
