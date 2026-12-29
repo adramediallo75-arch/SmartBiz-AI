@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBiz AI - Business Plan</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 25px;
+}
+.container h1, .container .intro {
+    text-align: center;
+}
+.container label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+}
+.container input,
+.container select,
+.container textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+.container textarea {
+    min-height: 110px;
+}
+.container button {
+    margin-top: 20px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+#result {
+    display: none;
+    margin-top: 25px;
+    padding: 22px;
+    background: #eef3ff;
+    color: #17233d;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SmartBiz <span>AI</span></div>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+<main class="container">
+
+<h1>📊 AI Business Plan</h1>
+
+<p class="intro">
+Create a professional business plan for your project.
+</p>
+
+<label>Business Name</label>
+<input type="text" id="businessName"
+placeholder="Example: SmartBiz Company">
+
+<label>Business Sector</label>
+<select id="sector">
+    <option>Retail and Commerce</option>
+    <option>Agriculture and Farming</option>
+    <option>Technology</option>
+    <option>Food and Restaurant</option>
+    <option>Transport and Logistics</option>
+    <option>Education and Training</option>
+    <option>Health and Services</option>
+    <option>Other</option>
+</select>
+
+<label>Language</label>
+<select id="language">
+    <option>English</option>
+    <option>French</option>
+</select>
+
+<label>Project Description</label>
+<textarea id="description"
+placeholder="Describe your business project..."></textarea>
+
+<label>Starting Budget</label>
+<input type="number" id="budget"
+placeholder="Enter your budget">
+
+<label>Business Location</label>
+<input type="text" id="location"
+placeholder="City and country">
+
+<button onclick="generatePlan()">Generate Business Plan</button>
+
+<div id="result"></div>
+
+<button id="copyButton" onclick="copyPlan()" style="display:none;">
+Copy Business Plan
+</button>
+
+<p style="font-size:13px;text-align:center;">
+Demo version: real AI business plan generation will be connected later.
+</p>
+
+</main>
+
+<script>
+function generatePlan() {
+
+    const name = document.getElementById("businessName").value.trim();
+    const sector = document.getElementById("sector").value;
+    const language = document.getElementById("language").value;
+    const description = document.getElementById("description").value.trim();
+    const budget = document.getElementById("budget").value;
+    const location = document.getElementById("location").value.trim();
+
+    if (!name || !description || !budget || !location) {
+        alert("Please complete all the required fields.");
+        return;
+    }
+
+    const result = document.getElementById("result");
+
+    let plan;
+
+    if (language === "French") {
+
+        plan =
+"SMARTBIZ AI - PLAN D'AFFAIRES\n\n" +
+"1. PRÉSENTATION DU PROJET\n" +
+"Nom : " + name + "\n" +
+"Secteur : " + sector + "\n" +
+"Localisation : " + location + "\n\n" +
+"2. DESCRIPTION DE L'ACTIVITÉ\n" +
+description + "\n\n" +
+"3. BUDGET DE DÉMARRAGE\n" +
+"Budget annoncé : " + budget + "\n\n" +
+"4. OBJECTIFS DU PROJET\n" +
+"Définir les objectifs commerciaux, financiers et opérationnels du projet.\n\n" +
+"5. CLIENTÈLE CIBLE\n" +
+"Identifier les clients potentiels et leurs besoins.\n\n" +
+"6. STRATÉGIE COMMERCIALE\n" +
+"Développer une stratégie de vente et de communication adaptée au marché.\n\n" +
+"7. ORGANISATION\n" +
+"Définir les ressources humaines, matérielles et techniques nécessaires.\n\n" +
+"8. ANALYSE DES RISQUES\n" +
+"Identifier les difficultés possibles et prévoir des solutions adaptées.\n\n" +
+"9. PLAN D'ACTION\n" +
+"Établir les étapes de lancement, de suivi et de développement.\n\n" +
+"NOTE : Modèle de démonstration. Les données financières et les prévisions détaillées doivent être étudiées avant toute décision.";
+
+    } else {
+
+        plan =
+"SMARTBIZ AI - BUSINESS PLAN\n\n" +
+"1. PROJECT PRESENTATION\n" +
+"Name: " + name + "\n" +
+"Sector: " + sector + "\n" +
+"Location: " + location + "\n\n" +
+"2. BUSINESS DESCRIPTION\n" +
+description + "\n\n" +
+"3. STARTING BUDGET\n" +
+"Declared budget: " + budget + "\n\n" +
+"4. BUSINESS OBJECTIVES\n" +
+"Define the commercial, financial and operational objectives of the project.\n\n" +
+"5. TARGET CUSTOMERS\n" +
+"Identify potential customers and their needs.\n\n" +
+"6. MARKETING STRATEGY\n" +
+"Develop a sales and communication strategy adapted to the market.\n\n" +
+"7. ORGANIZATION\n" +
+"Define the human, material and technical resources required.\n\n" +
+"8. RISK ANALYSIS\n" +
+"Identify possible challenges and prepare suitable solutions.\n\n" +
+"9. ACTION PLAN\n" +
+"Establish the steps for launching, monitoring and developing the business.\n\n" +
+"NOTE: Demonstration template. Detailed financial data and forecasts must be studied before making decisions.";
+    }
+
+    result.textContent = plan;
+    result.style.display = "block";
+    document.getElementById("copyButton").style.display = "inline-block";
+}
+
+function copyPlan() {
+    const text = document.getElementById("result").textContent;
+
+    navigator.clipboard.writeText(text)
+    .then(() => alert("Business plan copied successfully!"))
+    .catch(() => alert("Please select and copy the text manually."));
+}
+</script>
+
+</body>
+</html>
