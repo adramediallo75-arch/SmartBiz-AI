@@ -4,14 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SmartBiz AI - Dashboard</title>
-
 <link rel="stylesheet" href="style.css">
 
 <style>
-.dashboard {
-    padding: 30px 7%;
-}
-
+.dashboard { padding: 30px 7%; }
 .welcome {
     background: #071a36;
     color: white;
@@ -19,13 +15,11 @@
     border-radius: 12px;
     margin-bottom: 30px;
 }
-
 .tool-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
 }
-
 .tool {
     background: white;
     color: #071a36;
@@ -33,9 +27,7 @@
     border-radius: 12px;
     box-shadow: 0 4px 12px #ddd;
 }
-
-.tool button,
-.tool a {
+.tool button, .tool a {
     display: inline-block;
     background: #2563eb;
     color: white;
@@ -46,7 +38,6 @@
     cursor: pointer;
     text-decoration: none;
 }
-
 .logout-btn {
     background: #dc2626;
     color: white;
@@ -62,7 +53,6 @@
 
 <header>
     <div class="logo">SmartBiz <span>AI</span></div>
-
     <nav>
         <a href="index.html">Home</a>
         <button class="logout-btn" onclick="logout()">Logout</button>
@@ -96,7 +86,7 @@
         <div class="tool">
             <h3>📊 AI Business Plan</h3>
             <p>Develop business plans and projects.</p>
-            <button onclick="openTool('AI Business Plan')">Open Tool</button>
+            <a href="business-plan.html">Open Tool</a>
         </div>
 
         <div class="tool">
@@ -118,7 +108,6 @@
         </div>
 
     </div>
-
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -135,7 +124,6 @@ async function logout() {
 
     localStorage.removeItem("smartbiz_name");
     localStorage.removeItem("smartbiz_user");
-
     window.location.href = "login.html";
 }
 
