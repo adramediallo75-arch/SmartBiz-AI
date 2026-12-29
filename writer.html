@@ -81,12 +81,16 @@ footer{text-align:center;color:#7a8495;padding:20px}
 <div id="output" class="output"></div>
 <button class="secondary" onclick="copyContent()">📋 Copy Content</button>
 <button class="secondary" onclick="generateContent()">🔄 Regenerate</button>
-</div></div><footer>SmartBiz AI – Your Business, Smarter with AI.</footer></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
+</div></div><footer>SmartBiz AI – Your Business, Smarter with AI.</footer>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
+
 const loading=document.getElementById("loading");
 const app=document.getElementById("app");
 
 async function checkUser(){
+
 try{
+
 if(typeof supabaseClient==="undefined"){
 throw new Error("Supabase client unavailable");
 }
@@ -100,13 +104,43 @@ window.location.replace("login.html");
 return;
 }
 
+// Check whether AI Writer is enabled
+const {data:enabled,error:toolError}=
+await supabaseClient.rpc("check_ai_tool",{
+p_tool_key:"writer"
+});
+
+if(toolError){
+throw toolError;
+}
+
+if(enabled!==true){
+
+loading.innerHTML=`
+<div style="max-width:450px;margin:auto;padding:25px">
+<h2>Temporarily unavailable</h2>
+<p>AI Writer is currently disabled by the administrator.</p>
+<a href="dashboard.html">Return to Dashboard</a>
+</div>`;
+
+return;
+}
+
 loading.style.display="none";
 app.style.display="block";
 
 }catch(error){
-loading.innerHTML="<h2>Connection error</h2><p>Please refresh the page or try again later.</p>";
-console.error(error);
+
+console.error("Writer access error:",error);
+
+loading.innerHTML=`
+<h2>Connection error</h2>
+<p>Unable to verify AI Writer availability.</p>
+<p>Please refresh the page or try again later.</p>
+<a href="dashboard.html">Return to Dashboard</a>`;
+
 }
+
 }
 
 checkUser();
@@ -201,6 +235,7 @@ content=fr?
 `MESSAGE MARKETING – ${subject}\n\nPUBLIC CIBLE\n${audience}\n\nACCROCHE\n${opening[style]} ${subject} !\n\nMESSAGE PRINCIPAL\n${detail}\n\nOBJECTIF\nPrésenter clairement notre proposition et encourager les personnes intéressées à découvrir notre offre.\n\nAPPEL À L'ACTION\n${call}\n\n${brand}`:
 `MARKETING MESSAGE – ${subject}\n\nTARGET AUDIENCE\n${audience}\n\nHOOK\n${opening[style]} ${subject}!\n\nMAIN MESSAGE\n${detail}\n\nOBJECTIVE\nClearly present our proposal and encourage interested people to discover our offer.\n\nCALL TO ACTION\n${call}\n\n${brand}`;
 break;
+
 }
 
 if(length==="long"){
@@ -210,12 +245,15 @@ content+="\n\n"+(fr?
 }
 
 lastContent=content;
+
 document.getElementById("output").textContent=content;
 document.getElementById("result").style.display="block";
 document.getElementById("result").scrollIntoView({behavior:"smooth"});
+
 }
 
 async function copyContent(){
+
 if(!lastContent)return;
 
 try{
@@ -224,6 +262,8 @@ alert("Content copied successfully!");
 }catch(error){
 alert("Copy unavailable. Please select and copy the text manually.");
 }
+
 }
+
 </script></body>
 </html>
