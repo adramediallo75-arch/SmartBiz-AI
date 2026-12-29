@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBiz AI - Assistant</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 25px;
+}
+h1, .intro { text-align: center; }
+label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+}
+select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+textarea { min-height: 150px; }
+button {
+    margin-top: 18px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+#result {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #eef3ff;
+    color: #17233d;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SmartBiz <span>AI</span></div>
+    <nav><a href="dashboard.html">Dashboard</a></nav>
+</header>
+
+<main class="container">
+
+<h1>🤖 AI Business Assistant</h1>
+
+<p class="intro">
+Your intelligent assistant for everyday business tasks.
+</p>
+
+<label>Choose a category</label>
+<select id="category">
+    <option>Business Advice</option>
+    <option>Business Ideas</option>
+    <option>Management</option>
+    <option>Customer Service</option>
+    <option>Marketing Advice</option>
+    <option>Productivity</option>
+    <option>Problem Solving</option>
+</select>
+
+<label>Language</label>
+<select id="language">
+    <option>English</option>
+    <option>French</option>
+</select>
+
+<label>How can I help your business?</label>
+<textarea id="question"
+placeholder="Describe your question or business problem..."></textarea>
+
+<button onclick="askAssistant()">Ask SmartBiz AI</button>
+
+<div id="result"></div>
+
+<button id="copyButton" onclick="copyAnswer()" style="display:none;">
+Copy Answer
+</button>
+
+<p style="font-size:13px;text-align:center;">
+Demo version: real AI assistant will be connected later.
+</p>
+
+</main>
+
+<script>
+function askAssistant() {
+
+    const category = document.getElementById("category").value;
+    const language = document.getElementById("language").value;
+    const question = document.getElementById("question").value.trim();
+
+    if (!question) {
+        alert("Please enter your question.");
+        return;
+    }
+
+    let answer;
+
+    if (language === "French") {
+        answer =
+"SMARTBIZ AI - ASSISTANT PROFESSIONNEL\n\n" +
+"Catégorie : " + category + "\n\n" +
+"Votre question :\n" + question + "\n\n" +
+"1. ANALYSE\nIdentifiez clairement le problème et les informations disponibles.\n\n" +
+"2. OBJECTIF\nDéfinissez le résultat que vous souhaitez obtenir.\n\n" +
+"3. SOLUTIONS POSSIBLES\nComparez plusieurs solutions adaptées à votre activité.\n\n" +
+"4. PLAN D'ACTION\nChoisissez les actions prioritaires et fixez des délais.\n\n" +
+"5. SUIVI\nÉvaluez les résultats et ajustez votre stratégie.\n\n" +
+"Note : ceci est une réponse modèle de démonstration, pas une réponse générée par IA.";
+    } else {
+        answer =
+"SMARTBIZ AI - BUSINESS ASSISTANT\n\n" +
+"Category: " + category + "\n\n" +
+"Your question:\n" + question + "\n\n" +
+"1. ANALYSIS\nClearly identify the problem and the available information.\n\n" +
+"2. OBJECTIVE\nDefine the result you want to achieve.\n\n" +
+"3. POSSIBLE SOLUTIONS\nCompare different solutions suitable for your business.\n\n" +
+"4. ACTION PLAN\nChoose priority actions and set deadlines.\n\n" +
+"5. FOLLOW-UP\nEvaluate the results and adjust your strategy.\n\n" +
+"Note: This is a demonstration template, not an AI-generated answer.";
+    }
+
+    const result = document.getElementById("result");
+    result.textContent = answer;
+    result.style.display = "block";
+
+    document.getElementById("copyButton").style.display = "inline-block";
+}
+
+function copyAnswer() {
+    const text = document.getElementById("result").textContent;
+
+    navigator.clipboard.writeText(text)
+    .then(() => alert("Answer copied successfully!"))
+    .catch(() => alert("Please select and copy the text manually."));
+}
+</script>
+
+</body>
+</html>
