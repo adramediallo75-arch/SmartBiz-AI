@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBiz AI - Invoice</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 25px;
+}
+.container h1, .intro {
+    text-align: center;
+}
+.container label {
+    display: block;
+    margin-top: 16px;
+    font-weight: bold;
+}
+.container input, .container select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+.item-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+.item-row input {
+    min-width: 0;
+}
+button {
+    margin-top: 18px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+#invoiceResult {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    background: white;
+    color: #17233d;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+.total {
+    font-size: 22px;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 20px;
+}
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #invoiceResult, #invoiceResult * {
+        visibility: visible;
+    }
+    #invoiceResult {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+    }
+    .no-print {
+        display: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SmartBiz <span>AI</span></div>
+    <nav><a href="dashboard.html">Dashboard</a></nav>
+</header>
+
+<main class="container">
+
+<h1>🧾 AI Invoice Generator</h1>
+<p class="intro">Create professional invoices for your business.</p>
+
+<label>Company Name</label>
+<input id="company" placeholder="Your company name">
+
+<label>Customer Name</label>
+<input id="customer" placeholder="Customer name">
+
+<label>Invoice Number</label>
+<input id="invoiceNumber" placeholder="Example: INV-001">
+
+<label>Invoice Date</label>
+<input type="date" id="invoiceDate">
+
+<label>Currency</label>
+<select id="currency">
+    <option value="FCFA">FCFA</option>
+    <option value="USD">USD</option>
+    <option value="EUR">EUR</option>
+    <option value="GBP">GBP</option>
+</select>
+
+<h3>Products or Services</h3>
+
+<div id="items">
+    <div class="item-row">
+        <input class="description" placeholder="Product or service">
+        <input class="quantity" type="number" min="1" value="1" placeholder="Quantity">
+        <input class="price" type="number" min="0" step="0.01" placeholder="Unit price">
+    </div>
+</div>
+
+<button type="button" onclick="addItem()">+ Add Item</button>
+<br>
+
+<label>Additional Notes</label>
+<input id="notes" placeholder="Payment terms or additional information">
+
+<button type="button" onclick="generateInvoice()">Generate Invoice</button>
+
+<div id="invoiceResult"></div>
+
+<button id="printButton" class="no-print" onclick="window.print()" style="display:none;">
+Print / Save as PDF
+</button>
+
+</main>
+
+<script>
+document.getElementById("invoiceDate").value =
+    new Date().toISOString().slice(0, 10);
+
+function addItem() {
+    const row = document.createElement("div");
+    row.className = "item-row";
+
+    row.innerHTML = `
+        <input class="description" placeholder="Product or service">
+        <input class="quantity" type="number" min="1" value="1" placeholder="Quantity">
+        <input class="price" type="number" min="0" step="0.01" placeholder="Unit price">
+    `;
+
+    document.getElementById("items").appendChild(row);
+}
+
+function generateInvoice() {
+    const company = document.getElementById("company").value.trim();
+    const customer = document.getElementById("customer").value.trim();
+    const number = document.getElementById("invoiceNumber").value.trim();
+    const date = document.getElementById("invoiceDate").value;
+    const currency = document.getElementById("currency").value;
+    const notes = document.getElementById("notes").value.trim();
+
+    if (!company || !customer || !number || !date) {
+        alert("Please complete all invoice information.");
+        return;
+    }
+
+    const descriptions = document.querySelectorAll(".description");
+    const quantities = document.querySelectorAll(".quantity");
+    const prices = document.querySelectorAll(".price");
+
+    let rows = "";
+    let total = 0;
+
+    for (let i = 0; i < descriptions.length; i++) {
+        const desc = descriptions[i].value.trim();
+        const qty = Number(quantities[i].value);
+        const price = Number(prices[i].value);
+
+        if (!desc || !Number.isFinite(qty) || !Number.isFinite(price) ||
+            qty <= 0 || price < 0) {
+            alert("Please check every product, quantity and price.");
+            return;
+        }
+
+        const subtotal = qty * price;
+        total += subtotal;
+
+        rows += `
+            <tr>
+                <td>${escapeHTML(desc)}</td>
+                <td>${qty}</td>
+                <td>${price.toLocaleString()}</td>
+                <td>${subtotal.toLocaleString()}</td>
+            </tr>
+        `;
+    }
+
+    const result = document.getElementById("invoiceResult");
+
+    result.innerHTML = `
+        <h1>INVOICE</h1>
+        <h3>${escapeHTML(company)}</h3>
+        <p><strong>Invoice:</strong> ${escapeHTML(number)}</p>
+        <p><strong>Date:</strong> ${escapeHTML(date)}</p>
+        <p><strong>Bill To:</strong> ${escapeHTML(customer)}</p>
+
+        <table style="width:100%;border-collapse:collapse;margin-top:25px;">
+            <thead>
+                <tr>
+                    <th align="left">Description</th>
+                    <th>Qty</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+        </table>
+
+        <div class="total">
+            TOTAL: ${total.toLocaleString()} ${currency}
+        </div>
+
+        <p><strong>Notes:</strong> ${escapeHTML(notes || "Thank you for your business.")}</p>
+    `;
+
+    result.style.display = "block";
+    document.getElementById("printButton").style.display = "inline-block";
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+</script>
+
+</body>
+</html>
