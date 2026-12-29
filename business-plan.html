@@ -1,331 +1,353 @@
-<!DOCTYPE html><html lang="fr">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartBiz AI - Business Plan</title><style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f4f9;color:#17233b}
-header{background:#101d38;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-header a{color:white;text-decoration:none}
-.container{max-width:1000px;margin:25px auto;padding:15px}
-.card{background:white;padding:22px;margin-bottom:20px;border-radius:12px;box-shadow:0 3px 12px #00000010}
-h1,h2{color:#173c76}
-label{display:block;font-weight:bold;margin-top:15px}
-input,select,textarea{width:100%;padding:12px;margin-top:7px;border:1px solid #ccd4e0;border-radius:7px;font-size:15px}
-textarea{min-height:100px;resize:vertical}
-button{border:0;padding:13px 18px;border-radius:7px;cursor:pointer;font-weight:bold;margin-top:15px}
-.primary{background:#1765d1;color:white}
-.secondary{background:#e8edf5;color:#17233b}
-.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.level{border:2px solid #dce3ee;border-radius:9px;padding:15px}
-.level input{width:auto}
-#result{display:none;background:white;padding:25px;border-radius:10px;margin-top:25px}
-#document{line-height:1.7}
-#document h2{border-bottom:2px solid #1765d1;padding-bottom:8px;margin-top:30px}
-#document h3{color:#315b91}
-table{border-collapse:collapse;width:100%;margin:15px 0}
-th,td{border:1px solid #ccd4e0;padding:9px;text-align:left}
-th{background:#eaf0fa}
-.note{background:#fff4d6;padding:12px;border-radius:7px;margin-top:15px}
-.actions button{margin-right:8px}
-footer{text-align:center;padding:25px;color:#667}
-@media(max-width:600px){.container{padding:10px}.card{padding:15px}#result{padding:15px}table{font-size:12px}}
-@media print{
-header,.container>.card,.actions,footer{display:none!important}
-body{background:white}
-#result{display:block!important;margin:0;padding:10px}
-#document{font-size:12px}
-#document h2{page-break-after:avoid}
-tr{page-break-inside:avoid}
+<title>AI Business Plan - SmartBiz AI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    margin: 0;
+    color: #172033;
 }
-</style></head><body><header>
-<h2 style="color:white;margin:0">SMARTBIZ AI</h2>
-<a href="dashboard.html">← Dashboard</a>
-</header><div class="container"><div class="card">
-<h1>AI Business Plan</h1>
-<p>Create a detailed business plan for your company or project.</p><label>Business Plan Type</label>
+.container {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 20px;
+}
+.header {
+    background: #10234b;
+    color: white;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.header a { color: white; text-decoration: none; }
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px #00000010;
+}
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 14px;
+}
+input, textarea, select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #ccd3df;
+    border-radius: 7px;
+    font-size: 15px;
+}
+textarea { min-height: 85px; }
+button {
+    background: #1769e0;
+    color: white;
+    border: 0;
+    padding: 13px 18px;
+    margin: 10px 6px 0 0;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover { background: #0d4eae; }
+#result {
+    white-space: pre-wrap;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #667085;
+}
+@media print {
+    .no-print, .header, footer { display: none !important; }
+    body { background: white; }
+    .card { box-shadow: none; }
+}
+</style>
+</head>
 
-<div class="levels">
-<div class="level">
-<label><input type="radio" name="level" value="simple" checked> Simple</label>
-<p>Présentation synthétique.</p>
+<body>
+
+<div class="container">
+
+<div class="header no-print">
+    <h2>SMARTBIZ AI</h2>
+    <a href="dashboard.html">← Dashboard</a>
 </div>
-<div class="level">
-<label><input type="radio" name="level" value="professional"> Professional</label>
-<p>Business plan détaillé.</p>
+
+<div class="card no-print">
+    <h1>AI Business Plan</h1>
+    <p>Create a detailed business plan for your company or project.</p>
+
+    <label>Business Plan Type</label>
+    <select id="planType">
+        <option value="Simple">Simple</option>
+        <option value="Professional">Professional</option>
+        <option value="Financing">Financing</option>
+    </select>
+
+    <label>Language</label>
+    <select id="language">
+        <option value="Français">Français</option>
+        <option value="English">English</option>
+    </select>
+
+    <label>Business Name</label>
+    <input id="businessName" placeholder="Company name">
+
+    <label>Business Sector</label>
+    <input id="sector" placeholder="Agriculture, technology, commerce...">
+
+    <label>Business Location</label>
+    <input id="location" placeholder="City, country">
+
+    <label>Promoter Name</label>
+    <input id="promoter" placeholder="Promoter name">
+
+    <label>Project Description</label>
+    <textarea id="description"></textarea>
+
+    <label>Starting Budget (FCFA)</label>
+    <input id="budget" type="number" min="0" placeholder="0">
+
+    <label>Products or Services</label>
+    <textarea id="products"></textarea>
+
+    <label>Target Customers</label>
+    <textarea id="customers"></textarea>
+
+    <label>Competitors</label>
+    <textarea id="competitors"></textarea>
+
+    <label>Marketing Strategy</label>
+    <textarea id="marketing"></textarea>
+
+    <label>Human Resources</label>
+    <textarea id="humanResources"></textarea>
+
+    <label>Equipment and Materials</label>
+    <textarea id="equipment"></textarea>
+
+    <label>Expected Monthly Sales (FCFA)</label>
+    <input id="sales" type="number" min="0" placeholder="0">
+
+    <label>Expected Monthly Expenses (FCFA)</label>
+    <input id="expenses" type="number" min="0" placeholder="0">
+
+    <label>Other Information</label>
+    <textarea id="other"></textarea>
+
+    <button onclick="generatePlan()">Generate Business Plan</button>
+    <button onclick="window.print()">Download / Save as PDF</button>
+    <button onclick="copyPlan()">Copy Business Plan</button>
 </div>
-<div class="level">
-<label><input type="radio" name="level" value="financing"> Financing</label>
-<p>Préparation d'un dossier de financement.</p>
+
+<div class="card">
+    <h2>Generated Business Plan</h2>
+    <div id="result">Your business plan will appear here.</div>
 </div>
-</div><label>Language</label>
-<select id="language">
 
-<option value="fr">Français</option>
-<option value="en">English</option>
-</select><label>Business Name</label>
-<input id="name" placeholder="Nom de l'entreprise">
-
-<label>Business Sector</label>
-<input id="sector" placeholder="Agriculture, élevage, commerce...">
-
-<label>Business Location</label>
-<input id="location" placeholder="Ville, région, pays">
-
-<label>Promoter Name</label>
-<input id="promoter" placeholder="Nom du promoteur">
-
-<label>Project Description</label>
-
-<textarea id="description" placeholder="Décrivez votre projet..."></textarea><label>Starting Budget (FCFA)</label>
-<input id="budget" type="number" min="0" placeholder="Ex: 2000000">
-
-<label>Products or Services</label>
-
-<textarea id="products" placeholder="Produits ou services proposés..."></textarea><label>Target Customers</label>
-
-<textarea id="customers" placeholder="Qui sont vos clients ?"></textarea><label>Competitors</label>
-
-<textarea id="competitors" placeholder="Vos principaux concurrents..."></textarea><label>Marketing Strategy</label>
-
-<textarea id="marketing" placeholder="Comment allez-vous attirer les clients ?"></textarea><label>Human Resources</label>
-
-<textarea id="staff" placeholder="Personnel et responsabilités..."></textarea><label>Equipment and Materials</label>
-
-<textarea id="equipment" placeholder="Matériels et équipements nécessaires..."></textarea><label>Expected Monthly Sales (FCFA)</label>
-<input id="sales" type="number" min="0" placeholder="Ex: 1500000">
-
-<label>Expected Monthly Expenses (FCFA)</label>
-<input id="expenses" type="number" min="0" placeholder="Ex: 1000000">
-
-<label>Other Information</label>
-
-<textarea id="other" placeholder="Informations complémentaires..."></textarea><button class="primary" onclick="generatePlan()">Generate Business Plan</button>
-
-</div><div id="result">
-<div class="actions">
-<button class="primary" onclick="window.print()">Download / Save as PDF</button>
-<button class="secondary" onclick="copyPlan()">Copy Business Plan</button>
 </div>
-<div id="document"></div>
-</div></div><footer>
+
+<footer>
 SmartBiz AI - Your Business, Smarter with AI.
-</footer><script>
-function val(id){
-return document.getElementById(id).value.trim();
+</footer>
+
+<script>
+function value(id) {
+    return document.getElementById(id).value.trim();
 }
 
-function esc(s){
-return String(s||"Non renseigné").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
+function generatePlan() {
+    const language = value("language");
+    const type = value("planType");
 
-function generatePlan(){
+    const name = value("businessName") || "Not provided";
+    const sector = value("sector") || "Not provided";
+    const location = value("location") || "Not provided";
+    const promoter = value("promoter") || "Not provided";
+    const description = value("description") || "Not provided";
+    const budget = Number(value("budget")) || 0;
+    const products = value("products") || "Not provided";
+    const customers = value("customers") || "Not provided";
+    const competitors = value("competitors") || "Not provided";
+    const marketing = value("marketing") || "Not provided";
+    const human = value("humanResources") || "Not provided";
+    const equipment = value("equipment") || "Not provided";
+    const sales = Number(value("sales")) || 0;
+    const expenses = Number(value("expenses")) || 0;
+    const other = value("other") || "Not provided";
 
-const name=val("name");
-const sector=val("sector");
-const location=val("location");
-const promoter=val("promoter");
-const description=val("description");
-const budget=Number(val("budget"));
-const products=val("products");
-const customers=val("customers");
-const competitors=val("competitors");
-const marketing=val("marketing");
-const staff=val("staff");
-const equipment=val("equipment");
-const sales=Number(val("sales"));
-const expenses=Number(val("expenses"));
-const other=val("other");
+    const balance = sales - expenses;
 
-const fr=val("language")==="fr";
-const level=document.querySelector('input[name="level"]:checked').value;
+    let output = "";
 
-if(!name||!sector||!location||!description||!budget||budget<0){
-alert(fr?"Remplissez les informations obligatoires.":"Complete the required fields.");
-return;
-}
+    if (language === "Français") {
+        output = `
+PLAN D'AFFAIRES
+================================
 
-if(sales<0||expenses<0){
-alert("Les montants ne peuvent pas être négatifs.");
-return;
-}
+1. PRÉSENTATION DU PROJET
 
-const money=n=>Number(n).toLocaleString("fr-FR")+" FCFA";
-const monthly= sales-expenses;
-const annualSales=sales*12;
-const annualExpenses=expenses*12;
-const annualResult=monthly*12;
+Nom du projet : ${name}
+Secteur : ${sector}
+Localisation : ${location}
+Promoteur : ${promoter}
+Type de plan : ${type}
 
-let sections=[];
+2. RÉSUMÉ EXÉCUTIF
 
-if(level==="simple"){
-sections=[
-["Résumé exécutif","Présenter le projet, son objectif et son budget."],
-["Promoteur","Présenter le responsable du projet et ses compétences."],
-["Présentation du projet","Expliquer l'origine et les activités prévues."],
-["Marché et clientèle","Décrire le marché et les clients ciblés."],
-["Concurrence","Identifier les concurrents et les avantages du projet."],
-["Produits et services","Présenter l'offre commerciale."],
-["Marketing et ventes","Décrire les méthodes pour attirer les clients."],
-["Organisation","Présenter les ressources humaines et matérielles."],
-["Finances","Présenter les investissements, recettes et dépenses."],
-["Risques et conclusion","Présenter les risques et les recommandations."]
-];
-}else{
-sections=[
-["Résumé exécutif","Synthèse du projet, du marché et des objectifs."],
-["Présentation du promoteur","Expérience, compétences et responsabilités."],
-["Présentation générale du projet","Origine, justification et description détaillée."],
-["Étude du secteur d'activité","Analyse du secteur et de ses perspectives."],
-["Étude du marché","Demande, offre, tendances et environnement."],
-["Analyse de la clientèle","Identification des clients et de leurs besoins."],
-["Analyse de la concurrence","Présentation des concurrents et positionnement."],
-["Produits et services","Description détaillée de l'offre."],
-["Stratégie marketing","Communication, publicité et acquisition de clients."],
-["Stratégie commerciale","Distribution, prix et méthodes de vente."],
-["Organisation et gestion","Organisation administrative et fonctionnement."],
-["Ressources humaines","Personnel, missions et compétences nécessaires."],
-["Moyens matériels et techniques","Équipements, installations et outils nécessaires."],
-["Plan d'investissement","Détail des investissements à réaliser."],
-["Charges d'exploitation","Dépenses régulières et coûts de fonctionnement."],
-["Prévisions des ventes","Objectifs commerciaux et estimation des recettes."],
-["Analyse financière","Analyse des recettes, dépenses et résultats."],
-["Plan de financement","Sources de financement et besoins financiers."],
-["Analyse des risques","Risques commerciaux, techniques et financiers."],
-["Mesures de prévention","Solutions pour réduire les risques."],
-["Calendrier de réalisation","Étapes et calendrier de mise en œuvre."],
-["Suivi et évaluation","Indicateurs permettant de suivre les résultats."],
-["Perspectives de développement","Possibilités d'expansion et de croissance."],
-["Conclusion et recommandations","Synthèse et recommandations."]
-];
-}
+${description}
 
-let html=`
-<h1 style="text-align:center">${fr?"PLAN D'AFFAIRES":"BUSINESS PLAN"}</h1>
-<h2 style="text-align:center">${esc(name)}</h2>
-<p style="text-align:center">${esc(location)}</p>
-<hr>
+Le projet consiste à développer une activité dans le secteur ${sector}, située à ${location}. Son promoteur est ${promoter}.
 
-<h2>${fr?"1. Informations générales":"1. General Information"}</h2>
-<table>
-<tr><th>Information</th><th>Details</th></tr>
-<tr><td>${fr?"Entreprise":"Business"}</td><td>${esc(name)}</td></tr>
-<tr><td>${fr?"Secteur":"Sector"}</td><td>${esc(sector)}</td></tr>
-<tr><td>${fr?"Localisation":"Location"}</td><td>${esc(location)}</td></tr>
-<tr><td>${fr?"Promoteur":"Promoter"}</td><td>${esc(promoter)}</td></tr>
-<tr><td>${fr?"Budget initial":"Starting budget"}</td><td>${money(budget)}</td></tr>
-</table>
+3. DESCRIPTION DES PRODUITS ET SERVICES
+
+${products}
+
+4. ANALYSE DE LA CLIENTÈLE
+
+${customers}
+
+5. ANALYSE DE LA CONCURRENCE
+
+${competitors}
+
+6. STRATÉGIE MARKETING
+
+${marketing}
+
+7. RESSOURCES HUMAINES
+
+${human}
+
+8. ÉQUIPEMENTS ET MATÉRIELS
+
+${equipment}
+
+9. PLAN FINANCIER
+
+Budget initial : ${budget.toLocaleString("fr-FR")} FCFA
+Ventes mensuelles prévues : ${sales.toLocaleString("fr-FR")} FCFA
+Dépenses mensuelles prévues : ${expenses.toLocaleString("fr-FR")} FCFA
+Solde mensuel prévisionnel : ${balance.toLocaleString("fr-FR")} FCFA
+
+10. INFORMATIONS COMPLÉMENTAIRES
+
+${other}
+
+11. CONCLUSION
+
+Ce projet présente une proposition d'activité qui devra être étudiée et adaptée aux réalités du marché local. Les prévisions financières sont indicatives et doivent être vérifiées avant toute décision de financement.
+
+================================
+SMARTBIZ AI
+Your Business, Smarter with AI.
 `;
+    } else {
+        output = `
+BUSINESS PLAN
+================================
 
-sections.forEach((s,i)=>{
-html+=`<h2>${i+1}. ${esc(s[0])}</h2><p><strong>${esc(s[1])}</strong></p>`;
+1. PROJECT PRESENTATION
 
-switch(i){
-case 0:
-html+=`<p>${esc(description)}</p><p>${fr?"Le budget de démarrage déclaré est de":"The declared starting budget is"} ${money(budget)}.</p>`;
-break;
-case 1:
-html+=`<p>${fr?"Promoteur :":"Promoter:"} ${esc(promoter)}.</p><p>${fr?"Le promoteur assurera la supervision et la gestion générale du projet.":"The promoter will supervise and manage the project."}</p>`;
-break;
-case 2:
-html+=`<p>${esc(description)}</p><p>${fr?"Le projet sera implanté à":"The project will be located in"} ${esc(location)}.</p>`;
-break;
-case 3:
-html+=`<p>${fr?"Le projet appartient au secteur":"The project belongs to the"} ${esc(sector)}.</p><p>${fr?"Une étude locale devra vérifier les tendances, les fournisseurs et les conditions d'exploitation.":"A local study must verify trends, suppliers and operating conditions."}</p>`;
-break;
-case 4:
-html+=`<p>${fr?"L'étude de marché devra mesurer la demande, les prix, l'offre existante et les habitudes d'achat.":"Market research must measure demand, prices, existing supply and purchasing habits."}</p>`;
-break;
-case 5:
-html+=`<p>${esc(customers)}</p>`;
-break;
-case 6:
-html+=`<p>${esc(competitors)}</p><p>${fr?"Une comparaison des prix et de la qualité permettra de définir le positionnement.":"A comparison of prices and quality will help define positioning."}</p>`;
-break;
-case 7:
-html+=`<p>${esc(products)}</p>`;
-break;
-case 8:
-html+=`<p>${esc(marketing)}</p>`;
-break;
-case 9:
-html+=`<ul><li>${fr?"Définir les prix":"Set prices"}</li><li>${fr?"Organiser les ventes":"Organize sales"}</li><li>${fr?"Suivre les commandes":"Track orders"}</li><li>${fr?"Fidéliser les clients":"Retain customers"}</li></ul>`;
-break;
-case 10:
-html+=`<p>${fr?"La gestion devra couvrir les achats, les ventes, les stocks, les dépenses et le suivi administratif.":"Management will cover purchases, sales, inventory, expenses and administration."}</p>`;
-break;
-case 11:
-html+=`<p>${esc(staff)}</p>`;
-break;
-case 12:
-html+=`<p>${esc(equipment)}</p>`;
-break;
-case 13:
-html+=`<table><tr><th>${fr?"Investissement":"Investment"}</th><th>${fr?"Montant":"Amount"}</th></tr><tr><td>${fr?"Budget total disponible":"Total available budget"}</td><td>${money(budget)}</td></tr><tr><td>${fr?"Construction et installations":"Construction and facilities"}</td><td>${fr?"À chiffrer":"To estimate"}</td></tr><tr><td>${fr?"Équipements":"Equipment"}</td><td>${fr?"À chiffrer":"To estimate"}</td></tr><tr><td>${fr?"Approvisionnement initial":"Initial supplies"}</td><td>${fr?"À chiffrer":"To estimate"}</td></tr><tr><td>${fr?"Fonds de roulement":"Working capital"}</td><td>${fr?"À chiffrer":"To estimate"}</td></tr></table>`;
-break;
-case 14:
-html+=`<p>${fr?"Dépenses mensuelles déclarées :":"Declared monthly expenses:"} ${money(expenses)}.</p><p>${fr?"Dépenses annuelles estimées :":"Estimated annual expenses:"} ${money(annualExpenses)}.</p>`;
-break;
-case 15:
-html+=`<p>${fr?"Ventes mensuelles déclarées :":"Declared monthly sales:"} ${money(sales)}.</p><p>${fr?"Ventes annuelles estimées :":"Estimated annual sales:"} ${money(annualSales)}.</p>`;
-break;
-case 16:
-html+=`<table><tr><th>${fr?"Indicateur":"Indicator"}</th><th>${fr?"Mensuel":"Monthly"}</th><th>${fr?"Annuel":"Annual"}</th></tr><tr><td>${fr?"Recettes":"Revenue"}</td><td>${money(sales)}</td><td>${money(annualSales)}</td></tr><tr><td>${fr?"Dépenses":"Expenses"}</td><td>${money(expenses)}</td><td>${money(annualExpenses)}</td></tr><tr><td>${fr?"Solde prévisionnel":"Estimated balance"}</td><td>${money(monthly)}</td><td>${money(annualResult)}</td></tr></table><p>${fr?"Ce solde ne correspond pas nécessairement au bénéfice net. Les impôts, amortissements et autres charges doivent être étudiés.":"This balance is not necessarily net profit. Taxes, depreciation and other expenses must be considered."}</p>`;
-break;
-case 17:
-html+=`<p>${fr?"Le financement devra préciser les apports personnels, les emprunts éventuels et les autres sources de financement.":"Financing must specify personal contributions, possible loans and other sources."}</p><p>${fr?"Budget de départ déclaré :":"Declared starting budget:"} ${money(budget)}.</p>`;
-break;
-case 18:
-html+=`<ul><li>${fr?"Demande commerciale insuffisante":"Insufficient demand"}</li><li>${fr?"Hausse des coûts":"Rising costs"}</li><li>${fr?"Difficultés d'approvisionnement":"Supply difficulties"}</li><li>${fr?"Problèmes techniques":"Technical problems"}</li><li>${fr?"Manque de trésorerie":"Cash flow shortage"}</li></ul>`;
-break;
-case 19:
-html+=`<ul><li>${fr?"Suivre les dépenses":"Monitor expenses"}</li><li>${fr?"Comparer les fournisseurs":"Compare suppliers"}</li><li>${fr?"Constituer une réserve financière":"Build a financial reserve"}</li><li>${fr?"Contrôler la qualité":"Monitor quality"}</li></ul>`;
-break;
-case 20:
-html+=`<ol><li>${fr?"Étude et préparation":"Research and preparation"}</li><li>${fr?"Mobilisation du financement":"Financing"}</li><li>${fr?"Acquisition du matériel":"Equipment acquisition"}</li><li>${fr?"Lancement des activités":"Business launch"}</li><li>${fr?"Suivi des résultats":"Monitoring results"}</li></ol>`;
-break;
-case 21:
-html+=`<p>${fr?"Les indicateurs à suivre comprennent les ventes, les dépenses, le nombre de clients, les stocks et la trésorerie.":"Indicators include sales, expenses, customer numbers, inventory and cash flow."}</p>`;
-break;
-case 22:
-html+=`<p>${fr?"Le développement pourra se faire progressivement en fonction des résultats et des capacités financières.":"Development can proceed gradually according to results and financial capacity."}</p>`;
-break;
-case 23:
-html+=`<p>${esc(other)}</p><p>${fr?"Le projet devra s'appuyer sur des données vérifiées, un budget détaillé et un suivi rigoureux.":"The project should rely on verified data, a detailed budget and careful monitoring."}</p>`;
-break;
-}
-});
+Business name: ${name}
+Sector: ${sector}
+Location: ${location}
+Promoter: ${promoter}
+Plan type: ${type}
 
-html+=`
-<h2>${fr?"Simulation financière sur 3 ans":"Three-Year Financial Simulation"}</h2>
-<p>${fr?"Hypothèse : les recettes et dépenses mensuelles restent constantes.":"Assumption: monthly revenue and expenses remain constant."}</p>
-<table>
-<tr><th>${fr?"Année":"Year"}</th><th>${fr?"Recettes":"Revenue"}</th><th>${fr?"Dépenses":"Expenses"}</th><th>${fr?"Solde":"Balance"}</th></tr>
-${[1,2,3].map(y=>`<tr><td>${y}</td><td>${money(annualSales)}</td><td>${money(annualExpenses)}</td><td>${money(annualResult)}</td></tr>`).join("")}
-</table>
-<h2>${fr?"Informations complémentaires":"Additional Information"}</h2>
-<p>${esc(other)}</p>
-<div class="note"><strong>${fr?"Avertissement :":"Disclaimer:"}</strong>
-${fr?"Ce document est une simulation préparatoire basée sur les informations saisies. Il ne remplace pas une étude de marché, des devis réels ou une analyse financière professionnelle. Les données doivent être vérifiées avant toute demande de financement.":"This is a preliminary simulation based on entered information. It does not replace market research, real quotations or professional financial analysis. Verify all data before applying for financing."}
-</div>
+2. EXECUTIVE SUMMARY
+
+${description}
+
+The project aims to develop a business in the ${sector} sector, located in ${location}. The promoter is ${promoter}.
+
+3. PRODUCTS AND SERVICES
+
+${products}
+
+4. TARGET CUSTOMERS
+
+${customers}
+
+5. COMPETITIVE ANALYSIS
+
+${competitors}
+
+6. MARKETING STRATEGY
+
+${marketing}
+
+7. HUMAN RESOURCES
+
+${human}
+
+8. EQUIPMENT AND MATERIALS
+
+${equipment}
+
+9. FINANCIAL PLAN
+
+Initial budget: ${budget.toLocaleString("en-US")} FCFA
+Expected monthly sales: ${sales.toLocaleString("en-US")} FCFA
+Expected monthly expenses: ${expenses.toLocaleString("en-US")} FCFA
+Estimated monthly balance: ${balance.toLocaleString("en-US")} FCFA
+
+10. ADDITIONAL INFORMATION
+
+${other}
+
+11. CONCLUSION
+
+This project presents a business proposal that should be studied and adapted to local market conditions. Financial projections are indicative and should be verified before any financing decision.
+
+================================
+SMARTBIZ AI
+Your Business, Smarter with AI.
 `;
+    }
 
-document.getElementById("document").innerHTML=html;
-document.getElementById("result").style.display="block";
-document.getElementById("result").scrollIntoView({behavior:"smooth"});
+    document.getElementById("result").textContent = output;
 }
 
-function copyPlan(){
-const text=document.getElementById("document").innerText;
-if(navigator.clipboard){
-navigator.clipboard.writeText(text).then(()=>{
-alert("Business Plan copied!");
-}).catch(()=>alert("Copy unavailable. Use Print / PDF."));
-}else{
-alert("Use Print / PDF to save your document.");
+function copyPlan() {
+    const text = document.getElementById("result").innerText;
+
+    if (!text || text === "Your business plan will appear here.") {
+        alert("Generate your business plan first.");
+        return;
+    }
+
+    navigator.clipboard.writeText(text)
+        .then(() => alert("Business plan copied successfully!"))
+        .catch(() => alert("Copy failed. Please select and copy the text manually."));
 }
-}
-</script></body>
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+(async function () {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error || !data.session) {
+        alert("Veuillez vous connecter pour accéder au Business Plan.");
+        window.location.href = "login.html";
+    }
+})();
+</script>
+
+</body>
 </html>
