@@ -2,8 +2,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartBiz AI Writer</title>
-<style>
+<title>SmartBiz AI Writer</title><style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f5fa;color:#172033}
 header{background:#101d3a;color:white;padding:22px 16px;text-align:center}
@@ -21,10 +20,12 @@ button{border:0;padding:13px 18px;border-radius:8px;font-size:15px;font-weight:b
 .output{white-space:pre-wrap;line-height:1.7;font-size:15px;overflow-wrap:anywhere}
 .notice{font-size:13px;color:#68748a;line-height:1.5}
 #result{display:none}
-footer{text-align:center;color:#7a8495;padding:20px;font-size:13px}
-</style>
-</head>
-<body><header>
+footer{text-align:center;color:#7a8495;padding:20px}
+#app{display:none}
+</style></head><body><div id="loading" style="text-align:center;padding:60px">
+<h2>Loading SmartBiz AI...</h2>
+<p>Please wait.</p>
+</div><div id="app"><header>
 <h1>✍️ SmartBiz AI Writer</h1>
 <p>Your Business, Smarter with AI.</p>
 </header><div class="container"><div class="card">
@@ -80,27 +81,58 @@ footer{text-align:center;color:#7a8495;padding:20px;font-size:13px}
 <div id="output" class="output"></div>
 <button class="secondary" onclick="copyContent()">📋 Copy Content</button>
 <button class="secondary" onclick="generateContent()">🔄 Regenerate</button>
-</div></div><footer>SmartBiz AI – Your Business, Smarter with AI.</footer><script>
-let lastContent = "";
+</div></div><footer>SmartBiz AI – Your Business, Smarter with AI.</footer></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
+const loading=document.getElementById("loading");
+const app=document.getElementById("app");
+
+async function checkUser(){
+try{
+if(typeof supabaseClient==="undefined"){
+throw new Error("Supabase client unavailable");
+}
+
+const {data,error}=await supabaseClient.auth.getSession();
+
+if(error)throw error;
+
+if(!data.session){
+window.location.replace("login.html");
+return;
+}
+
+loading.style.display="none";
+app.style.display="block";
+
+}catch(error){
+loading.innerHTML="<h2>Connection error</h2><p>Please refresh the page or try again later.</p>";
+console.error(error);
+}
+}
+
+checkUser();
+
+let lastContent="";
 
 function generateContent(){
+
 const type=document.getElementById("type").value;
 const lang=document.getElementById("language").value;
 const style=document.getElementById("style").value;
 const length=document.getElementById("length").value;
 
-const brand=document.getElementById("brand").value.trim() || "Our Business";
-const audience=document.getElementById("audience").value.trim() || "our customers";
+const brand=document.getElementById("brand").value.trim()||"Our Business";
+const audience=document.getElementById("audience").value.trim()||"our customers";
 const subject=document.getElementById("subject").value.trim();
 const idea=document.getElementById("idea").value.trim();
 const action=document.getElementById("action").value.trim();
 
-if(!subject || !idea){
+if(!subject||!idea){
 alert(lang==="fr"?"Veuillez remplir le sujet et décrire votre idée.":"Please enter the subject and describe your idea.");
 return;
 }
 
 const fr=lang==="fr";
+
 const opening={
 professional:fr?"Nous sommes heureux de vous présenter":"We are pleased to introduce",
 creative:fr?"Découvrez une nouvelle façon de":"Discover a new way to",
@@ -108,30 +140,30 @@ persuasive:fr?"Vous recherchez une solution efficace pour":"Are you looking for 
 friendly:fr?"Bonjour à tous ! Aujourd'hui, nous souhaitons vous présenter":"Hello everyone! Today, we would like to introduce"
 };
 
-const call=action || (fr?"Contactez-nous pour en savoir plus.":"Contact us to learn more.");
+const call=action||(fr?"Contactez-nous pour en savoir plus.":"Contact us to learn more.");
 
-let content="";
 let detail=idea;
+
 if(length==="long"){
 detail=idea+"\n\n"+(fr?
 "Notre objectif est de proposer une solution adaptée aux besoins de notre public, en mettant l'accent sur la qualité, la valeur et la satisfaction des clients.":
 "Our goal is to provide a solution adapted to our audience's needs, with a focus on quality, value and customer satisfaction.");
-}else if(length==="short"){
-detail=idea;
 }
+
+let content="";
 
 switch(type){
 
 case "facebook":
 content=fr?
-`${brand}\n\n${opening[style]} ${subject} !\n\n${detail}\n\nNotre engagement : apporter de la valeur à ${audience}.\n\n${call}\n\n#Entreprise #Innovation #Business #${brand.replace(/\s/g,"")}`:
-`${brand}\n\n${opening[style]} ${subject}!\n\n${detail}\n\nOur commitment is to bring value to ${audience}.\n\n${call}\n\n#Business #Innovation #Entrepreneurship #${brand.replace(/\s/g,"")}`;
+`${brand}\n\n${opening[style]} ${subject} !\n\n${detail}\n\nNotre engagement : apporter de la valeur à ${audience}.\n\n${call}\n\n#Entreprise #Innovation #Business`:
+`${brand}\n\n${opening[style]} ${subject}!\n\n${detail}\n\nOur commitment is to bring value to ${audience}.\n\n${call}\n\n#Business #Innovation #Entrepreneurship`;
 break;
 
 case "instagram":
 content=fr?
-`✨ ${subject}\n\n${detail}\n\n💡 Une solution pensée pour ${audience}.\n\n📩 ${call}\n\n#Business #Entrepreneuriat #Innovation #Entrepreneur #${brand.replace(/\s/g,"")}`:
-`✨ ${subject}\n\n${detail}\n\n💡 A solution designed for ${audience}.\n\n📩 ${call}\n\n#Business #Entrepreneurship #Innovation #Success #${brand.replace(/\s/g,"")}`;
+`✨ ${subject}\n\n${detail}\n\n💡 Une solution pensée pour ${audience}.\n\n📩 ${call}\n\n#Business #Entrepreneuriat #Innovation #Entrepreneur`:
+`✨ ${subject}\n\n${detail}\n\n💡 A solution designed for ${audience}.\n\n📩 ${call}\n\n#Business #Entrepreneurship #Innovation #Success`;
 break;
 
 case "advertisement":
@@ -142,8 +174,8 @@ break;
 
 case "product":
 content=fr?
-`FICHE PRODUIT : ${subject}\n\nMarque : ${brand}\nPublic cible : ${audience}\n\nPRÉSENTATION\n${detail}\n\nAVANTAGES\n• Une solution répondant à un besoin précis.\n• Une proposition adaptée au public ciblé.\n• Une présentation claire de sa valeur.\n\nINFORMATIONS IMPORTANTES\nPour connaître les caractéristiques, les conditions et la disponibilité, contactez notre équipe.\n\n${call}`:
-`PRODUCT DESCRIPTION: ${subject}\n\nBrand: ${brand}\nTarget audience: ${audience}\n\nOVERVIEW\n${detail}\n\nKEY BENEFITS\n• Designed to address a specific need.\n• A proposal adapted to the target audience.\n• Clear presentation of its value.\n\nMORE INFORMATION\nContact our team for specifications, terms and availability.\n\n${call}`;
+`FICHE PRODUIT : ${subject}\n\nMarque : ${brand}\nPublic cible : ${audience}\n\nPRÉSENTATION\n${detail}\n\nAVANTAGES\n• Une solution répondant à un besoin précis.\n• Une proposition adaptée au public ciblé.\n• Une présentation claire de sa valeur.\n\nINFORMATIONS IMPORTANTES\nContactez notre équipe pour connaître les caractéristiques et la disponibilité.\n\n${call}`:
+`PRODUCT DESCRIPTION: ${subject}\n\nBrand: ${brand}\nTarget audience: ${audience}\n\nOVERVIEW\n${detail}\n\nKEY BENEFITS\n• Designed to address a specific need.\n• A proposal adapted to the target audience.\n• Clear presentation of its value.\n\nMORE INFORMATION\nContact our team for specifications and availability.\n\n${call}`;
 break;
 
 case "email":
@@ -173,8 +205,8 @@ break;
 
 if(length==="long"){
 content+="\n\n"+(fr?
-"NOTE : Avant publication, vérifiez les informations commerciales, les prix, les caractéristiques et les coordonnées. Ajoutez uniquement des éléments que votre entreprise peut réellement confirmer.":
-"NOTE: Before publishing, verify all business information, prices, specifications and contact details. Include only information your business can confirm.");
+"NOTE : Avant publication, vérifiez les informations commerciales, les prix, les caractéristiques et les coordonnées.":
+"NOTE: Before publishing, verify all business information, prices, specifications and contact details.");
 }
 
 lastContent=content;
@@ -185,11 +217,12 @@ document.getElementById("result").scrollIntoView({behavior:"smooth"});
 
 async function copyContent(){
 if(!lastContent)return;
+
 try{
 await navigator.clipboard.writeText(lastContent);
 alert("Content copied successfully!");
-}catch(e){
-alert("Copy is unavailable in this browser. Please select and copy the text manually.");
+}catch(error){
+alert("Copy unavailable. Please select and copy the text manually.");
 }
 }
 </script></body>
