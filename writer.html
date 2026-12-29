@@ -12,76 +12,124 @@
 
 body {
     margin: 0;
+    padding: 20px;
     font-family: Arial, sans-serif;
     background: #0b1220;
     color: white;
-    padding: 20px;
 }
 
 .container {
-    max-width: 750px;
-    margin: 30px auto;
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.back {
+    color: #65b5ff;
+    text-decoration: none;
 }
 
 h1 {
     color: #4da3ff;
+    margin-top: 25px;
+}
+
+.subtitle {
+    color: #bdc9dc;
+    line-height: 1.6;
 }
 
 .card {
     background: #17243a;
-    padding: 22px;
+    padding: 25px;
     border-radius: 14px;
+    margin-top: 25px;
 }
 
 label {
     display: block;
-    margin-top: 18px;
-    margin-bottom: 8px;
+    margin: 18px 0 8px;
+    font-weight: bold;
 }
 
-input, select, textarea {
+select, textarea, input {
     width: 100%;
-    padding: 13px;
+    padding: 14px;
+    border: 1px solid #40516c;
     border-radius: 8px;
-    border: none;
     background: #263750;
     color: white;
     font-size: 15px;
 }
 
 textarea {
-    min-height: 120px;
+    min-height: 150px;
     resize: vertical;
 }
 
 button {
-    width: 100%;
-    padding: 14px;
-    margin-top: 20px;
     border: none;
     border-radius: 8px;
+    padding: 14px;
     background: #1684ff;
     color: white;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
 }
 
 button:active {
     background: #0864c9;
 }
 
-#result {
-    margin-top: 20px;
-    padding: 15px;
-    background: #263750;
-    border-radius: 8px;
-    min-height: 100px;
-    white-space: pre-wrap;
+.generate {
+    width: 100%;
+    margin-top: 25px;
 }
 
-.back {
-    color: #65b5ff;
-    text-decoration: none;
+.secondary {
+    background: #334966;
+    width: 48%;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#result {
+    background: #263750;
+    border: 1px solid #40516c;
+    padding: 18px;
+    border-radius: 8px;
+    min-height: 130px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+    line-height: 1.7;
+}
+
+.note {
+    color: #fbbf24;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    color: #8998ad;
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+@media(max-width:500px) {
+    .actions {
+        flex-direction: column;
+    }
+
+    .secondary {
+        width: 100%;
+    }
 }
 </style>
 </head>
@@ -94,26 +142,170 @@ button:active {
 
 <h1>SmartBiz AI Writer ✍️</h1>
 
-<p>Create professional content for your business.</p>
+<p class="subtitle">
+Create professional content for your business.
+Save time, communicate better and grow your business.
+</p>
 
 <div class="card">
 
 <label>What do you want to create?</label>
 
 <select id="type">
-<option>Facebook Post</option>
-<option>Instagram Caption</option>
-<option>Business Advertisement</option>
-<option>Product Description</option>
-<option>Professional Email</option>
-<option>Blog Article</option>
+<option value="Facebook Post">Facebook Post</option>
+<option value="Instagram Caption">Instagram Caption</option>
+<option value="Business Advertisement">Business Advertisement</option>
+<option value="Product Description">Product Description</option>
+<option value="Professional Email">Professional Email</option>
+<option value="Blog Article">Blog Article</option>
+<option value="Business Presentation">Business Presentation</option>
+<option value="Marketing Message">Marketing Message</option>
 </select>
 
 <label>Language</label>
 
 <select id="language">
-<option>English</option>
-<option>French</option>
+<option value="English">English</option>
+<option value="French">French</option>
 </select>
 
-<label>Describe
+<label>Writing Style</label>
+
+<select id="style">
+<option value="Professional">Professional</option>
+<option value="Creative">Creative</option>
+<option value="Persuasive">Persuasive</option>
+<option value="Friendly">Friendly</option>
+</select>
+
+<label>Content Length</label>
+
+<select id="length">
+<option value="Short">Short</option>
+<option value="Medium">Medium</option>
+<option value="Long">Long</option>
+</select>
+
+<label>Describe your idea</label>
+
+<textarea id="idea"
+placeholder="Describe your business, product, service or idea..."></textarea>
+
+<button class="generate" onclick="generateText()">
+✨ Generate Content
+</button>
+
+<p class="note">
+Demo version: real AI generation will be connected later.
+</p>
+
+<label>Generated Content</label>
+
+<div id="result">
+Your content will appear here.
+</div>
+
+<div class="actions">
+
+<button class="secondary" onclick="copyText()">
+📋 Copy Content
+</button>
+
+<button class="secondary" onclick="generateText()">
+🔄 Regenerate
+</button>
+
+</div>
+
+</div>
+
+<footer>
+SmartBiz AI – Your Business, Smarter with AI.
+</footer>
+
+</div>
+
+<script>
+
+function generateText() {
+
+    const type = document.getElementById("type").value;
+    const language = document.getElementById("language").value;
+    const style = document.getElementById("style").value;
+    const length = document.getElementById("length").value;
+    const idea = document.getElementById("idea").value.trim();
+
+    const result = document.getElementById("result");
+
+    if (!idea) {
+        alert("Please describe your idea first.");
+        return;
+    }
+
+    let content = "";
+
+    if (language === "English") {
+
+        content =
+        "SMARTBIZ AI - DEMONSTRATION\n\n" +
+        type + "\n\n" +
+        "Style: " + style + "\n" +
+        "Length: " + length + "\n\n" +
+        "Your business idea:\n" + idea + "\n\n" +
+        "Thank you for using SmartBiz AI. " +
+        "Your professional content will be generated here " +
+        "when the real AI service is connected.";
+
+    } else {
+
+        content =
+        "SMARTBIZ AI - DÉMONSTRATION\n\n" +
+        type + "\n\n" +
+        "Style : " + style + "\n" +
+        "Longueur : " + length + "\n\n" +
+        "Votre idée :\n" + idea + "\n\n" +
+        "Merci d'utiliser SmartBiz AI. " +
+        "Votre contenu professionnel sera généré ici " +
+        "lorsque le véritable service IA sera connecté.";
+    }
+
+    result.textContent = content;
+}
+
+function copyText() {
+
+    const text = document.getElementById("result").innerText;
+
+    if (!text || text === "Your content will appear here.") {
+        alert("Generate content first.");
+        return;
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+
+        navigator.clipboard.writeText(text)
+        .then(() => alert("Content copied successfully!"))
+        .catch(() => alert("Unable to copy content."));
+
+    } else {
+
+        const area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+
+        try {
+            document.execCommand("copy");
+            alert("Content copied successfully!");
+        } catch (error) {
+            alert("Unable to copy content.");
+        }
+
+        area.remove();
+    }
+}
+
+</script>
+
+</body>
+</html>
