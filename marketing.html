@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBiz AI - Marketing</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.marketing-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 25px;
+}
+.marketing-container h1 {
+    text-align: center;
+}
+.marketing-container p {
+    text-align: center;
+}
+.marketing-container label {
+    display: block;
+    margin-top: 20px;
+    font-weight: bold;
+}
+.marketing-container select,
+.marketing-container textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+.marketing-container textarea {
+    min-height: 130px;
+}
+.marketing-container button {
+    margin-top: 20px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #1769ff;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+#result {
+    margin-top: 25px;
+    padding: 20px;
+    background: #eef3ff;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    color: #17233d;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>SmartBiz AI</h2>
+    <a href="dashboard.html">Dashboard</a>
+</header>
+
+<main class="marketing-container">
+
+<h1>🚀 AI Marketing</h1>
+
+<p>
+Create marketing ideas and promotional campaigns for your business.
+</p>
+
+<label>What do you want to create?</label>
+<select id="type">
+    <option>Marketing Strategy</option>
+    <option>Advertising Campaign</option>
+    <option>Social Media Campaign</option>
+    <option>Product Promotion</option>
+    <option>Customer Attraction Ideas</option>
+    <option>Promotional Message</option>
+</select>
+
+<label>Language</label>
+<select id="language">
+    <option>English</option>
+    <option>French</option>
+</select>
+
+<label>Business Type</label>
+<input id="business" type="text"
+placeholder="Example: Clothing store, restaurant, poultry farm..."
+style="width:100%;padding:13px;box-sizing:border-box;">
+
+<label>Describe your marketing goal</label>
+<textarea id="idea"
+placeholder="Describe your product, service or marketing objective..."></textarea>
+
+<button onclick="generateMarketing()">Generate Marketing Plan</button>
+
+<div id="result" style="display:none;"></div>
+
+<button id="copyButton" onclick="copyResult()" style="display:none;">
+Copy Content
+</button>
+
+<p style="font-size:13px;">
+Demo version: real AI marketing generation will be connected later.
+</p>
+
+</main>
+
+<script>
+function generateMarketing() {
+    const type = document.getElementById("type").value;
+    const language = document.getElementById("language").value;
+    const business = document.getElementById("business").value.trim();
+    const idea = document.getElementById("idea").value.trim();
+
+    if (!business || !idea) {
+        alert("Please describe your business and marketing goal.");
+        return;
+    }
+
+    let result;
+
+    if (language === "French") {
+        result =
+"SMARTBIZ AI - PLAN MARKETING\n\n" +
+"Type : " + type + "\n" +
+"Entreprise : " + business + "\n" +
+"Objectif : " + idea + "\n\n" +
+"1. OBJECTIF\nDéfinir clairement le résultat recherché par votre campagne.\n\n" +
+"2. PUBLIC CIBLE\nIdentifier les personnes susceptibles d'être intéressées par votre offre.\n\n" +
+"3. MESSAGE PUBLICITAIRE\nPrésenter les avantages de votre produit ou service avec un message simple et convaincant.\n\n" +
+"4. CANAUX DE COMMUNICATION\nUtiliser les réseaux sociaux, les messages et les autres canaux adaptés à votre clientèle.\n\n" +
+"5. APPEL À L'ACTION\nInviter les clients intéressés à contacter votre entreprise ou à découvrir votre offre.\n\n" +
+"Note : ceci est un modèle de démonstration, pas une stratégie générée par IA.";
+    } else {
+        result =
+"SMARTBIZ AI - MARKETING PLAN\n\n" +
+"Type: " + type + "\n" +
+"Business: " + business + "\n" +
+"Goal: " + idea + "\n\n" +
+"1. OBJECTIVE\nDefine the result you want to achieve with your campaign.\n\n" +
+"2. TARGET AUDIENCE\nIdentify people who may be interested in your offer.\n\n" +
+"3. PROMOTIONAL MESSAGE\nPresent the benefits of your product or service in a clear and convincing way.\n\n" +
+"4. COMMUNICATION CHANNELS\nUse social media, messages and other channels suitable for your customers.\n\n" +
+"5. CALL TO ACTION\nInvite interested customers to contact your business or discover your offer.\n\n" +
+"Note: This is a demonstration template, not an AI-generated strategy.";
+    }
+
+    document.getElementById("result").textContent = result;
+    document.getElementById("result").style.display = "block";
+    document.getElementById("copyButton").style.display = "inline-block";
+}
+
+function copyResult() {
+    const text = document.getElementById("result").textContent;
+
+    navigator.clipboard.writeText(text)
+    .then(() => alert("Content copied successfully!"))
+    .catch(() => alert("Unable to copy. Please select the text manually."));
+}
+</script>
+
+</body>
+</html>
