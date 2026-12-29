@@ -2,23 +2,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartBiz AI - Admin</title>
-<link rel="stylesheet" href="style.css"><style>
+<title>SmartBiz AI - Admin</title><link rel="stylesheet" href="style.css"><style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6fc;font-family:Arial,sans-serif;color:#172033}
-header{background:#10234b;color:white;padding:20px}
-header a{color:white;text-decoration:none}
-.container{max-width:1100px;margin:auto;padding:20px}
-.card{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #0000000d}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
-.stat{font-size:28px;font-weight:bold;color:#1769e0;margin:10px 0}
-button{background:#1769e0;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer;font-weight:bold}
-button:hover{background:#104fae}
-button:disabled{opacity:.6;cursor:wait}
-#adminContent{display:none}
-#message{padding:20px;background:white;border-radius:10px}
-footer{text-align:center;padding:20px;color:#667085}
-.small{color:#667085;font-size:14px}
+
+body{
+margin:0;
+background:#f3f6fc;
+font-family:Arial,sans-serif;
+color:#172033;
+}
+
+header{
+background:#10234b;
+color:white;
+padding:20px;
+}
+
+header a{
+color:white;
+text-decoration:none;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:22px;
+border-radius:12px;
+margin-bottom:20px;
+box-shadow:0 3px 12px #0000000d;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+}
+
+.stat{
+font-size:28px;
+font-weight:bold;
+color:#1769e0;
+margin:10px 0;
+}
+
+button{
+background:#1769e0;
+color:white;
+border:0;
+padding:12px 18px;
+border-radius:7px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#104fae;
+}
+
+button:disabled{
+opacity:.6;
+cursor:wait;
+}
+
+#adminContent{
+display:none;
+}
+
+#message{
+padding:20px;
+background:white;
+border-radius:10px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+color:#667085;
+}
+
+.small{
+color:#667085;
+font-size:14px;
+}
+
 @media(max-width:600px){
 .container{padding:12px}
 .card{padding:16px}
@@ -27,7 +98,9 @@ footer{text-align:center;padding:20px;color:#667085}
 <h2>SMARTBIZ AI</h2>
 <p>Administrator Dashboard</p>
 <a href="dashboard.html">← Dashboard</a>
-</header><main class="container"><div id="message">Checking administrator access...</div><div id="adminContent"><h1>Administration Overview</h1>
+</header><main class="container"><div id="message">
+Checking administrator access...
+</div><div id="adminContent"><h1>Administration Overview</h1>
 <p>Welcome to SmartBiz AI Administration.</p><div class="grid"><div class="card">
 <h3>Total Users</h3>
 <div class="stat" id="usersCount">Loading...</div>
@@ -52,129 +125,162 @@ footer{text-align:center;padding:20px;color:#667085}
 <h3>Languages</h3>
 <div class="stat">2</div>
 <p>English and French</p>
-</div></div><div class="card">
-<h2>User Management</h2>
-<p>Manage platform registration statistics.</p><p><strong>Registered accounts:</strong>
-<span id="managedUsers">Loading...</span></p><p class="small" id="lastUpdated">Last update: Not yet updated</p><button id="refreshButton" onclick="loadStats()">
+</div></div><div class="card"><h2>User Management</h2><p>Manage platform registration statistics.</p><p>
+<strong>Registered accounts:</strong>
+<span id="managedUsers">Loading...</span>
+</p><p class="small" id="lastUpdated">
+Last update: Not yet updated
+</p><button id="refreshButton" onclick="loadStats()">
 Refresh Statistics
-</button><p class="small" id="refreshMessage"></p>
-</div><div class="card">
-<h2>Platform Services</h2>
-<ul>
+</button><p class="small" id="refreshMessage"></p></div><div class="card"><h2>Platform Services</h2><ul>
 <li>AI Writer</li>
 <li>AI Marketing</li>
 <li>AI Business Plan</li>
 <li>AI Invoice</li>
 <li>AI Translator</li>
 <li>AI Assistant</li>
-</ul>
-</div><div class="card">
-<h2>Administrator Account</h2>
-<p id="adminEmail"></p>
-<button onclick="logout()">Logout</button>
-</div></div>
-</main><footer>
+</ul></div><div class="card"><h2>Administrator Account</h2><p id="adminEmail"></p><button onclick="logout()">Logout</button>
+
+</div></div></main><footer>
 SmartBiz AI - Your Business, Smarter with AI.
 </footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
 
-let adminAuthorized=false;
+let adminAuthorized = false;
 
-(async function(){
+async function initializeAdmin(){
 
-const message=document.getElementById("message");
+const message = document.getElementById("message");
 
 try{
 
-const {data,error}=await supabaseClient.auth.getSession();
+const {data,error} =
+await supabaseClient.auth.getSession();
 
 if(error || !data.session){
+
 window.location.replace("login.html");
 return;
+
 }
 
-const {data:isAdmin,error:adminError}=
+const {data:isAdmin,error:adminError} =
 await supabaseClient.rpc("is_admin");
 
-if(adminError || isAdmin!==true){
-message.textContent="Access denied. Administrator permission required.";
+if(adminError){
+
+message.textContent =
+"Administrator verification failed.";
+
+console.error(adminError);
 return;
+
 }
 
-adminAuthorized=true;
+if(isAdmin !== true){
 
-message.style.display="none";
-document.getElementById("adminContent").style.display="block";
+message.textContent =
+"Access denied. Administrator permission required.";
 
-document.getElementById("adminEmail").textContent=
-"Connected account: "+data.session.user.email;
+return;
+
+}
+
+adminAuthorized = true;
+
+message.style.display = "none";
+
+document.getElementById("adminContent").style.display = "block";
+
+document.getElementById("adminEmail").textContent =
+"Connected account: " + data.session.user.email;
 
 await loadStats();
 
 }catch(error){
 
-message.textContent="Connection error. Please try again.";
+message.textContent =
+"Connection error. Please try again.";
+
 console.error(error);
 
 }
 
-})();
+}
 
 async function loadStats(){
 
-if(!adminAuthorized)return;
+if(!adminAuthorized) return;
 
-const button=document.getElementById("refreshButton");
-const refreshMessage=document.getElementById("refreshMessage");
+const button = document.getElementById("refreshButton");
 
-button.disabled=true;
-button.textContent="Loading...";
-refreshMessage.textContent="Updating statistics...";
+const refreshMessage =
+document.getElementById("refreshMessage");
+
+button.disabled = true;
+
+button.textContent = "Loading...";
+
+refreshMessage.textContent = "Updating statistics...";
 
 try{
 
-const {data,error}=await supabaseClient.rpc("admin_user_stats");
+const {data,error} =
+await supabaseClient.rpc("admin_user_stats");
 
-if(error)throw error;
+if(error) throw error;
 
-const result=Array.isArray(data)?data[0]:data;
+const result = Array.isArray(data) ? data[0] : data;
 
-if(!result)throw new Error("No statistics returned.");
+if(!result){
 
-document.getElementById("usersCount").textContent=result.total_users;
-document.getElementById("users7Days").textContent=result.users_last_7_days;
-document.getElementById("users30Days").textContent=result.users_last_30_days;
+throw new Error("No statistics returned.");
 
-document.getElementById("managedUsers").textContent=result.total_users;
+}
 
-const now=new Date();
+document.getElementById("usersCount").textContent =
+result.total_users;
 
-document.getElementById("lastUpdated").textContent=
-"Last update: "+now.toLocaleString();
+document.getElementById("users7Days").textContent =
+result.users_last_7_days;
 
-refreshMessage.textContent="Statistics updated successfully.";
+document.getElementById("users30Days").textContent =
+result.users_last_30_days;
+
+document.getElementById("managedUsers").textContent =
+result.total_users;
+
+document.getElementById("lastUpdated").textContent =
+"Last update: " + new Date().toLocaleString();
+
+refreshMessage.textContent =
+"Statistics updated successfully.";
 
 }catch(error){
 
 console.error("Statistics error:",error);
 
-refreshMessage.textContent=
+refreshMessage.textContent =
 "Unable to update statistics. Please try again.";
 
-}catchDummyPlaceholder{
+}finally{
+
+button.disabled = false;
+
+button.textContent = "Refresh Statistics";
 
 }
-
-button.disabled=false;
-button.textContent="Refresh Statistics";
 
 }
 
 async function logout(){
 
 await supabaseClient.auth.signOut();
+
 window.location.replace("login.html");
 
 }
+
+initializeAdmin();
 
 </script></body>
 </html>
