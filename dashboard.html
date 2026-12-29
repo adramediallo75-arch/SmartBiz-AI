@@ -90,4 +90,59 @@
         <div class="tool">
             <h3>📢 AI Marketing</h3>
             <p>Create advertising campaigns.</p>
-            <button onclick="openTool('AI
+            <a href="marketing.html">Open Tool</a>
+        </div>
+
+        <div class="tool">
+            <h3>📊 AI Business Plan</h3>
+            <p>Develop business plans and projects.</p>
+            <button onclick="openTool('AI Business Plan')">Open Tool</button>
+        </div>
+
+        <div class="tool">
+            <h3>🧾 AI Invoice</h3>
+            <p>Create professional business invoices.</p>
+            <button onclick="openTool('AI Invoice')">Open Tool</button>
+        </div>
+
+        <div class="tool">
+            <h3>🌍 AI Translator</h3>
+            <p>Translate your business documents.</p>
+            <button onclick="openTool('AI Translator')">Open Tool</button>
+        </div>
+
+        <div class="tool">
+            <h3>🤖 AI Assistant</h3>
+            <p>Get help with everyday business tasks.</p>
+            <button onclick="openTool('AI Assistant')">Open Tool</button>
+        </div>
+
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+async function logout() {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert("Logout failed: " + error.message);
+        return;
+    }
+
+    localStorage.removeItem("smartbiz_name");
+    localStorage.removeItem("smartbiz_user");
+
+    window.location.href = "login.html";
+}
+
+function openTool(name) {
+    alert(name + " will be available soon!");
+}
+</script>
+
+</body>
+</html>
