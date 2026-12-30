@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>SmartBiz AI - Dashboard</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -265,7 +264,7 @@ Votre espace intelligent de gestion d'entreprise.
 <div class="stat">
 <span data-fr="Outils disponibles" data-en="Available tools">
 Outils disponibles</span>
-<strong id="availableCount">6</strong>
+<strong id="availableCount">0</strong>
 </div>
 
 <div class="stat">
@@ -325,8 +324,7 @@ data-search="business plan projet entreprise">
 data-en="Prepare your business projects and plans.">
 Préparez vos projets et plans d'affaires.
 </p>
-<span class="badge available"
-data-fr="Disponible" data-en="Available">Disponible</span>
+<span class="badge available">Disponible</span>
 </a>
 
 <a class="tool-card" href="invoice.html"
@@ -340,8 +338,7 @@ data-search="facture invoice devis">
 data-en="Create and print your invoices.">
 Créez et imprimez vos factures.
 </p>
-<span class="badge available"
-data-fr="Disponible" data-en="Available">Disponible</span>
+<span class="badge available">Disponible</span>
 </a>
 
 <a class="tool-card" href="profit-calculator.html"
@@ -355,11 +352,10 @@ data-search="calcul bénéfice profit rentabilité">
 data-en="Calculate your costs, revenue and profits.">
 Calculez vos coûts, revenus et bénéfices.
 </p>
-<span class="badge available"
-data-fr="Page à développer" data-en="Page to develop">Page à développer</span>
+<span class="badge available">Disponible</span>
 </a>
 
-<a class="tool-card upcoming"
+<a class="tool-card" href="business-budget.html"
 data-tool="business-budget"
 data-search="budget entreprise dépenses">
 
@@ -370,10 +366,10 @@ data-search="budget entreprise dépenses">
 data-en="Organize your business budgets and expenses.">
 Organisez les budgets et dépenses de votre entreprise.
 </p>
-<span class="badge">Bientôt disponible</span>
+<span class="badge available">Disponible</span>
 </a>
 
-<a class="tool-card upcoming"
+<a class="tool-card" href="financial-planner.html"
 data-tool="financial-planner"
 data-search="finance planification financière">
 
@@ -384,10 +380,10 @@ data-search="finance planification financière">
 data-en="Plan your finances and goals.">
 Planifiez vos finances et vos objectifs.
 </p>
-<span class="badge">Bientôt disponible</span>
+<span class="badge available">Disponible</span>
 </a>
 
-<a class="tool-card upcoming"
+<a class="tool-card" href="product-comparison.html"
 data-tool="product-comparison"
 data-search="comparaison produits prix">
 
@@ -398,7 +394,7 @@ data-search="comparaison produits prix">
 data-en="Compare different products and their features.">
 Comparez plusieurs produits et leurs caractéristiques.
 </p>
-<span class="badge">Bientôt disponible</span>
+<span class="badge available">Disponible</span>
 </a>
 
 </section>
@@ -441,7 +437,7 @@ Préparez vos publications et campagnes marketing.
 <span class="badge available">Disponible</span>
 </a>
 
-<a class="tool-card upcoming"
+<a class="tool-card" href="social-media.html"
 data-tool="social-media"
 data-search="réseaux sociaux social media">
 
@@ -452,10 +448,10 @@ data-search="réseaux sociaux social media">
 data-en="Manage your social media.">
 Organisez vos réseaux sociaux.
 </p>
-<span class="badge">Bientôt disponible</span>
+<span class="badge available">Disponible</span>
 </a>
 
-<a class="tool-card upcoming"
+<a class="tool-card" href="content-calendar.html"
 data-tool="content-calendar"
 data-search="calendrier contenu publication">
 
@@ -466,10 +462,10 @@ data-search="calendrier contenu publication">
 data-en="Plan your posts and content.">
 Planifiez vos publications et contenus.
 </p>
-<span class="badge">Bientôt disponible</span>
+<span class="badge available">Disponible</span>
 </a>
 
-<a class="tool-card upcoming"
+<a class="tool-card" href="advertisement-creator.html"
 data-tool="advertisement"
 data-search="publicité annonce advertisement">
 
@@ -480,7 +476,7 @@ data-search="publicité annonce advertisement">
 data-en="Create your advertisements.">
 Préparez vos annonces publicitaires.
 </p>
-<span class="badge">Bientôt disponible</span>
+<span class="badge available">Disponible</span>
 </a>
 
 </section>
@@ -534,20 +530,17 @@ data-en="👤 My Profile">
 </h2>
 
 <section class="panel">
-    <h3 data-fr="Informations du compte"
-        data-en="Account Information">
-        Informations du compte
-    </h3>
+<h3 data-fr="Informations du compte"
+data-en="Account Information">Informations du compte</h3>
 
-    <p class="muted"
-       data-fr="Adresse e-mail du compte connecté :"
-       data-en="Connected account email:">
-       Adresse e-mail du compte connecté :
-    </p>
+<p class="muted"
+data-fr="Adresse e-mail du compte connecté :"
+data-en="Connected account email:">
+Adresse e-mail du compte connecté :
+</p>
 
-    <p id="profileEmail" class="profile-email">Chargement...</p>
+<p id="profileEmail" class="profile-email">Chargement...</p>
 </section>
-
 
 <!-- FAVORIS -->
 
@@ -558,13 +551,12 @@ data-en="⭐ My Favorite Tools">
 </h2>
 
 <section class="tools" id="favoritesGrid">
-    <p class="muted"
-       data-fr="Aucun favori pour le moment."
-       data-en="No favorites yet.">
-       Aucun favori pour le moment.
-    </p>
+<p class="muted"
+data-fr="Aucun favori pour le moment."
+data-en="No favorites yet.">
+Aucun favori pour le moment.
+</p>
 </section>
-
 
 <!-- ABONNEMENT -->
 
@@ -576,31 +568,30 @@ data-en="💎 My Subscription">
 
 <section class="panel">
 
-    <h3 data-fr="Gérez votre abonnement"
-        data-en="Manage your subscription">
-        Gérez votre abonnement
-    </h3>
+<h3 data-fr="Gérez votre abonnement"
+data-en="Manage your subscription">
+Gérez votre abonnement
+</h3>
 
-    <p class="muted"
-       data-fr="Consultez votre formule et les informations de votre compte."
-       data-en="View your plan and account information.">
-       Consultez votre formule et les informations de votre compte.
-    </p>
+<p class="muted"
+data-fr="Consultez votre formule et les informations de votre compte."
+data-en="View your plan and account information.">
+Consultez votre formule et les informations de votre compte.
+</p>
 
-    <a href="subscription.html" class="nav-link"
-       data-fr="Voir mon abonnement"
-       data-en="View my subscription">
-       Voir mon abonnement
-    </a>
+<a href="subscription.html" class="nav-link"
+data-fr="Voir mon abonnement"
+data-en="View my subscription">
+Voir mon abonnement
+</a>
 
-    <a href="pricing.html" class="nav-link"
-       data-fr="Découvrir les tarifs"
-       data-en="View pricing">
-       Découvrir les tarifs
-    </a>
+<a href="pricing.html" class="nav-link"
+data-fr="Découvrir les tarifs"
+data-en="View pricing">
+Découvrir les tarifs
+</a>
 
 </section>
-
 
 <!-- OUTILS LES PLUS UTILISÉS -->
 
@@ -611,11 +602,10 @@ data-en="🏆 Most Used Tools">
 </h2>
 
 <section class="panel">
-    <ol id="mostUsed" class="activity-list">
-        <li>Aucune activité pour le moment.</li>
-    </ol>
+<ol id="mostUsed" class="activity-list">
+<li>Aucune activité pour le moment.</li>
+</ol>
 </section>
-
 
 <!-- ACTIVITÉ RÉCENTE -->
 
@@ -626,11 +616,10 @@ data-en="🕒 Recent Activity">
 </h2>
 
 <section class="panel">
-    <ul id="recentActivity" class="activity-list">
-        <li>Aucune activité pour le moment.</li>
-    </ul>
+<ul id="recentActivity" class="activity-list">
+<li>Aucune activité pour le moment.</li>
+</ul>
 </section>
-
 
 <!-- INFORMATIONS -->
 
@@ -641,32 +630,28 @@ data-en="ℹ️ About SmartBiz AI">
 </h2>
 
 <section class="panel">
-    <h3>SmartBiz AI</h3>
+<h3>SmartBiz AI</h3>
 
-    <p class="muted"
-       data-fr="Une plateforme intelligente pour accompagner les entrepreneurs et les entreprises dans leur développement."
-       data-en="An intelligent platform supporting entrepreneurs and businesses in their growth.">
-       Une plateforme intelligente pour accompagner les entrepreneurs et les entreprises dans leur développement.
-    </p>
+<p class="muted"
+data-fr="Une plateforme intelligente pour accompagner les entrepreneurs et les entreprises dans leur développement."
+data-en="An intelligent platform supporting entrepreneurs and businesses in their growth.">
+Une plateforme intelligente pour accompagner les entrepreneurs et les entreprises dans leur développement.
+</p>
 
-    <p><strong>Your Business, Smarter with AI.</strong></p>
+<p><strong>Your Business, Smarter with AI.</strong></p>
 </section>
 
 </main>
 
 <footer>
-    © 2026 SmartBiz AI — Your Business, Smarter with AI.
+© 2026 SmartBiz AI — Your Business, Smarter with AI.
 </footer>
-
 
 <script>
 
 // =================================
 // CONNEXION SUPABASE
 // =================================
-
-// Utilise le client déjà créé par supabase.js.
-// Sinon, utilise la configuration publique existante.
 
 let supabaseClient = window.supabaseClient;
 
@@ -761,7 +746,6 @@ function getActivity() {
         return [];
     }
 }
-
 
 function saveActivity(tool) {
 
@@ -875,7 +859,6 @@ function getFavorites() {
     }
 }
 
-
 function toggleFavorite(event, tool) {
 
     event.preventDefault();
@@ -900,7 +883,6 @@ function toggleFavorite(event, tool) {
 
     updateFavorites();
 }
-
 
 function updateFavorites() {
 
@@ -976,7 +958,7 @@ function filterTools() {
         .value.toLowerCase();
 
     document.querySelectorAll(
-        "#toolsGrid .tool-card, .tools .tool-card"
+        ".tools .tool-card"
     ).forEach(card => {
 
         const text = (
@@ -991,29 +973,11 @@ function filterTools() {
 
 
 // =================================
-// OUTILS EN CONSTRUCTION
-// =================================
-
-document.querySelectorAll(".upcoming")
-.forEach(card => {
-
-    card.addEventListener("click", event => {
-
-        event.preventDefault();
-
-        alert(
-            translations[currentLanguage].pageSoon
-        );
-    });
-});
-
-
-// =================================
 // ENREGISTREMENT DES ACTIVITÉS
 // =================================
 
 document.querySelectorAll(
-    "#toolsGrid .tool-card[href]"
+    ".tools .tool-card[href]"
 ).forEach(card => {
 
     card.addEventListener("click", () => {
@@ -1058,7 +1022,6 @@ function toggleLanguage() {
     applyLanguage();
 }
 
-
 function applyLanguage() {
 
     document.documentElement.lang =
@@ -1084,13 +1047,6 @@ function applyLanguage() {
 
         badge.textContent =
             translations[currentLanguage].available;
-    });
-
-    document.querySelectorAll(".upcoming .badge")
-    .forEach(badge => {
-
-        badge.textContent =
-            translations[currentLanguage].soon;
     });
 
     updateStatistics();
@@ -1128,9 +1084,10 @@ async function initializeDashboard() {
         document.body.classList.add("dark");
     }
 
+    // Compter tous les outils accessibles
     const actualTools =
         document.querySelectorAll(
-            "#toolsGrid .tool-card[href]"
+            ".tools .tool-card[href]"
         ).length;
 
     document.getElementById("availableCount").textContent =
