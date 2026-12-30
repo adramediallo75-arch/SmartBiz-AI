@@ -264,7 +264,7 @@ Votre espace intelligent de gestion d'entreprise.
 <div class="stat">
 <span data-fr="Outils disponibles" data-en="Available tools">
 Outils disponibles</span>
-<strong id="availableCount">0</strong>
+<strong id="availableCount">13</strong>
 </div>
 
 <div class="stat">
@@ -702,9 +702,7 @@ const translations = {
 async function checkSession() {
 
     if (!supabaseClient) {
-        document.body.innerHTML =
-        "<h2>Erreur de connexion Supabase</h2>" +
-        "<p>Vérifiez votre fichier supabase.js.</p>";
+        console.error("Supabase non configuré.");
         return false;
     }
 
@@ -896,12 +894,12 @@ function updateFavorites() {
     document.querySelectorAll(".favorite-btn")
     .forEach(button => {
 
-        const tool = button.getAttribute("onclick")
+        const match = button.getAttribute("onclick")
             .match(/'([^']+)'\)$/);
 
-        if (!tool) return;
+        if (!match) return;
 
-        const active = favorites.includes(tool[1]);
+        const active = favorites.includes(match[1]);
 
         button.textContent = active ? "★" : "☆";
 
@@ -1043,8 +1041,6 @@ function applyLanguage() {
     document.querySelectorAll(".badge.available")
     .forEach(badge => {
 
-        if (badge.dataset.fr || badge.dataset.en) return;
-
         badge.textContent =
             translations[currentLanguage].available;
     });
@@ -1074,13 +1070,8 @@ async function logoutUser() {
 
 async function initializeDashboard() {
 
-    // Compter immédiatement tous les outils accessibles
-    const actualTools = document.querySelectorAll(
-        ".tools .tool-card[href]"
-    ).length;
-
-    document.getElementById("availableCount").textContent =
-        actualTools;
+    // Afficher le nombre d'outils disponibles
+    document.getElementById("availableCount").textContent = "13";
 
     // Restaurer le mode sombre
     if (localStorage.getItem("smartbiz-dark") === "yes") {
@@ -1090,54 +1081,13 @@ async function initializeDashboard() {
     // Appliquer la langue
     applyLanguage();
 
-    // Vérifier la connexion Supabase
-    if (!supabaseClient) {
-        console.error("Connexion Supabase indisponible.");
-        return;
-    }
-
-    const { data, error } =
-        await supabaseClient.auth.getSession();
-
-    if (error || !data.session) {
-        window.location.href = "login.html";
-        return;
-    }
-
-    currentEmail = data.session.user.email || "Utilisateur";
-
-    activityKey = "smartbiz-activity-" + currentEmail;
-    favoriteKey = "smartbiz-favorites-" + currentEmail;
-
-    document.getElementById("userEmail").textContent =
-        currentEmail;
-
-    document.getElementById("profileEmail").textContent =
-        currentEmail;
-
-    updateStatistics();
-    updateFavorites();
-}
-
-initializeDashboard();
-
+    // Vérifier la connexion
     const connected = await checkSession();
 
     if (!connected) return;
 
-    if (
-        localStorage.getItem("smartbiz-dark") === "yes"
-    ) {
-        document.body.classList.add("dark");
-    }
-// Nombre total d'outils disponibles
-document.getElementById("availableCount").textContent = "13";
-    
-
-    applyLanguage();
-
+    // Actualiser les statistiques et favoris
     updateStatistics();
-
     updateFavorites();
 }
 
