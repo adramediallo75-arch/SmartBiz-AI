@@ -1,358 +1,770 @@
-<!DOCTYPE html><html lang="fr">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartBiz AI - Dashboard</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+
+<title>SmartBiz AI - Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<style>
 :root {
-    --bg: #f4f6fb;
-    --card: #ffffff;
-    --text: #172033;
-    --muted: #687386;
-    --primary: #3157d5;
-    --border: #e3e7ef;
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --text:#172033;
+    --muted:#687386;
+    --primary:#3157d5;
+    --border:#e3e7ef;
+    --green:#16834a;
 }
 
 body.dark {
-    --bg: #111827;
-    --card: #1f2937;
-    --text: #f9fafb;
-    --muted: #c0c7d2;
-    --border: #374151;
+    --bg:#111827;
+    --card:#1f2937;
+    --text:#f9fafb;
+    --muted:#c0c7d2;
+    --border:#374151;
 }
 
-* { box-sizing: border-box; }
+* {box-sizing:border-box;}
 
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    transition: .2s;
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    transition:.2s;
 }
 
 header {
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
-    padding: 16px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
+    background:var(--card);
+    border-bottom:1px solid var(--border);
+    padding:16px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
 }
 
 .logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: var(--primary);
+    font-size:23px;
+    font-weight:bold;
+    color:var(--primary);
 }
 
 nav {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
 }
 
-button, .nav-link {
-    border: none;
-    padding: 10px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    text-decoration: none;
-    background: var(--primary);
-    color: white;
+button,.nav-link {
+    border:none;
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    text-decoration:none;
+    background:var(--primary);
+    color:white;
 }
 
 .secondary {
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border);
+    background:var(--bg);
+    color:var(--text);
+    border:1px solid var(--border);
 }
 
 .container {
-    width: 90%;
-    max-width: 1200px;
-    margin: 30px auto;
+    width:90%;
+    max-width:1250px;
+    margin:30px auto;
 }
 
-h1 { margin-bottom: 5px; }
+h1 {margin-bottom:5px;}
 
-.subtitle, .muted {
-    color: var(--muted);
+.subtitle,.muted {
+    color:var(--muted);
 }
 
 .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 15px;
-    margin: 25px 0;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:15px;
+    margin:25px 0;
 }
 
-.stat, .tool-card, .panel {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
+.stat,.tool-card,.panel {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
 }
 
 .stat strong {
-    display: block;
-    font-size: 27px;
-    color: var(--primary);
-    margin-top: 8px;
+    display:block;
+    font-size:27px;
+    color:var(--primary);
+    margin-top:8px;
 }
 
 .section-title {
-    margin: 30px 0 15px;
+    margin:35px 0 15px;
 }
 
 .search {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    background: var(--card);
-    color: var(--text);
-    margin: 10px 0 20px;
+    width:100%;
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--card);
+    color:var(--text);
+    margin:10px 0 20px;
 }
 
 .tools {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 16px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:16px;
 }
 
 .tool-card {
-    text-decoration: none;
-    color: var(--text);
-    display: block;
-    transition: .2s;
+    text-decoration:none;
+    color:var(--text);
+    display:block;
+    transition:.2s;
+    position:relative;
 }
 
 .tool-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--primary);
+    transform:translateY(-3px);
+    border-color:var(--primary);
 }
 
-.tool-card h3 { margin-top: 0; }
+.tool-card h3 {margin-top:0;}
 
 .tool-card p {
-    color: var(--muted);
-    line-height: 1.5;
+    color:var(--muted);
+    line-height:1.5;
 }
 
 .tool-icon {
-    font-size: 28px;
-    margin-bottom: 10px;
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.badge {
+    display:inline-block;
+    background:#fff1c7;
+    color:#805600;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+    margin-top:8px;
+}
+
+.available {
+    background:#d9f8e6;
+    color:#126b39;
+}
+
+.favorite-btn {
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:transparent;
+    color:var(--muted);
+    padding:4px;
+    font-size:20px;
+}
+
+.favorite-btn.active {
+    color:#e4a000;
 }
 
 .activity-list {
-    padding-left: 20px;
-    line-height: 2;
-    color: var(--muted);
+    padding-left:20px;
+    line-height:2;
+    color:var(--muted);
+}
+
+.panel {
+    margin-bottom:15px;
+}
+
+.profile-email {
+    overflow-wrap:anywhere;
 }
 
 footer {
-    text-align: center;
-    padding: 25px;
-    color: var(--muted);
+    text-align:center;
+    padding:25px;
+    color:var(--muted);
 }
-</style></head><body><header>
-    <div class="logo">SMARTBIZ AI</div><nav>
-    <a class="nav-link" href="subscription.html" data-fr="Mon abonnement" data-en="My Subscription">Mon abonnement</a>
-    <a class="nav-link" href="pricing.html" data-fr="Tarifs" data-en="Pricing">Tarifs</a>
+
+.hidden {display:none!important;}
+
+@media(max-width:600px) {
+    header {padding:15px;}
+    .container {width:94%;}
+    nav {width:100%;}
+    nav button,nav a {font-size:12px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">SMARTBIZ AI</div>
+
+<nav>
+    <a class="nav-link" href="subscription.html"
+       data-fr="Mon abonnement"
+       data-en="My Subscription">Mon abonnement</a>
+
+    <a class="nav-link" href="pricing.html"
+       data-fr="Tarifs"
+       data-en="Pricing">Tarifs</a>
+
     <button class="secondary" onclick="toggleLanguage()">FR / EN</button>
+
     <button class="secondary" onclick="toggleDarkMode()">🌙</button>
-    <button onclick="logoutUser()" data-fr="Déconnexion" data-en="Logout">Déconnexion</button>
+
+    <button onclick="logoutUser()"
+       data-fr="Déconnexion"
+       data-en="Logout">Déconnexion</button>
 </nav>
 
-</header><main class="container"><h1>
-    <span data-fr="Bienvenue sur SmartBiz AI" data-en="Welcome to SmartBiz AI">Bienvenue sur SmartBiz AI</span>
+</header>
+
+<main class="container">
+
+<h1 data-fr="Bienvenue sur SmartBiz AI"
+    data-en="Welcome to SmartBiz AI">
+Bienvenue sur SmartBiz AI
 </h1>
 
-<p class="subtitle">
-    <span data-fr="Votre espace intelligent de gestion d'entreprise."
-          data-en="Your intelligent business management space.">
-        Votre espace intelligent de gestion d'entreprise.
-    </span>
+<p class="subtitle"
+   data-fr="Votre espace intelligent de gestion d'entreprise."
+   data-en="Your intelligent business management space.">
+Votre espace intelligent de gestion d'entreprise.
 </p>
 
-<p id="userEmail" class="muted"></p>
+<p id="userEmail" class="muted profile-email"></p>
+
+<!-- STATISTIQUES -->
 
 <section class="stats">
-    <div class="stat">
-        <span data-fr="Outils disponibles" data-en="Available tools">Outils disponibles</span>
-        <strong id="availableCount">6</strong>
-    </div>
 
-    <div class="stat">
-        <span data-fr="Ouvertures totales" data-en="Total openings">Ouvertures totales</span>
-        <strong id="totalOpens">0</strong>
-    </div>
+<div class="stat">
+<span data-fr="Outils disponibles" data-en="Available tools">
+Outils disponibles</span>
+<strong id="availableCount">6</strong>
+</div>
 
-    <div class="stat">
-        <span data-fr="Outils utilisés" data-en="Tools used">Outils utilisés</span>
-        <strong id="uniqueOpens">0</strong>
-    </div>
+<div class="stat">
+<span data-fr="Ouvertures totales" data-en="Total openings">
+Ouvertures totales</span>
+<strong id="totalOpens">0</strong>
+</div>
+
+<div class="stat">
+<span data-fr="Outils utilisés" data-en="Tools used">
+Outils utilisés</span>
+<strong id="uniqueOpens">0</strong>
+</div>
+
+<div class="stat">
+<span data-fr="Mes favoris" data-en="My favorites">
+Mes favoris</span>
+<strong id="favoriteCount">0</strong>
+</div>
+
 </section>
 
-<h2 class="section-title" data-fr="Mes outils" data-en="My tools">Mes outils</h2>
+<!-- RECHERCHE -->
+
+<h2 class="section-title"
+    data-fr="Tous mes outils"
+    data-en="All my tools">
+Tous mes outils
+</h2>
 
 <input
-    class="search"
-    id="searchInput"
-    type="search"
-    placeholder="Rechercher un outil..."
-    oninput="filterTools()"
+class="search"
+id="searchInput"
+type="search"
+placeholder="Rechercher un outil..."
+oninput="filterTools()"
 >
+
+<!-- GESTION D'ENTREPRISE -->
+
+<h2 class="section-title"
+    data-fr="📊 Gestion d'entreprise"
+    data-en="📊 Business Management">
+📊 Gestion d'entreprise
+</h2>
 
 <section class="tools" id="toolsGrid">
 
-    <a class="tool-card" href="writer.html" data-tool="writer"
-       data-search="rédaction writer texte email article">
-        <div class="tool-icon">✍️</div>
-        <h3>AI Writer</h3>
-        <p data-fr="Créez des textes et contenus professionnels."
-           data-en="Create professional texts and content.">
-            Créez des textes et contenus professionnels.
-        </p>
-    </a>
+<a class="tool-card" href="business-plan.html"
+data-tool="business-plan"
+data-search="business plan projet entreprise">
 
-    <a class="tool-card" href="marketing.html" data-tool="marketing"
-       data-search="marketing publicité réseaux sociaux">
-        <div class="tool-icon">📢</div>
-        <h3>AI Marketing</h3>
-        <p data-fr="Préparez vos publications et campagnes marketing."
-           data-en="Prepare your posts and marketing campaigns.">
-            Préparez vos publications et campagnes marketing.
-        </p>
-    </a>
+<button class="favorite-btn" onclick="toggleFavorite(event,'business-plan')">☆</button>
+<div class="tool-icon">📊</div>
+<h3>AI Business Plan</h3>
+<p data-fr="Préparez vos projets et plans d'affaires."
+data-en="Prepare your business projects and plans.">
+Préparez vos projets et plans d'affaires.
+</p>
+<span class="badge available"
+data-fr="Disponible" data-en="Available">Disponible</span>
+</a>
 
-    <a class="tool-card" href="business-plan.html" data-tool="business-plan"
-       data-search="business plan projet entreprise">
-        <div class="tool-icon">📊</div>
-        <h3>AI Business Plan</h3>
-        <p data-fr="Organisez vos idées et projets d'entreprise."
-           data-en="Organize your business ideas and projects.">
-            Organisez vos idées et projets d'entreprise.
-        </p>
-    </a>
+<a class="tool-card" href="invoice.html"
+data-tool="invoice"
+data-search="facture invoice devis">
 
-    <a class="tool-card" href="invoice.html" data-tool="invoice"
-       data-search="facture invoice devis">
-        <div class="tool-icon">🧾</div>
-        <h3>AI Invoice</h3>
-        <p data-fr="Créez et imprimez vos factures."
-           data-en="Create and print your invoices.">
-            Créez et imprimez vos factures.
-        </p>
-    </a>
+<button class="favorite-btn" onclick="toggleFavorite(event,'invoice')">☆</button>
+<div class="tool-icon">🧾</div>
+<h3>AI Invoice</h3>
+<p data-fr="Créez et imprimez vos factures."
+data-en="Create and print your invoices.">
+Créez et imprimez vos factures.
+</p>
+<span class="badge available"
+data-fr="Disponible" data-en="Available">Disponible</span>
+</a>
 
-    <a class="tool-card" href="translator.html" data-tool="translator"
-       data-search="traduction translator langues">
-        <div class="tool-icon">🌍</div>
-        <h3>AI Translator</h3>
-        <p data-fr="Traduisez vos textes dans plusieurs langues."
-           data-en="Translate your texts into different languages.">
-            Traduisez vos textes dans plusieurs langues.
-        </p>
-    </a>
+<a class="tool-card" href="profit-calculator.html"
+data-tool="profit-calculator"
+data-search="calcul bénéfice profit rentabilité">
 
-    <a class="tool-card" href="assistant.html" data-tool="assistant"
-       data-search="assistant aide entreprise">
-        <div class="tool-icon">🤖</div>
-        <h3>AI Assistant</h3>
-        <p data-fr="Accédez à votre assistant professionnel."
-           data-en="Access your business assistant.">
-            Accédez à votre assistant professionnel.
-        </p>
-    </a>
+<button class="favorite-btn" onclick="toggleFavorite(event,'profit-calculator')">☆</button>
+<div class="tool-icon">💰</div>
+<h3>AI Profit Calculator</h3>
+<p data-fr="Calculez vos coûts, revenus et bénéfices."
+data-en="Calculate your costs, revenue and profits.">
+Calculez vos coûts, revenus et bénéfices.
+</p>
+<span class="badge available"
+data-fr="Page à développer" data-en="Page to develop">Page à développer</span>
+</a>
+
+<a class="tool-card upcoming"
+data-tool="business-budget"
+data-search="budget entreprise dépenses">
+
+<button class="favorite-btn" onclick="toggleFavorite(event,'business-budget')">☆</button>
+<div class="tool-icon">💳</div>
+<h3>AI Business Budget</h3>
+<p data-fr="Organisez les budgets et dépenses de votre entreprise."
+data-en="Organize your business budgets and expenses.">
+Organisez les budgets et dépenses de votre entreprise.
+</p>
+<span class="badge">Bientôt disponible</span>
+</a>
+
+<a class="tool-card upcoming"
+data-tool="financial-planner"
+data-search="finance planification financière">
+
+<button class="favorite-btn" onclick="toggleFavorite(event,'financial-planner')">☆</button>
+<div class="tool-icon">📈</div>
+<h3>AI Financial Planner</h3>
+<p data-fr="Planifiez vos finances et vos objectifs."
+data-en="Plan your finances and goals.">
+Planifiez vos finances et vos objectifs.
+</p>
+<span class="badge">Bientôt disponible</span>
+</a>
+
+<a class="tool-card upcoming"
+data-tool="product-comparison"
+data-search="comparaison produits prix">
+
+<button class="favorite-btn" onclick="toggleFavorite(event,'product-comparison')">☆</button>
+<div class="tool-icon">⚖️</div>
+<h3>AI Product Comparison</h3>
+<p data-fr="Comparez plusieurs produits et leurs caractéristiques."
+data-en="Compare different products and their features.">
+Comparez plusieurs produits et leurs caractéristiques.
+</p>
+<span class="badge">Bientôt disponible</span>
+</a>
 
 </section>
 
-<h2 class="section-title" data-fr="Mon abonnement" data-en="My subscription">Mon abonnement</h2>
+<!-- MARKETING -->
+
+<h2 class="section-title"
+data-fr="📢 Marketing et communication"
+data-en="📢 Marketing and Communication">
+📢 Marketing et communication
+</h2>
+
+<section class="tools">
+
+<a class="tool-card" href="writer.html"
+data-tool="writer"
+data-search="rédaction texte email article writer">
+
+<button class="favorite-btn" onclick="toggleFavorite(event,'writer')">☆</button>
+<div class="tool-icon">✍️</div>
+<h3>AI Writer</h3>
+<p data-fr="Créez des textes et contenus professionnels."
+data-en="Create professional texts and content.">
+Créez des textes et contenus professionnels.
+</p>
+<span class="badge available">Disponible</span>
+</a>
+
+<a class="tool-card" href="marketing.html"
+data-tool="marketing"
+data-search="marketing publicité réseaux sociaux">
+
+<button class="favorite-btn" onclick="toggleFavorite(event,'marketing')">☆</button>
+<div class="tool-icon">📢</div>
+<h3>AI Marketing</h3>
+<p data-fr="Préparez vos publications et campagnes marketing."
+data-en="Prepare your posts and marketing campaigns.">
+Préparez vos publications et campagnes marketing.
+</p>
+<span class="badge available">Disponible</span>
+</a>
+
+<a class="tool-card upcoming"
+data-tool="social-media"
+data-search="réseaux sociaux social media">
+
+<button class="favorite-btn" onclick="toggleFavorite(event,'social-media')">☆</button>
+<div class="tool-icon">📱</div>
+<h3>AI Social Media Manager</h3>
+<p data-fr="Organisez vos réseaux sociaux."
+data-en="Manage your social media.">
+Organisez vos réseaux sociaux.
+</p>
+<span class="badge">Bientôt disponible</span>
+</a>
+
+<a class="tool-card upcoming"
+data-tool="content-calendar"
+data-search="calendrier contenu publication">
+
+<button class="favorite-btn" onclick="toggleFavorite(event,'content-calendar')">☆</button>
+<div class="tool-icon">📅</div>
+<h3>AI Content Calendar</h3>
+<p data-fr="Planifiez vos publications et contenus."
+data-en="Plan your posts and content.">
+Planifiez vos publications et contenus.
+</p>
+<span class="badge">Bientôt disponible</span>
+</a>
+
+<a class="tool-card upcoming"
+data-tool="advertisement"
+data-search="publicité annonce advertisement">
+
+<button class="favorite-btn" onclick="toggleFavorite(event,'advertisement')">☆</button>
+<div class="tool-icon">🎯</div>
+<h3>AI Advertisement Creator</h3>
+<p data-fr="Préparez vos annonces publicitaires."
+data-en="Create your advertisements.">
+Préparez vos annonces publicitaires.
+</p>
+<span class="badge">Bientôt disponible</span>
+</a>
+
+</section>
+
+<!-- OUTILS INTELLIGENTS -->
+
+<h2 class="section-title"
+data-fr="🤖 Outils intelligents"
+data-en="🤖 Smart Tools">
+🤖 Outils intelligents
+</h2>
+
+<section class="tools">
+
+<a class="tool-card" href="translator.html"
+data-tool="translator"
+data-search="traduction langues translator">
+
+<button class="favorite-btn" onclick="toggleFavorite(event,'translator')">☆</button>
+<div class="tool-icon">🌍</div>
+<h3>AI Translator</h3>
+<p data-fr="Traduisez vos textes dans plusieurs langues."
+data-en="Translate your texts into different languages.">
+Traduisez vos textes dans plusieurs langues.
+</p>
+<span class="badge available">Disponible</span>
+</a>
+
+<a class="tool-card" href="assistant.html"
+data-tool="assistant"
+data-search="assistant aide entreprise">
+
+<button class="favorite-btn" onclick="toggleFavorite(event,'assistant')">☆</button>
+<div class="tool-icon">🤖</div>
+<h3>AI Assistant</h3>
+<p data-fr="Accédez à votre assistant professionnel."
+data-en="Access your business assistant.">
+Accédez à votre assistant professionnel.
+</p>
+<span class="badge available">Disponible</span>
+</a>
+
+</section>
+
+<!-- PROFIL UTILISATEUR -->
+
+<h2 class="section-title"
+data-fr="👤 Mon profil"
+data-en="👤 My Profile">
+👤 Mon profil
+</h2>
 
 <section class="panel">
-    <h3 data-fr="Consulter mon abonnement" data-en="View my subscription">
-        Consulter mon abonnement
+    <h3 data-fr="Informations du compte"
+        data-en="Account Information">
+        Informations du compte
     </h3>
+
+    <p class="muted"
+       data-fr="Adresse e-mail du compte connecté :"
+       data-en="Connected account email:">
+       Adresse e-mail du compte connecté :
+    </p>
+
+    <p id="profileEmail" class="profile-email">Chargement...</p>
+</section>
+
+
+<!-- FAVORIS -->
+
+<h2 class="section-title"
+data-fr="⭐ Mes outils favoris"
+data-en="⭐ My Favorite Tools">
+⭐ Mes outils favoris
+</h2>
+
+<section class="tools" id="favoritesGrid">
+    <p class="muted"
+       data-fr="Aucun favori pour le moment."
+       data-en="No favorites yet.">
+       Aucun favori pour le moment.
+    </p>
+</section>
+
+
+<!-- ABONNEMENT -->
+
+<h2 class="section-title"
+data-fr="💎 Mon abonnement"
+data-en="💎 My Subscription">
+💎 Mon abonnement
+</h2>
+
+<section class="panel">
+
+    <h3 data-fr="Gérez votre abonnement"
+        data-en="Manage your subscription">
+        Gérez votre abonnement
+    </h3>
+
     <p class="muted"
        data-fr="Consultez votre formule et les informations de votre compte."
        data-en="View your plan and account information.">
-        Consultez votre formule et les informations de votre compte.
+       Consultez votre formule et les informations de votre compte.
     </p>
+
     <a href="subscription.html" class="nav-link"
-       data-fr="Voir mon abonnement" data-en="View my subscription">
-        Voir mon abonnement
+       data-fr="Voir mon abonnement"
+       data-en="View my subscription">
+       Voir mon abonnement
     </a>
+
+    <a href="pricing.html" class="nav-link"
+       data-fr="Découvrir les tarifs"
+       data-en="View pricing">
+       Découvrir les tarifs
+    </a>
+
 </section>
 
-<h2 class="section-title" data-fr="Outils les plus utilisés" data-en="Most used tools">
-    Outils les plus utilisés
+
+<!-- OUTILS LES PLUS UTILISÉS -->
+
+<h2 class="section-title"
+data-fr="🏆 Outils les plus utilisés"
+data-en="🏆 Most Used Tools">
+🏆 Outils les plus utilisés
 </h2>
 
 <section class="panel">
     <ol id="mostUsed" class="activity-list">
-        <li data-fr="Aucune activité pour le moment."
-            data-en="No activity yet.">
-            Aucune activité pour le moment.
-        </li>
+        <li>Aucune activité pour le moment.</li>
     </ol>
 </section>
 
-<h2 class="section-title" data-fr="Activité récente" data-en="Recent activity">
-    Activité récente
+
+<!-- ACTIVITÉ RÉCENTE -->
+
+<h2 class="section-title"
+data-fr="🕒 Activité récente"
+data-en="🕒 Recent Activity">
+🕒 Activité récente
 </h2>
 
 <section class="panel">
     <ul id="recentActivity" class="activity-list">
-        <li data-fr="Aucune activité pour le moment."
-            data-en="No activity yet.">
-            Aucune activité pour le moment.
-        </li>
+        <li>Aucune activité pour le moment.</li>
     </ul>
 </section>
 
-</main><footer>
-    © 2026 SmartBiz AI — Your Business, Smarter with AI.
-</footer><script>
-const SUPABASE_URL = "https://fcxsvmijejcqmdwocyuh.supabase.co";
 
-/*
-  Le fichier supabase.js doit continuer à contenir
-  votre clé publique publishable déjà configurée.
-*/
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    window.SMARTBIZ_SUPABASE_KEY || ""
-);
+<!-- INFORMATIONS -->
+
+<h2 class="section-title"
+data-fr="ℹ️ À propos de SmartBiz AI"
+data-en="ℹ️ About SmartBiz AI">
+ℹ️ À propos de SmartBiz AI
+</h2>
+
+<section class="panel">
+    <h3>SmartBiz AI</h3>
+
+    <p class="muted"
+       data-fr="Une plateforme intelligente pour accompagner les entrepreneurs et les entreprises dans leur développement."
+       data-en="An intelligent platform supporting entrepreneurs and businesses in their growth.">
+       Une plateforme intelligente pour accompagner les entrepreneurs et les entreprises dans leur développement.
+    </p>
+
+    <p><strong>Your Business, Smarter with AI.</strong></p>
+</section>
+
+</main>
+
+<footer>
+    © 2026 SmartBiz AI — Your Business, Smarter with AI.
+</footer>
+
+
+<script>
+
+// =================================
+// CONNEXION SUPABASE
+// =================================
+
+// Utilise le client déjà créé par supabase.js.
+// Sinon, utilise la configuration publique existante.
+
+let supabaseClient = window.supabaseClient;
+
+if (!supabaseClient && window.SMARTBIZ_SUPABASE_KEY) {
+    supabaseClient = window.supabase.createClient(
+        "https://fcxsvmijejcqmdwocyuh.supabase.co",
+        window.SMARTBIZ_SUPABASE_KEY
+    );
+}
 
 let currentEmail = "";
 let activityKey = "";
-let currentLanguage = localStorage.getItem("smartbiz-language") || "fr";
+let favoriteKey = "";
+
+let currentLanguage =
+    localStorage.getItem("smartbiz-language") || "fr";
+
+
+// =================================
+// TRADUCTIONS
+// =================================
+
+const translations = {
+    fr: {
+        noActivity: "Aucune activité pour le moment.",
+        noFavorites: "Aucun favori pour le moment.",
+        search: "Rechercher un outil...",
+        available: "Disponible",
+        soon: "Bientôt disponible",
+        pageSoon: "Cette fonctionnalité sera bientôt disponible."
+    },
+
+    en: {
+        noActivity: "No activity yet.",
+        noFavorites: "No favorites yet.",
+        search: "Search for a tool...",
+        available: "Available",
+        soon: "Coming soon",
+        pageSoon: "This feature will be available soon."
+    }
+};
+
+
+// =================================
+// SESSION UTILISATEUR
+// =================================
 
 async function checkSession() {
-    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (!supabaseClient) {
+        document.body.innerHTML =
+        "<h2>Erreur de connexion Supabase</h2>" +
+        "<p>Vérifiez votre fichier supabase.js.</p>";
+        return false;
+    }
+
+    const { data, error } =
+        await supabaseClient.auth.getSession();
 
     if (error || !data.session) {
         window.location.href = "login.html";
         return false;
     }
 
-    currentEmail = data.session.user.email || "Utilisateur";
-    activityKey = "smartbiz-activity-" + currentEmail;
+    currentEmail =
+        data.session.user.email || "Utilisateur";
 
-    document.getElementById("userEmail").textContent = currentEmail;
+    activityKey = "smartbiz-activity-" + currentEmail;
+    favoriteKey = "smartbiz-favorites-" + currentEmail;
+
+    document.getElementById("userEmail").textContent =
+        currentEmail;
+
+    document.getElementById("profileEmail").textContent =
+        currentEmail;
 
     return true;
 }
 
+
+// =================================
+// ACTIVITÉS
+// =================================
+
 function getActivity() {
-    return JSON.parse(localStorage.getItem(activityKey) || "[]");
+
+    try {
+        return JSON.parse(
+            localStorage.getItem(activityKey) || "[]"
+        );
+    } catch {
+        return [];
+    }
 }
 
+
 function saveActivity(tool) {
+
     let activity = getActivity();
 
     activity.unshift({
@@ -362,128 +774,378 @@ function saveActivity(tool) {
 
     activity = activity.slice(0, 50);
 
-    localStorage.setItem(activityKey, JSON.stringify(activity));
+    localStorage.setItem(
+        activityKey,
+        JSON.stringify(activity)
+    );
+
     updateStatistics();
 }
 
+
+// =================================
+// STATISTIQUES
+// =================================
+
 function updateStatistics() {
+
     if (!activityKey) return;
 
     const activity = getActivity();
 
-    document.getElementById("totalOpens").textContent = activity.length;
+    document.getElementById("totalOpens").textContent =
+        activity.length;
 
-    const uniqueTools = [...new Set(activity.map(item => item.tool))];
-    document.getElementById("uniqueOpens").textContent = uniqueTools.length;
+    const uniqueTools =
+        [...new Set(activity.map(item => item.tool))];
+
+    document.getElementById("uniqueOpens").textContent =
+        uniqueTools.length;
 
     const counts = {};
 
     activity.forEach(item => {
-        counts[item.tool] = (counts[item.tool] || 0) + 1;
+        counts[item.tool] =
+            (counts[item.tool] || 0) + 1;
     });
 
-    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const sorted =
+        Object.entries(counts)
+        .sort((a, b) => b[1] - a[1]);
 
-    const mostUsed = document.getElementById("mostUsed");
+    const mostUsed =
+        document.getElementById("mostUsed");
+
     mostUsed.innerHTML = "";
 
     if (sorted.length === 0) {
-        mostUsed.innerHTML = "<li>" +
-            (currentLanguage === "fr" ? "Aucune activité pour le moment." : "No activity yet.") +
-            "</li>";
+
+        mostUsed.textContent =
+            translations[currentLanguage].noActivity;
+
     } else {
+
         sorted.slice(0, 5).forEach(([tool, count]) => {
+
             const li = document.createElement("li");
+
             li.textContent = tool + " — " + count;
+
             mostUsed.appendChild(li);
         });
     }
 
-    const recent = document.getElementById("recentActivity");
+    const recent =
+        document.getElementById("recentActivity");
+
     recent.innerHTML = "";
 
     if (activity.length === 0) {
-        recent.innerHTML = "<li>" +
-            (currentLanguage === "fr" ? "Aucune activité pour le moment." : "No activity yet.") +
-            "</li>";
+
+        recent.textContent =
+            translations[currentLanguage].noActivity;
+
     } else {
+
         activity.slice(0, 10).forEach(item => {
+
             const li = document.createElement("li");
-            li.textContent = item.tool + " — " + item.date;
+
+            li.textContent =
+                item.tool + " — " + item.date;
+
             recent.appendChild(li);
         });
     }
 }
 
-document.querySelectorAll(".tool-card").forEach(card => {
-    card.addEventListener("click", () => {
-        saveActivity(card.dataset.tool);
+
+// =================================
+// FAVORIS
+// =================================
+
+function getFavorites() {
+
+    try {
+        return JSON.parse(
+            localStorage.getItem(favoriteKey) || "[]"
+        );
+    } catch {
+        return [];
+    }
+}
+
+
+function toggleFavorite(event, tool) {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    let favorites = getFavorites();
+
+    if (favorites.includes(tool)) {
+
+        favorites =
+            favorites.filter(item => item !== tool);
+
+    } else {
+
+        favorites.push(tool);
+    }
+
+    localStorage.setItem(
+        favoriteKey,
+        JSON.stringify(favorites)
+    );
+
+    updateFavorites();
+}
+
+
+function updateFavorites() {
+
+    if (!favoriteKey) return;
+
+    const favorites = getFavorites();
+
+    document.getElementById("favoriteCount").textContent =
+        favorites.length;
+
+    document.querySelectorAll(".favorite-btn")
+    .forEach(button => {
+
+        const tool = button.getAttribute("onclick")
+            .match(/'([^']+)'\)$/);
+
+        if (!tool) return;
+
+        const active = favorites.includes(tool[1]);
+
+        button.textContent = active ? "★" : "☆";
+
+        button.classList.toggle("active", active);
     });
-});
 
-function filterTools() {
-    const query = document.getElementById("searchInput").value.toLowerCase();
+    const grid =
+        document.getElementById("favoritesGrid");
 
-    document.querySelectorAll(".tool-card").forEach(card => {
-        const text = (
-            card.innerText + " " + card.dataset.search
-        ).toLowerCase();
+    grid.innerHTML = "";
 
-        card.style.display = text.includes(query) ? "block" : "none";
+    if (favorites.length === 0) {
+
+        const p = document.createElement("p");
+
+        p.className = "muted";
+
+        p.textContent =
+            translations[currentLanguage].noFavorites;
+
+        grid.appendChild(p);
+
+        return;
+    }
+
+    favorites.forEach(tool => {
+
+        const original =
+            document.querySelector(
+                '.tool-card[data-tool="' + tool + '"]'
+            );
+
+        if (!original) return;
+
+        const clone = original.cloneNode(true);
+
+        const button = clone.querySelector(".favorite-btn");
+
+        if (button) button.remove();
+
+        grid.appendChild(clone);
     });
 }
 
+
+// =================================
+// RECHERCHE
+// =================================
+
+function filterTools() {
+
+    const query =
+        document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    document.querySelectorAll(
+        "#toolsGrid .tool-card, .tools .tool-card"
+    ).forEach(card => {
+
+        const text = (
+            card.innerText + " " +
+            (card.dataset.search || "")
+        ).toLowerCase();
+
+        card.style.display =
+            text.includes(query) ? "block" : "none";
+    });
+}
+
+
+// =================================
+// OUTILS EN CONSTRUCTION
+// =================================
+
+document.querySelectorAll(".upcoming")
+.forEach(card => {
+
+    card.addEventListener("click", event => {
+
+        event.preventDefault();
+
+        alert(
+            translations[currentLanguage].pageSoon
+        );
+    });
+});
+
+
+// =================================
+// ENREGISTREMENT DES ACTIVITÉS
+// =================================
+
+document.querySelectorAll(
+    "#toolsGrid .tool-card[href]"
+).forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        saveActivity(card.dataset.tool);
+
+    });
+});
+
+
+// =================================
+// MODE SOMBRE
+// =================================
+
 function toggleDarkMode() {
+
     document.body.classList.toggle("dark");
 
     localStorage.setItem(
         "smartbiz-dark",
-        document.body.classList.contains("dark") ? "yes" : "no"
+        document.body.classList.contains("dark")
+            ? "yes"
+            : "no"
     );
 }
 
-function toggleLanguage() {
-    currentLanguage = currentLanguage === "fr" ? "en" : "fr";
 
-    localStorage.setItem("smartbiz-language", currentLanguage);
+// =================================
+// LANGUE FRANÇAIS / ANGLAIS
+// =================================
+
+function toggleLanguage() {
+
+    currentLanguage =
+        currentLanguage === "fr" ? "en" : "fr";
+
+    localStorage.setItem(
+        "smartbiz-language",
+        currentLanguage
+    );
+
     applyLanguage();
 }
 
-function applyLanguage() {
-    document.documentElement.lang = currentLanguage;
 
-    document.querySelectorAll("[data-fr][data-en]").forEach(element => {
-        element.textContent = element.dataset[currentLanguage];
+function applyLanguage() {
+
+    document.documentElement.lang =
+        currentLanguage;
+
+    document.querySelectorAll(
+        "[data-fr][data-en]"
+    ).forEach(element => {
+
+        element.textContent =
+            element.dataset[currentLanguage];
     });
 
-    document.getElementById("searchInput").placeholder =
-        currentLanguage === "fr" ? "Rechercher un outil..." : "Search for a tool...";
+    document.getElementById(
+        "searchInput"
+    ).placeholder =
+        translations[currentLanguage].search;
+
+    document.querySelectorAll(".badge.available")
+    .forEach(badge => {
+
+        if (badge.dataset.fr || badge.dataset.en) return;
+
+        badge.textContent =
+            translations[currentLanguage].available;
+    });
+
+    document.querySelectorAll(".upcoming .badge")
+    .forEach(badge => {
+
+        badge.textContent =
+            translations[currentLanguage].soon;
+    });
 
     updateStatistics();
+    updateFavorites();
 }
 
+
+// =================================
+// DÉCONNEXION
+// =================================
+
 async function logoutUser() {
+
+    if (!supabaseClient) return;
+
     await supabaseClient.auth.signOut();
+
     window.location.href = "login.html";
 }
 
+
+// =================================
+// INITIALISATION
+// =================================
+
 async function initializeDashboard() {
-    /*
-      Vérifiez que supabase.js expose bien la clé publique
-      dans window.SMARTBIZ_SUPABASE_KEY avant d'utiliser cette version.
-    */
+
     const connected = await checkSession();
 
     if (!connected) return;
 
-    if (localStorage.getItem("smartbiz-dark") === "yes") {
+    if (
+        localStorage.getItem("smartbiz-dark") === "yes"
+    ) {
         document.body.classList.add("dark");
     }
 
+    const actualTools =
+        document.querySelectorAll(
+            "#toolsGrid .tool-card[href]"
+        ).length;
+
+    document.getElementById("availableCount").textContent =
+        actualTools;
+
     applyLanguage();
+
     updateStatistics();
+
+    updateFavorites();
 }
 
 initializeDashboard();
-</script></body>
+
+</script>
+
+</body>
 </html>
