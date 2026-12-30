@@ -1,520 +1,716 @@
-<!DOCTYPE html><html lang="fr">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Professional Invoice - SmartBiz AI</title><style>
-body {
-    font-family: Arial, sans-serif;
-    background: #f1f4f9;
-    color: #172033;
-    margin: 0;
+<title>SmartBiz AI - Professional Invoice</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f1f4f9;color:#172033;margin:0}
+#app{display:none}
+#loading{text-align:center;padding:60px 20px}
+.container{max-width:1100px;margin:auto;padding:20px}
+.header{background:#10234b;color:white;padding:20px;border-radius:10px}
+.header a{color:white;text-decoration:none}
+.card{background:white;padding:22px;border-radius:10px;margin-top:20px;box-shadow:0 2px 10px #00000010}
+h2{color:#173d78}
+label{display:block;font-weight:bold;margin-top:12px}
+input,textarea,select{width:100%;box-sizing:border-box;padding:11px;margin-top:5px;border:1px solid #ccd3df;border-radius:6px}
+button{padding:12px 18px;border:none;border-radius:6px;background:#1769e0;color:white;font-weight:bold;cursor:pointer;margin:8px 5px 0 0}
+button:hover{background:#104fae}
+.remove{background:#dc2626}
+.secondary{background:#475569}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{border:1px solid #ddd;padding:9px;text-align:left}
+th{background:#eaf0fa}
+td input{min-width:65px}
+.total{text-align:right;line-height:2;font-weight:bold}
+.invoice-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo-preview{max-width:130px;max-height:100px;display:block;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#invoicePreview{overflow-wrap:anywhere}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#language{width:auto}
+@media(max-width:650px){
+.container{padding:10px}
+.card{padding:12px}
+.grid{grid-template-columns:1fr}
+table{font-size:12px}
+th,td{padding:5px}
 }
-
-#app {
-    display: none;
+@media print{
+body{background:white}
+.no-print{display:none!important}
+.container{max-width:none;padding:0}
+.card{box-shadow:none;margin:0}
+#invoicePreview{border:none}
 }
+</style>
+</head>
 
-#loading {
-    text-align: center;
-    padding: 60px 20px;
-}
+<body>
 
-.container {
-    max-width: 1000px;
-    margin: auto;
-    padding: 20px;
-}
+<div id="loading">
+<h2>SmartBiz AI</h2>
+<p id="loadingText">Vérification de votre connexion...</p>
+</div>
 
-.header {
-    background: #10234b;
-    color: white;
-    padding: 20px;
-    border-radius: 10px;
-}
+<div id="app">
+<div class="container">
 
-.header a {
-    color: white;
-    text-decoration: none;
-}
+<div class="header no-print">
+<div class="toolbar">
+<div>
+<h2 style="color:white;margin:0">SMARTBIZ AI</h2>
+<p id="headerSubtitle">Professional Invoice Generator</p>
+</div>
+<select id="language" onchange="updateLanguage()">
+<option value="fr">Français</option>
+<option value="en">English</option>
+</select>
+</div>
+<a href="dashboard.html" id="backLink">← Tableau de bord</a>
+</div>
 
-.card {
-    background: white;
-    padding: 22px;
-    border-radius: 10px;
-    margin-top: 20px;
-    box-shadow: 0 2px 10px #00000010;
-}
+<div class="card no-print">
 
-h2 {
-    color: #173d78;
-}
+<h1 id="pageTitle">Générateur professionnel de factures</h1>
+<p id="intro">Créez des factures professionnelles pour votre entreprise.</p>
 
-label {
-    display: block;
-    font-weight: bold;
-    margin-top: 12px;
-}
+<h2 id="companyTitle">1. Informations sur l'entreprise</h2>
 
-input, textarea, select {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 11px;
-    margin-top: 5px;
-    border: 1px solid #ccd3df;
-    border-radius: 6px;
-}
+<label id="companyLabel">Nom de l'entreprise</label>
+<input id="company" placeholder="Nom de votre entreprise">
 
-button {
-    padding: 12px 18px;
-    border: none;
-    border-radius: 6px;
-    background: #1769e0;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 8px 5px 0 0;
-}
-
-button:hover {
-    background: #104fae;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
-
-th, td {
-    border: 1px solid #ddd;
-    padding: 9px;
-    text-align: left;
-}
-
-th {
-    background: #eaf0fa;
-}
-
-td input {
-    min-width: 65px;
-}
-
-.total {
-    text-align: right;
-    line-height: 2;
-    font-weight: bold;
-}
-
-.invoice-head {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.logo-preview {
-    max-width: 130px;
-    max-height: 100px;
-    display: block;
-    margin-top: 10px;
-}
-
-#invoicePreview {
-    overflow-wrap: anywhere;
-}
-
-@media(max-width:600px) {
-    .container {
-        padding: 10px;
-    }
-
-    .card {
-        padding: 12px;
-    }
-
-    table {
-        font-size: 12px;
-    }
-}
-
-@media print {
-    body {
-        background: white;
-    }
-
-    .no-print {
-        display: none !important;
-    }
-
-    .container {
-        max-width: none;
-        padding: 0;
-    }
-
-    .card {
-        box-shadow: none;
-    }
-}
-</style></head><body><div id="loading">
-    <h2>Loading SmartBiz AI...</h2>
-    <p>Please wait.</p>
-</div><div id="app"><div class="container"><div class="header no-print">
-    <h2 style="color:white">SMARTBIZ AI</h2>
-    <a href="dashboard.html">← Dashboard</a>
-</div><div class="card no-print"><h1>Professional Invoice Generator</h1>
-<p>Create professional invoices for your business.</p><h2>1. Company Information</h2><label>Company Name</label>
-<input id="company" placeholder="Your company name">
-
-<label>Company Logo URL (optional)</label>
+<label id="logoLabel">URL du logo (facultatif)</label>
 <input id="logo" placeholder="https://example.com/logo.png">
+<img id="logoPreview" class="logo-preview" style="display:none" alt="Logo">
 
-<label>Company Address</label>
+<label id="companyAddressLabel">Adresse de l'entreprise</label>
+<textarea id="companyAddress"></textarea>
 
-<textarea id="companyAddress"></textarea><label>Email</label>
+<div class="grid">
+<div>
+<label id="companyEmailLabel">Email</label>
 <input id="companyEmail" type="email">
-
-<label>Phone</label>
+</div>
+<div>
+<label id="companyPhoneLabel">Téléphone</label>
 <input id="companyPhone">
+</div>
+</div>
 
-<label>Business Registration / Tax Number</label>
+<label id="taxNumberLabel">Numéro d'immatriculation / fiscal</label>
 <input id="taxNumber">
 
-<h2>2. Invoice Information</h2><label>Invoice Number</label>
+<h2 id="invoiceTitle">2. Informations sur la facture</h2>
+
+<div class="grid">
+<div>
+<label id="invoiceNumberLabel">Numéro de facture</label>
 <input id="invoiceNumber">
+</div>
+<div>
+<label id="currencyLabel">Devise</label>
+<select id="currency" onchange="calculate()"></select>
+</div>
+</div>
 
-<label>Invoice Date</label>
+<div class="grid">
+<div>
+<label id="invoiceDateLabel">Date de facture</label>
 <input id="invoiceDate" type="date">
-
-<label>Due Date</label>
+</div>
+<div>
+<label id="dueDateLabel">Date d'échéance</label>
 <input id="dueDate" type="date">
+</div>
+</div>
 
-<label>Currency</label>
-<select id="currency" onchange="calculate()">
-<option value="FCFA">FCFA</option>
-<option value="USD">USD</option>
-<option value="EUR">EUR</option>
-<option value="GBP">GBP</option>
-</select>
+<h2 id="customerTitle">3. Informations sur le client</h2>
 
-<h2>3. Customer Information</h2><label>Customer Name</label>
+<label id="customerLabel">Nom du client</label>
 <input id="customer">
 
-<label>Customer Address</label>
+<label id="customerAddressLabel">Adresse du client</label>
+<textarea id="customerAddress"></textarea>
 
-<textarea id="customerAddress"></textarea><label>Customer Email</label>
+<div class="grid">
+<div>
+<label id="customerEmailLabel">Email du client</label>
 <input id="customerEmail" type="email">
+</div>
+<div>
+<label id="customerPhoneLabel">Téléphone du client</label>
+<input id="customerPhone">
+</div>
+</div>
 
-<h2>4. Products and Services</h2><table>
+<h2 id="productsTitle">4. Produits et services</h2>
+
+<div style="overflow-x:auto">
+<table>
 <thead>
 <tr>
-<th>Description</th>
-<th>Qty</th>
-<th>Unit Price</th>
-<th>Total</th>
-<th class="no-print">Action</th>
+<th id="descriptionHead">Description</th>
+<th id="quantityHead">Quantité</th>
+<th id="priceHead">Prix unitaire</th>
+<th id="totalHead">Total</th>
+<th class="no-print" id="actionHead">Action</th>
 </tr>
 </thead>
 <tbody id="items"></tbody>
-</table><button type="button" onclick="addItem()">+ Add Product</button>
+</table>
+</div>
 
-<h2>5. Taxes and Discounts</h2><label>Discount (%)</label>
-<input id="discount" type="number" min="0" max="100"
-value="0" oninput="calculate()">
+<button type="button" onclick="addItem()" id="addButton">+ Ajouter un produit</button>
 
-<label>VAT / Tax (%)</label>
-<input id="vat" type="number" min="0" max="100"
-value="0" oninput="calculate()">
+<h2 id="taxTitle">5. Taxes et remises</h2>
+
+<div class="grid">
+<div>
+<label id="discountLabel">Remise (%)</label>
+<input id="discount" type="number" min="0" max="100" value="0" oninput="calculate()">
+</div>
+<div>
+<label id="vatLabel">TVA / Taxe (%)</label>
+<input id="vat" type="number" min="0" max="100" value="0" oninput="calculate()">
+</div>
+</div>
 
 <div class="total">
-    <p>Subtotal: <span id="subtotal">0</span></p>
-    <p>Discount: <span id="discountAmount">0</span></p>
-    <p>Tax: <span id="taxAmount">0</span></p>
-    <h2>Total: <span id="grandTotal">0</span></h2>
-</div><h2>6. Payment Information</h2><label>Payment Method</label>
+<p><span id="subtotalLabel">Sous-total</span> : <span id="subtotal">0</span></p>
+<p><span id="discountAmountLabel">Remise</span> : <span id="discountAmount">0</span></p>
+<p><span id="taxAmountLabel">Taxe</span> : <span id="taxAmount">0</span></p>
+<h2><span id="grandTotalLabel">TOTAL GÉNÉRAL</span> : <span id="grandTotal">0</span></h2>
+</div>
+
+<h2 id="paymentTitle">6. Informations de paiement</h2>
+
+<label id="paymentLabel">Mode de paiement</label>
 <select id="payment">
-<option>Bank Transfer</option>
-<option>Cash</option>
-<option>Mobile Money</option>
-<option>Card</option>
-<option>Other</option>
+<option value="bank" id="bankOption">Virement bancaire</option>
+<option value="cash" id="cashOption">Espèces</option>
+<option value="mobile" id="mobileOption">Mobile Money</option>
+<option value="card" id="cardOption">Carte bancaire</option>
+<option value="other" id="otherOption">Autre</option>
 </select>
 
-<label>Payment Details</label>
+<label id="paymentDetailsLabel">Détails du paiement</label>
+<textarea id="paymentDetails" placeholder="Coordonnées bancaires ou instructions de paiement"></textarea>
 
-<textarea id="paymentDetails"
-placeholder="Bank details or payment instructions"></textarea><label>Terms and Conditions</label>
+<label id="termsLabel">Conditions générales</label>
+<textarea id="terms" placeholder="Paiement à effectuer dans le délai convenu."></textarea>
 
-<textarea id="terms"
-placeholder="Payment due within the agreed period."></textarea><label>Additional Notes</label>
+<label id="notesLabel">Notes supplémentaires</label>
+<textarea id="notes"></textarea>
 
-<textarea id="notes"></textarea><br><button type="button" onclick="generateInvoice()">
-Generate Invoice
-</button><button type="button" onclick="window.print()">
-Download / Save as PDF
-</button><button type="button" onclick="copyInvoice()">
-Copy Invoice
-</button></div><div class="card" id="invoicePreview">
+<button type="button" onclick="generateInvoice()" id="generateButton">Générer la facture</button>
+<button type="button" onclick="window.print()" id="pdfButton">Imprimer / Enregistrer en PDF</button>
+<button type="button" onclick="copyInvoice()" id="copyButton">Copier la facture</button>
+
+</div>
+
+<div class="card" id="invoicePreview">
 <h1>INVOICE</h1>
-<p>Complete the form and click Generate Invoice.</p>
-</div><footer style="text-align:center;padding:20px">
+<p id="previewPlaceholder">Complétez le formulaire puis cliquez sur Générer la facture.</p>
+</div>
+
+<footer style="text-align:center;padding:20px">
 SmartBiz AI - Your Business, Smarter with AI.
-</footer></div>
-</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
-const loading = document.getElementById("loading");
-const app = document.getElementById("app");
+</footer>
 
-async function checkUser() {
-    try {
-        if (typeof supabaseClient === "undefined") {
-            throw new Error("Supabase client unavailable");
-        }
+</div>
+</div>
 
-        const { data, error } =
-            await supabaseClient.auth.getSession();
+<script>
+const loading=document.getElementById("loading");
+const app=document.getElementById("app");
 
-        if (error) throw error;
+let lang="fr";
+let generated=false;
 
-        if (!data.session) {
-            window.location.replace("login.html");
-            return;
-        }
+const currencies=[
+"AED","AFN","ALL","AMD","ANG","AOA","ARS","AUD","AWG","AZN",
+"BAM","BBD","BDT","BGN","BHD","BIF","BMD","BND","BOB","BRL",
+"BSD","BTN","BWP","BYN","BZD","CAD","CDF","CHF","CLP","CNY",
+"COP","CRC","CUP","CVE","CZK","DJF","DKK","DOP","DZD","EGP",
+"ERN","ETB","EUR","FJD","FKP","GBP","GEL","GHS","GIP","GMD",
+"GNF","GTQ","GYD","HKD","HNL","HTG","HUF","IDR","ILS","INR",
+"IQD","IRR","ISK","JMD","JOD","JPY","KES","KGS","KHR","KMF",
+"KRW","KWD","KYD","KZT","LAK","LBP","LKR","LRD","LSL","LYD",
+"MAD","MDL","MGA","MKD","MMK","MNT","MOP","MRU","MUR","MVR",
+"MWK","MXN","MYR","MZN","NAD","NGN","NIO","NOK","NPR","NZD",
+"OMR","PAB","PEN","PGK","PHP","PKR","PLN","PYG","QAR","RON",
+"RSD","RUB","RWF","SAR","SBD","SCR","SDG","SEK","SGD","SHP",
+"SLE","SOS","SRD","SSP","STN","SVC","SYP","SZL","THB","TJS",
+"TMT","TND","TOP","TRY","TTD","TWD","TZS","UAH","UGX","USD",
+"UYU","UZS","VES","VND","VUV","WST","XAF","XCD","XOF","XPF",
+"YER","ZAR","ZMW","ZWL"
+];
 
-        const { data: enabled, error: toolError } =
-            await supabaseClient.rpc("check_ai_tool", {
-                p_tool_key: "invoice"
-            });
+const texts={
+fr:{
+loading:"Vérification de votre connexion...",
+subtitle:"Générateur professionnel de factures",
+back:"← Tableau de bord",
+page:"Générateur professionnel de factures",
+intro:"Créez des factures professionnelles pour votre entreprise.",
+company:"1. Informations sur l'entreprise",
+companyName:"Nom de l'entreprise",
+logo:"URL du logo (facultatif)",
+companyAddress:"Adresse de l'entreprise",
+email:"Email",
+phone:"Téléphone",
+taxNumber:"Numéro d'immatriculation / fiscal",
+invoice:"2. Informations sur la facture",
+invoiceNumber:"Numéro de facture",
+currency:"Devise",
+invoiceDate:"Date de facture",
+dueDate:"Date d'échéance",
+customer:"3. Informations sur le client",
+customerName:"Nom du client",
+customerAddress:"Adresse du client",
+customerEmail:"Email du client",
+customerPhone:"Téléphone du client",
+products:"4. Produits et services",
+description:"Description",
+quantity:"Quantité",
+price:"Prix unitaire",
+total:"Total",
+action:"Action",
+add:"+ Ajouter un produit",
+tax:"5. Taxes et remises",
+discount:"Remise (%)",
+vat:"TVA / Taxe (%)",
+subtotal:"Sous-total",
+discountAmount:"Remise",
+taxAmount:"Taxe",
+grandTotal:"TOTAL GÉNÉRAL",
+payment:"6. Informations de paiement",
+method:"Mode de paiement",
+bank:"Virement bancaire",
+cash:"Espèces",
+mobile:"Mobile Money",
+card:"Carte bancaire",
+other:"Autre",
+details:"Détails du paiement",
+terms:"Conditions générales",
+notes:"Notes supplémentaires",
+generate:"Générer la facture",
+pdf:"Imprimer / Enregistrer en PDF",
+copy:"Copier la facture",
+remove:"Supprimer",
+preview:"Complétez le formulaire puis cliquez sur Générer la facture.",
+invoiceWord:"FACTURE",
+billTo:"FACTURER À",
+number:"Numéro",
+date:"Date",
+due:"Date d'échéance",
+paymentDetails:"Informations de paiement",
+thank:"Merci pour votre confiance !",
+error:"Veuillez renseigner le nom de l'entreprise et du client.",
+copied:"Facture copiée !",
+disabled:"Cet outil a été désactivé par l'administrateur.",
+connection:"Erreur de connexion. Veuillez actualiser la page.",
+unit:"Unité"
+},
+en:{
+loading:"Checking your connection...",
+subtitle:"Professional Invoice Generator",
+back:"← Dashboard",
+page:"Professional Invoice Generator",
+intro:"Create professional invoices for your business.",
+company:"1. Company Information",
+companyName:"Company Name",
+logo:"Company Logo URL (optional)",
+companyAddress:"Company Address",
+email:"Email",
+phone:"Phone",
+taxNumber:"Business Registration / Tax Number",
+invoice:"2. Invoice Information",
+invoiceNumber:"Invoice Number",
+currency:"Currency",
+invoiceDate:"Invoice Date",
+dueDate:"Due Date",
+customer:"3. Customer Information",
+customerName:"Customer Name",
+customerAddress:"Customer Address",
+customerEmail:"Customer Email",
+customerPhone:"Customer Phone",
+products:"4. Products and Services",
+description:"Description",
+quantity:"Quantity",
+price:"Unit Price",
+total:"Total",
+action:"Action",
+add:"+ Add Product",
+tax:"5. Taxes and Discounts",
+discount:"Discount (%)",
+vat:"VAT / Tax (%)",
+subtotal:"Subtotal",
+discountAmount:"Discount",
+taxAmount:"Tax",
+grandTotal:"GRAND TOTAL",
+payment:"6. Payment Information",
+method:"Payment Method",
+bank:"Bank Transfer",
+cash:"Cash",
+mobile:"Mobile Money",
+card:"Card",
+other:"Other",
+details:"Payment Details",
+terms:"Terms and Conditions",
+notes:"Additional Notes",
+generate:"Generate Invoice",
+pdf:"Print / Save as PDF",
+copy:"Copy Invoice",
+remove:"Remove",
+preview:"Complete the form and click Generate Invoice.",
+invoiceWord:"INVOICE",
+billTo:"BILL TO",
+number:"Number",
+date:"Date",
+due:"Due Date",
+paymentDetails:"Payment Information",
+thank:"Thank you for your business!",
+error:"Please enter the company name and customer name.",
+copied:"Invoice copied!",
+disabled:"This tool has been disabled by the administrator.",
+connection:"Connection error. Please refresh the page.",
+unit:"Unit"
+}
+};
 
-        if (toolError) throw toolError;
+function t(key){return texts[lang][key]||key;}
 
-        if (!enabled) {
-            loading.innerHTML = `
-                <h2>AI Invoice temporarily unavailable</h2>
-                <p>This tool has been disabled by the administrator.</p>
-                <a href="dashboard.html">Return to Dashboard</a>
-            `;
-            return;
-        }
-
-        loading.style.display = "none";
-        app.style.display = "block";
-
-    } catch (error) {
-        console.error(error);
-
-        loading.innerHTML = `
-            <h2>Connection error</h2>
-            <p>Please refresh the page and try again.</p>
-            <a href="dashboard.html">Dashboard</a>
-        `;
-    }
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
 }
 
-checkUser();
-
-const currencyFormat = number =>
-    Number(number).toLocaleString("en-US", {
-        maximumFractionDigits: 2
-    });
-
-function money(number) {
-    return currencyFormat(number) + " " +
-        document.getElementById("currency").value;
+function get(id){
+return document.getElementById(id).value.trim();
 }
 
-function addItem() {
-    const row = document.createElement("tr");
-
-    row.innerHTML = `
-        <td><input class="description" placeholder="Product or service"></td>
-        <td><input class="quantity" type="number" min="0" value="1" oninput="calculate()"></td>
-        <td><input class="price" type="number" min="0" value="0" oninput="calculate()"></td>
-        <td class="lineTotal">0</td>
-        <td class="no-print">
-            <button type="button" onclick="this.closest('tr').remove();calculate()">Remove</button>
-        </td>
-    `;
-
-    document.getElementById("items").appendChild(row);
-    calculate();
+function setupCurrencies(){
+const select=document.getElementById("currency");
+currencies.forEach(code=>{
+const option=document.createElement("option");
+option.value=code;
+option.textContent=code;
+select.appendChild(option);
+});
+select.value="XOF";
 }
 
-function calculate() {
-    let subtotal = 0;
+function updateLanguage(){
+lang=document.getElementById("language").value;
+document.documentElement.lang=lang;
 
-    document.querySelectorAll("#items tr").forEach(row => {
-        const quantity =
-            Math.max(0, Number(row.querySelector(".quantity").value) || 0);
+const map={
+loadingText:"loading",headerSubtitle:"subtitle",backLink:"back",
+pageTitle:"page",intro:"intro",
+companyTitle:"company",companyLabel:"companyName",
+logoLabel:"logo",companyAddressLabel:"companyAddress",
+companyEmailLabel:"email",companyPhoneLabel:"phone",
+taxNumberLabel:"taxNumber",invoiceTitle:"invoice",
+invoiceNumberLabel:"invoiceNumber",currencyLabel:"currency",
+invoiceDateLabel:"invoiceDate",dueDateLabel:"dueDate",
+customerTitle:"customer",customerLabel:"customerName",
+customerAddressLabel:"customerAddress",customerEmailLabel:"customerEmail",
+customerPhoneLabel:"customerPhone",productsTitle:"products",
+descriptionHead:"description",quantityHead:"quantity",
+priceHead:"price",totalHead:"total",actionHead:"action",
+addButton:"add",taxTitle:"tax",discountLabel:"discount",
+vatLabel:"vat",subtotalLabel:"subtotal",
+discountAmountLabel:"discountAmount",taxAmountLabel:"taxAmount",
+grandTotalLabel:"grandTotal",paymentTitle:"payment",
+paymentLabel:"method",paymentDetailsLabel:"details",
+termsLabel:"terms",notesLabel:"notes",
+generateButton:"generate",pdfButton:"pdf",copyButton:"copy"
+};
 
-        const price =
-            Math.max(0, Number(row.querySelector(".price").value) || 0);
+Object.entries(map).forEach(([id,key])=>{
+document.getElementById(id).textContent=t(key);
+});
 
-        const total = quantity * price;
-        subtotal += total;
+const options={
+bank:"bankOption",cash:"cashOption",mobile:"mobileOption",
+card:"cardOption",other:"otherOption"
+};
 
-        row.querySelector(".lineTotal").textContent = money(total);
-    });
+Object.entries(options).forEach(([key,id])=>{
+document.getElementById(id).textContent=t(key);
+});
 
-    const discountRate = Math.min(100, Math.max(0,
-        Number(document.getElementById("discount").value) || 0
-    ));
+document.getElementById("paymentDetails").placeholder=
+lang==="fr"?"Coordonnées bancaires ou instructions de paiement":"Bank details or payment instructions";
 
-    const vatRate = Math.min(100, Math.max(0,
-        Number(document.getElementById("vat").value) || 0
-    ));
+document.getElementById("terms").placeholder=
+lang==="fr"?"Paiement à effectuer dans le délai convenu.":"Payment due within the agreed period.";
 
-    const discount = subtotal * discountRate / 100;
-    const taxable = subtotal - discount;
-    const tax = taxable * vatRate / 100;
-    const total = taxable + tax;
+if(generated)generateInvoice();
+else document.getElementById("previewPlaceholder").textContent=t("preview");
 
-    document.getElementById("subtotal").textContent = money(subtotal);
-    document.getElementById("discountAmount").textContent = money(discount);
-    document.getElementById("taxAmount").textContent = money(tax);
-    document.getElementById("grandTotal").textContent = money(total);
+document.querySelectorAll(".description").forEach(input=>{
+input.placeholder=t("description");
+});
 
-    return {subtotal, discount, tax, total};
+calculate();
 }
 
-function getValue(id) {
-    return document.getElementById(id).value.trim();
+function money(number){
+const currency=get("currency")||"XOF";
+try{
+return new Intl.NumberFormat(lang==="fr"?"fr-FR":"en-US",{
+style:"currency",
+currency:currency,
+maximumFractionDigits:2
+}).format(number);
+}catch(e){
+return Number(number).toLocaleString()+" "+currency;
+}
 }
 
-function generateInvoice() {
-    const totals = calculate();
-
-    const company = getValue("company") || "Company";
-    const customer = getValue("customer") || "Customer";
-    const logo = getValue("logo");
-
-    let rows = "";
-
-    document.querySelectorAll("#items tr").forEach(row => {
-        const description = row.querySelector(".description").value;
-        const quantity =
-            Number(row.querySelector(".quantity").value) || 0;
-        const price =
-            Number(row.querySelector(".price").value) || 0;
-
-        rows += `
-        <tr>
-            <td>${escapeHTML(description)}</td>
-            <td>${quantity}</td>
-            <td>${money(price)}</td>
-            <td>${money(quantity * price)}</td>
-        </tr>`;
-    });
-
-    const logoHTML = logo
-        ? `<img src="${escapeHTML(logo)}" style="max-width:120px;max-height:90px" alt="Company logo">`
-        : "";
-
-    const preview = `
-    <div class="invoice-head">
-        <div>
-            ${logoHTML}
-            <h2>${escapeHTML(company)}</h2>
-            <p>${escapeHTML(getValue("companyAddress"))}</p>
-            <p>${escapeHTML(getValue("companyEmail"))}</p>
-            <p>${escapeHTML(getValue("companyPhone"))}</p>
-            <p>${escapeHTML(getValue("taxNumber"))}</p>
-        </div>
-        <div>
-            <h1>INVOICE</h1>
-            <p><strong>Number:</strong> ${escapeHTML(getValue("invoiceNumber"))}</p>
-            <p><strong>Date:</strong> ${escapeHTML(getValue("invoiceDate"))}</p>
-            <p><strong>Due date:</strong> ${escapeHTML(getValue("dueDate"))}</p>
-        </div>
-    </div>
-
-    <hr>
-
-    <h3>Bill To</h3>
-    <p><strong>${escapeHTML(customer)}</strong></p>
-    <p>${escapeHTML(getValue("customerAddress"))}</p>
-    <p>${escapeHTML(getValue("customerEmail"))}</p>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Description</th>
-                <th>Quantity</th>
-                <th>Unit Price</th>
-                <th>Total</th>
-            </tr>
-        </thead>
-        <tbody>${rows}</tbody>
-    </table>
-
-    <div class="total">
-        <p>Subtotal: ${money(totals.subtotal)}</p>
-        <p>Discount: ${money(totals.discount)}</p>
-        <p>Tax: ${money(totals.tax)}</p>
-        <h2>GRAND TOTAL: ${money(totals.total)}</h2>
-    </div>
-
-    <hr>
-
-    <h3>Payment Information</h3>
-    <p>${escapeHTML(getValue("payment"))}</p>
-    <p>${escapeHTML(getValue("paymentDetails"))}</p>
-
-    <h3>Terms and Conditions</h3>
-    <p>${escapeHTML(getValue("terms"))}</p>
-
-    <h3>Additional Notes</h3>
-    <p>${escapeHTML(getValue("notes"))}</p>
-
-    <hr>
-
-    <p style="text-align:center">
-        Thank you for your business!
-    </p>
-    `;
-
-    document.getElementById("invoicePreview").innerHTML = preview;
+function addItem(){
+const row=document.createElement("tr");
+row.innerHTML=`
+<td><input class="description" placeholder="${escapeHTML(t("description"))}"></td>
+<td><input class="quantity" type="number" min="0" value="1" oninput="calculate()"></td>
+<td><input class="price" type="number" min="0" step="0.01" value="0" oninput="calculate()"></td>
+<td class="lineTotal">0</td>
+<td class="no-print"><button class="remove" type="button" onclick="removeItem(this)">${escapeHTML(t("remove"))}</button></td>`;
+document.getElementById("items").appendChild(row);
+calculate();
 }
 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
+function removeItem(button){
+button.closest("tr").remove();
+calculate();
 }
 
-function copyInvoice() {
-    const text =
-        document.getElementById("invoicePreview").innerText;
+function calculate(){
+let subtotal=0;
 
-    if (text.includes("Complete the form")) {
-        alert("Generate the invoice first.");
-        return;
-    }
+document.querySelectorAll("#items tr").forEach(row=>{
+const quantity=Math.max(0,Number(row.querySelector(".quantity").value)||0);
+const price=Math.max(0,Number(row.querySelector(".price").value)||0);
+const total=quantity*price;
+subtotal+=total;
+row.querySelector(".lineTotal").textContent=money(total);
+});
 
-    navigator.clipboard.writeText(text)
-        .then(() => alert("Invoice copied successfully!"))
-        .catch(() => alert("Copy failed. Please copy manually."));
+const discountRate=Math.min(100,Math.max(0,Number(get("discount"))||0));
+const vatRate=Math.min(100,Math.max(0,Number(get("vat"))||0));
+
+const discount=subtotal*discountRate/100;
+const taxable=subtotal-discount;
+const tax=taxable*vatRate/100;
+const total=taxable+tax;
+
+document.getElementById("subtotal").textContent=money(subtotal);
+document.getElementById("discountAmount").textContent=money(discount);
+document.getElementById("taxAmount").textContent=money(tax);
+document.getElementById("grandTotal").textContent=money(total);
+
+return{subtotal,discount,tax,total};
 }
 
-function setDefaults() {
-    const today = new Date().toISOString().slice(0, 10);
+function generateInvoice(){
+const company=get("company");
+const customer=get("customer");
 
-    document.getElementById("invoiceDate").value = today;
-
-    const due = new Date();
-    due.setDate(due.getDate() + 30);
-
-    document.getElementById("dueDate").value =
-        due.toISOString().slice(0, 10);
-
-    document.getElementById("invoiceNumber").value =
-        "INV-" + Date.now().toString().slice(-8);
+if(!company||!customer){
+alert(t("error"));
+return;
 }
 
+const totals=calculate();
+const logo=get("logo");
+
+let rows="";
+
+document.querySelectorAll("#items tr").forEach(row=>{
+const description=row.querySelector(".description").value;
+const quantity=Math.max(0,Number(row.querySelector(".quantity").value)||0);
+const price=Math.max(0,Number(row.querySelector(".price").value)||0);
+
+rows+=`
+<tr>
+<td>${escapeHTML(description)}</td>
+<td>${quantity}</td>
+<td>${money(price)}</td>
+<td>${money(quantity*price)}</td>
+</tr>`;
+});
+
+const logoHTML=logo?
+`<img src="${escapeHTML(logo)}" style="max-width:130px;max-height:100px" alt="Logo">`:"";
+
+const paymentName=document.getElementById("payment").selectedOptions[0].textContent;
+
+const preview=`
+<div class="invoice-head">
+<div>
+${logoHTML}
+<h2>${escapeHTML(company)}</h2>
+<p>${escapeHTML(get("companyAddress"))}</p>
+<p>${escapeHTML(get("companyEmail"))}</p>
+<p>${escapeHTML(get("companyPhone"))}</p>
+<p>${escapeHTML(get("taxNumber"))}</p>
+</div>
+<div>
+<h1>${t("invoiceWord")}</h1>
+<p><strong>${t("number")}:</strong> ${escapeHTML(get("invoiceNumber"))}</p>
+<p><strong>${t("date")}:</strong> ${escapeHTML(get("invoiceDate"))}</p>
+<p><strong>${t("due")}:</strong> ${escapeHTML(get("dueDate"))}</p>
+</div>
+</div>
+
+<hr>
+
+<h3>${t("billTo")}</h3>
+<p><strong>${escapeHTML(customer)}</strong></p>
+<p>${escapeHTML(get("customerAddress"))}</p>
+<p>${escapeHTML(get("customerEmail"))}</p>
+<p>${escapeHTML(get("customerPhone"))}</p>
+
+<table>
+<thead>
+<tr>
+<th>${t("description")}</th>
+<th>${t("quantity")}</th>
+<th>${t("price")}</th>
+<th>${t("total")}</th>
+</tr>
+</thead>
+<tbody>${rows}</tbody>
+</table>
+
+<div class="total">
+<p>${t("subtotal")}: ${money(totals.subtotal)}</p>
+<p>${t("discountAmount")}: ${money(totals.discount)}</p>
+<p>${t("taxAmount")}: ${money(totals.tax)}</p>
+<h2>${t("grandTotal")}: ${money(totals.total)}</h2>
+</div>
+
+<hr>
+
+<h3>${t("paymentDetails")}</h3>
+<p>${escapeHTML(paymentName)}</p>
+<p>${escapeHTML(get("paymentDetails"))}</p>
+
+<h3>${t("terms")}</h3>
+<p>${escapeHTML(get("terms"))}</p>
+
+<h3>${t("notes")}</h3>
+<p>${escapeHTML(get("notes"))}</p>
+
+<hr>
+
+<p style="text-align:center">${t("thank")}</p>
+`;
+
+document.getElementById("invoicePreview").innerHTML=preview;
+generated=true;
+}
+
+async function copyInvoice(){
+if(!generated){
+generateInvoice();
+if(!generated)return;
+}
+
+const text=document.getElementById("invoicePreview").innerText;
+
+try{
+await navigator.clipboard.writeText(text);
+alert(t("copied"));
+}catch(e){
+alert("Copy unavailable. Please select and copy the invoice manually.");
+}
+}
+
+function setDefaults(){
+const today=new Date();
+const date=today.toISOString().slice(0,10);
+
+document.getElementById("invoiceDate").value=date;
+
+const due=new Date(today);
+due.setDate(due.getDate()+30);
+document.getElementById("dueDate").value=due.toISOString().slice(0,10);
+
+document.getElementById("invoiceNumber").value=
+"INV-"+Date.now().toString().slice(-8);
+}
+
+document.getElementById("logo").addEventListener("input",()=>{
+const url=get("logo");
+const img=document.getElementById("logoPreview");
+
+if(url){
+img.src=url;
+img.style.display="block";
+}else{
+img.style.display="none";
+}
+});
+
+document.getElementById("logoPreview").addEventListener("error",function(){
+this.style.display="none";
+});
+
+async function checkUser(){
+try{
+if(typeof supabaseClient==="undefined"){
+throw new Error("Supabase client unavailable");
+}
+
+const {data,error}=await supabaseClient.auth.getSession();
+if(error)throw error;
+
+if(!data.session){
+window.location.replace("login.html");
+return;
+}
+
+const {data:enabled,error:toolError}=await supabaseClient.rpc(
+"check_ai_tool",{p_tool_key:"invoice"}
+);
+
+if(toolError)throw toolError;
+
+if(!enabled){
+loading.innerHTML=`
+<h2>${t("disabled")}</h2>
+<a href="dashboard.html">${t("back")}</a>`;
+return;
+}
+
+loading.style.display="none";
+app.style.display="block";
+
+}catch(error){
+console.error(error);
+loading.innerHTML=`
+<h2>${t("connection")}</h2>
+<a href="dashboard.html">${t("back")}</a>`;
+}
+}
+
+setupCurrencies();
 setDefaults();
 addItem();
+updateLanguage();
+checkUser();
 
-</script></body>
+</script>
+</body>
 </html>
