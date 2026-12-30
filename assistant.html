@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!DOCTYPE html><html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Assistant - SmartBiz AI</title>
-
-<style>
+<title>AI Assistant - SmartBiz AI</title><style>
 *{box-sizing:border-box}
 body{
  margin:0;
@@ -102,6 +99,11 @@ button:hover{background:#104fae}
 .small{font-size:13px;color:#667085}
 .status{color:#1769e0;font-weight:bold}
 footer{text-align:center;padding:20px;color:#667085}
+#loading{
+ text-align:center;
+ padding:30px;
+ font-weight:bold;
+}
 @media(max-width:600px){
  .container{padding:10px}
  .card{padding:15px}
@@ -109,29 +111,14 @@ footer{text-align:center;padding:20px;color:#667085}
 @media print{
  .no-print{display:none!important}
 }
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-<header class="header no-print">
+</style></head><body><div id="loading">Vérification de votre accès...</div><div class="container" id="app" style="display:none"><header class="header no-print">
  <h2>SMARTBIZ AI</h2>
  <a href="dashboard.html">← Dashboard</a>
-</header>
-
-<section class="hero">
+</header><section class="hero">
  <h1>AI Business Assistant</h1>
  <p>Your intelligent business support assistant.</p>
  <p>Ideas, strategy, management and productivity in one place.</p>
-</section>
-
-<div class="card no-print">
-
-<h2>Choose Your Assistant</h2>
-
-<div class="tools">
+</section><div class="card no-print"><h2>Choose Your Assistant</h2><div class="tools">
  <div class="tool active" onclick="selectTool('Business Advice',this)">💼<br>Business Advice</div>
  <div class="tool" onclick="selectTool('Business Ideas',this)">💡<br>Business Ideas</div>
  <div class="tool" onclick="selectTool('Management',this)">📊<br>Management</div>
@@ -139,59 +126,39 @@ footer{text-align:center;padding:20px;color:#667085}
  <div class="tool" onclick="selectTool('Customer Service',this)">🤝<br>Customer Service</div>
  <div class="tool" onclick="selectTool('Productivity',this)">⏱️<br>Productivity</div>
  <div class="tool" onclick="selectTool('Problem Solving',this)">🧠<br>Problem Solving</div>
-</div>
-
-<label>Language</label>
+</div><label>Language</label>
 <select id="language">
+
  <option value="fr">Français</option>
  <option value="en">English</option>
-</select>
-
-<label>Your Business or Industry (optional)</label>
+</select><label>Your Business or Industry (optional)</label>
 <input id="business" placeholder="Example: Restaurant, agriculture, technology...">
 
 <label>Your Question</label>
+
 <textarea id="question" maxlength="5000"
-placeholder="Describe your business question or problem..."></textarea>
-
-<p class="small"><span id="count">0</span> / 5000 characters</p>
-
-<div class="actions">
+placeholder="Describe your business question or problem..."></textarea><p class="small"><span id="count">0</span> / 5000 characters</p><div class="actions">
  <button onclick="generateAnswer()">Generate Answer</button>
  <button class="secondary" onclick="clearQuestion()">Clear</button>
  <button class="secondary" onclick="newConversation()">New Conversation</button>
-</div>
-
-</div>
-
-<div class="card">
+</div></div><div class="card">
  <h2>Assistant Response</h2>
  <p id="status" class="status"></p>
  <div class="result" id="answer">
  Your assistant response will appear here.
- </div>
-
- <div class="actions no-print">
+ </div> <div class="actions no-print">
   <button class="green" onclick="copyAnswer()">Copy Answer</button>
   <button class="secondary" onclick="downloadAnswer()">Download TXT</button>
  </div>
-</div>
-
-<div class="card no-print">
+</div><div class="card no-print">
  <h2>Conversation History</h2>
  <div id="history">
   <p class="small">Your recent conversations will appear here.</p>
  </div>
  <button class="secondary" onclick="clearHistory()">Clear History</button>
-</div>
-
-<footer>
+</div><footer>
  SmartBiz AI - Your Business, Smarter with AI.
-</footer>
-
-</div>
-
-<script>
+</footer></div><script>
 let selectedTool="Business Advice";
 let conversationHistory=[];
 
@@ -437,24 +404,44 @@ function clearHistory(){
  conversationHistory=[];
  renderHistory();
 }
-</script>
-
-<!-- SUPABASE AUTHENTICATION -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-
-<script>
+</script><!-- SUPABASE AUTHENTICATION --><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
 (async function(){
 
- const {data,error}=await supabaseClient.auth.getSession();
+ const loading=document.getElementById("loading");
+ const app=document.getElementById("app");
 
- if(error || !data.session){
-  alert("Please sign in to access SmartBiz AI.");
+ try{
+
+  const {data,error}=await supabaseClient.auth.getSession();
+
+  if(error || !data.session){
+   alert("Veuillez vous connecter pour accéder à SmartBiz AI.");
+   window.location.href="login.html";
+   return;
+  }
+
+  const {data:enabled,error:toolError}=await supabaseClient.rpc(
+   "check_ai_tool",
+   {p_tool_key:"assistant"}
+  );
+
+  if(toolError || enabled!==true){
+   alert("AI Assistant est actuellement désactivé.");
+   window.location.href="dashboard.html";
+   return;
+  }
+
+  loading.style.display="none";
+  app.style.display="block";
+
+ }catch(error){
+
+  console.error("Access verification error:",error);
+  alert("Impossible de vérifier votre accès. Veuillez réessayer.");
   window.location.href="login.html";
+
  }
 
 })();
-</script>
-
-</body>
+</script></body>
 </html>
