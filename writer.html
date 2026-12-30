@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartBiz AI | Professional Writer</title>
-
-<style>
+<title>SmartBiz AI | Professional Writer</title><style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172033}
 header{background:linear-gradient(120deg,#101d3a,#1769e0);color:white;padding:30px 18px;text-align:center}
@@ -29,34 +26,68 @@ button:hover{opacity:.88}
 footer{text-align:center;color:#7a8495;padding:25px}
 #app{display:none}
 a{color:#1769e0}
-</style>
-</head>
 
-<body>
+/* NAVIGATION COMMUNE */
+.tool-navigation{
+background:#fff;
+padding:12px 15px;
+display:flex;
+gap:9px;
+overflow-x:auto;
+white-space:nowrap;
+border-bottom:1px solid #e1e7f0;
+position:sticky;
+top:0;
+z-index:100;
+}
 
-<div id="loading" style="text-align:center;padding:60px">
+.tool-navigation a{
+text-decoration:none;
+background:#eaf1ff;
+color:#17458d;
+padding:10px 14px;
+border-radius:8px;
+font-size:13px;
+font-weight:bold;
+flex-shrink:0;
+}
+
+.tool-navigation a.active{
+background:#1769e0;
+color:white;
+}
+
+.tool-navigation a:hover{
+background:#1769e0;
+color:white;
+}
+</style></head><body><div id="loading" style="text-align:center;padding:60px">
 <h2 id="loadingTitle">Loading SmartBiz AI...</h2>
 <p id="loadingText">Please wait.</p>
-</div>
-
-<div id="app">
-
-<header>
+</div><div id="app"><header>
 <h1>✍️ SmartBiz AI Writer</h1>
 <p>Your Business, Smarter with AI.</p>
-</header>
-
-<div class="container">
-
-<div class="card">
-
-<span class="badge" id="badge">PROFESSIONAL CONTENT STUDIO</span>
+</header><nav class="tool-navigation">
+<a href="dashboard.html">🏠 Dashboard</a>
+<a href="writer.html" class="active">✍️ Writer</a>
+<a href="marketing.html">📢 Marketing</a>
+<a href="business-plan.html">📊 Business Plan</a>
+<a href="invoice.html">🧾 Invoice</a>
+<a href="profit-calculator.html">💰 Profit Calculator</a>
+<a href="translator.html">🌍 Translator</a>
+<a href="assistant.html">🤖 AI Assistant</a>
+<a href="financial-planner.html">📈 Financial Planner</a>
+<a href="business-budget.html">📋 Business Budget</a>
+<a href="social-media.html">📱 Social Media</a>
+<a href="content-calendar.html">📅 Content Calendar</a>
+<a href="advertisement-creator.html">📣 Advertisement</a>
+<a href="product-comparison.html">⚖️ Product Comparison</a>
+</nav><div class="container"><div class="card"><span class="badge" id="badge">PROFESSIONAL CONTENT STUDIO</span>
 
 <h2 id="mainTitle">Create professional content</h2>
-<p id="description">Prepare business documents, marketing messages and professional communications.</p>
-
-<label id="typeLabel">Content category</label>
+<p id="description">Prepare business documents, marketing messages and professional communications.</p><label id="typeLabel">Content category</label>
 <select id="type">
+
 <option value="facebook">Facebook Post</option>
 <option value="instagram">Instagram Caption</option>
 <option value="advertisement">Business Advertisement</option>
@@ -70,31 +101,26 @@ a{color:#1769e0}
 <option value="report">Business Report</option>
 <option value="cv">Professional Profile / CV Summary</option>
 <option value="motivation">Motivation Letter</option>
-</select>
-
-<label id="languageLabel">Language</label>
+</select><label id="languageLabel">Language</label>
 <select id="language">
+
 <option value="en">English</option>
 <option value="fr">Français</option>
-</select>
-
-<label id="styleLabel">Writing tone</label>
+</select><label id="styleLabel">Writing tone</label>
 <select id="style">
+
 <option value="professional">Professional</option>
 <option value="formal">Formal</option>
 <option value="persuasive">Persuasive</option>
 <option value="creative">Creative</option>
 <option value="friendly">Friendly</option>
-</select>
-
-<label id="lengthLabel">Content length</label>
+</select><label id="lengthLabel">Content length</label>
 <select id="length">
+
 <option value="short">Short</option>
 <option value="medium" selected>Medium</option>
 <option value="long">Detailed</option>
-</select>
-
-<label id="brandLabel">Business or brand name</label>
+</select><label id="brandLabel">Business or brand name</label>
 <input id="brand" placeholder="Example: SmartBiz AI">
 
 <label id="audienceLabel">Target audience</label>
@@ -104,44 +130,25 @@ a{color:#1769e0}
 <input id="subject" placeholder="Enter your subject">
 
 <label id="ideaLabel">Describe your idea and important details</label>
-<textarea id="idea" placeholder="Explain your objectives, offer, benefits and important information..."></textarea>
 
-<label id="actionLabel">Call to action (optional)</label>
+<textarea id="idea" placeholder="Explain your objectives, offer, benefits and important information..."></textarea><label id="actionLabel">Call to action (optional)</label>
 <input id="action" placeholder="Example: Contact us today">
 
 <button class="primary" onclick="generateContent()" id="generateButton">
 ✨ Generate Professional Content
-</button>
-
-<p class="notice" id="notice">
+</button><p class="notice" id="notice">
 This version uses built-in writing templates. Real AI generation will require a secure AI service connection.
-</p>
-
-</div>
-
-<div class="card" id="result">
+</p></div><div class="card" id="result">
 <h2 id="resultTitle">Generated Content</h2>
-<div id="output" class="output"></div>
-
-<button class="secondary" onclick="copyContent()" id="copyButton">📋 Copy</button>
+<div id="output" class="output"></div><button class="secondary" onclick="copyContent()" id="copyButton">📋 Copy</button>
 <button class="secondary" onclick="downloadContent()" id="downloadButton">⬇️ Download TXT</button>
 <button class="secondary" onclick="generateContent()" id="regenerateButton">🔄 Regenerate</button>
 <button class="danger" onclick="clearResult()" id="clearButton">✖ Clear</button>
-</div>
 
-<div style="text-align:center;margin:20px">
+</div><div style="text-align:center;margin:20px">
 <a href="dashboard.html" id="backLink">← Back to Dashboard</a>
-</div>
-
-</div>
-
-<footer>SmartBiz AI | Your Business, Smarter with AI.</footer>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-
-<script>
+</div></div><footer>SmartBiz AI | Your Business, Smarter with AI.</footer>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
 const loading=document.getElementById("loading");
 const app=document.getElementById("app");
 
@@ -521,7 +528,5 @@ lastContent="";
 document.getElementById("output").textContent="";
 document.getElementById("result").style.display="none";
 }
-</script>
-
-</body>
+</script></body>
 </html>
