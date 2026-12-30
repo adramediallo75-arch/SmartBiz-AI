@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Content Calendar | SmartBiz AI</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#172033;--muted:#687386;--primary:#6257e8;--border:#e4e8f0;--input:#fff}
+body.dark{--bg:#111827;--card:#1f2937;--text:#f9fafb;--muted:#aab4c5;--border:#374151;--input:#111827}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:var(--card);padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:12px}
+.logo{font-size:21px;font-weight:bold;color:var(--primary)}
+a{color:var(--primary);text-decoration:none}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font-weight:bold}
+.primary{background:var(--primary);color:white}
+.secondary{background:var(--border);color:var(--text)}
+.danger{background:#fee2e2;color:#b91c1c}
+main{max-width:1200px;margin:25px auto;padding:0 16px}
+h1{margin-bottom:6px}
+.subtitle,.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:18px;margin-bottom:18px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.toolbar-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--input);color:var(--text);margin-top:6px}
+label{font-size:13px;font-weight:bold}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.full{grid-column:1/-1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--card);padding:16px;border:1px solid var(--border);border-radius:12px}
+.stat strong{display:block;font-size:25px;margin-top:8px;color:var(--primary)}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:15px}
+.day-name{text-align:center;font-weight:bold;padding:10px 2px;color:var(--muted);font-size:13px}
+.day{background:var(--input);border:1px solid var(--border);border-radius:8px;min-height:110px;padding:7px;overflow:hidden}
+.day.today{border:2px solid var(--primary)}
+.day-number{font-weight:bold;font-size:13px}
+.event{font-size:11px;padding:5px;margin-top:5px;border-radius:5px;background:#e8e7ff;color:#3930a8;cursor:pointer;overflow-wrap:anywhere}
+body.dark .event{background:#37316f;color:#e5e2ff}
+.event.published{background:#dcfce7;color:#166534}
+body.dark .event.published{background:#14532d;color:#dcfce7}
+.event.draft{background:#fef3c7;color:#92400e}
+body.dark .event.draft{background:#713f12;color:#fef3c7}
+.list-item{padding:13px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.badge{padding:4px 8px;border-radius:20px;background:var(--border);font-size:11px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.calendar{gap:3px}.day{min-height:85px;padding:4px}.event{font-size:9px;padding:3px}.day-name{font-size:10px}.day-number{font-size:11px}}
+@media print{header button,.toolbar button,.no-print,.actions{display:none!important}body{background:white;color:black}.card,.day{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">SMARTBIZ AI</div>
+ <div class="toolbar-group">
+  <a href="dashboard.html">← Tableau de bord</a>
+  <button class="secondary" onclick="toggleTheme()">🌙</button>
+  <button class="secondary" onclick="toggleLanguage()" id="langBtn">EN</button>
+ </div>
+</header>
+
+<main>
+ <h1 id="title">AI Content Calendar</h1>
+ <p class="subtitle" id="subtitle">Organisez et planifiez vos publications sur tous vos réseaux sociaux.</p>
+
+ <section class="stats">
+  <div class="stat"><span id="sTotal">Total publications</span><strong id="total">0</strong></div>
+  <div class="stat"><span id="sDraft">Brouillons</span><strong id="draftCount">0</strong></div>
+  <div class="stat"><span id="sScheduled">Programmées</span><strong id="scheduledCount">0</strong></div>
+  <div class="stat"><span id="sPublished">Publiées</span><strong id="publishedCount">0</strong></div>
+ </section>
+
+ <section class="card no-print">
+  <div class="toolbar">
+   <h2 id="formTitle">Ajouter une publication</h2>
+   <button class="secondary" onclick="resetForm()" id="newBtn">Nouvelle publication</button>
+  </div>
+  <form id="postForm">
+   <input type="hidden" id="postId">
+   <div class="form-grid">
+    <div><label id="lTitle">Titre</label><input id="postTitle" required maxlength="100" placeholder="Ex : Présentation du produit"></div>
+    <div><label id="lPlatform">Réseau social</label>
+     <select id="platform">
+      <option>Facebook</option><option>Instagram</option><option>TikTok</option>
+      <option>WhatsApp</option><option>YouTube</option><option>LinkedIn</option>
+      <option>X / Twitter</option><option>Pinterest</option><option>Snapchat</option><option>Telegram</option>
+     </select>
+    </div>
+    <div><label id="lDate">Date de publication</label><input type="date" id="postDate" required></div>
+    <div><label id="lTime">Heure</label><input type="time" id="postTime" value="09:00"></div>
+    <div><label id="lType">Type de contenu</label>
+     <select id="postType">
+      <option>Publication texte</option><option>Image</option><option>Vidéo</option>
+      <option>Story</option><option>Reel / Short</option><option>Publicité</option>
+      <option>Article</option><option>Autre</option>
+     </select>
+    </div>
+    <div><label id="lStatus">Statut</label>
+     <select id="postStatus">
+      <option value="draft">Brouillon</option>
+      <option value="scheduled">Programmé</option>
+      <option value="published">Publié</option>
+     </select>
+    </div>
+    <div class="full"><label id="lContent">Contenu / Notes</label><textarea id="postContent" rows="4" placeholder="Écrivez votre contenu ou vos idées..."></textarea></div>
+   </div>
+   <div class="toolbar-group" style="margin-top:15px">
+    <button class="primary" type="submit" id="saveBtn">Enregistrer</button>
+    <button class="secondary" type="button" onclick="resetForm()" id="cancelBtn">Annuler</button>
+   </div>
+  </form>
+ </section>
+
+ <section class="card">
+  <div class="toolbar no-print">
+   <div class="toolbar-group">
+    <button class="secondary" onclick="changeMonth(-1)">←</button>
+    <h2 id="monthLabel" style="margin:0"></h2>
+    <button class="secondary" onclick="changeMonth(1)">→</button>
+   </div>
+   <div class="toolbar-group">
+    <button class="secondary" onclick="goToday()" id="todayBtn">Aujourd'hui</button>
+    <button class="secondary" onclick="exportCSV()" id="exportBtn">Exporter CSV</button>
+    <button class="secondary" onclick="window.print()" id="printBtn">Imprimer / PDF</button>
+   </div>
+  </div>
+  <div class="calendar" id="calendar"></div>
+ </section>
+
+ <section class="card">
+  <div class="toolbar">
+   <h2 id="listTitle">Toutes les publications</h2>
+   <div class="toolbar-group no-print">
+    <select id="filterPlatform" onchange="renderList()" style="width:auto">
+     <option value="">Tous les réseaux</option>
+     <option>Facebook</option><option>Instagram</option><option>TikTok</option>
+     <option>WhatsApp</option><option>YouTube</option><option>LinkedIn</option>
+     <option>X / Twitter</option><option>Pinterest</option><option>Snapchat</option><option>Telegram</option>
+    </select>
+    <select id="filterStatus" onchange="renderList()" style="width:auto">
+     <option value="">Tous les statuts</option>
+     <option value="draft">Brouillons</option>
+     <option value="scheduled">Programmées</option>
+     <option value="published">Publiées</option>
+    </select>
+   </div>
+  </div>
+  <div id="postList"></div>
+ </section>
+</main>
+
+<footer>SMARTBIZ AI — Your Business, Smarter with AI.</footer>
+
+<script>
+const STORAGE_KEY="smartbiz-content-calendar-v1";
+let posts=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+let current=new Date();
+let lang="fr";
+
+const $=id=>document.getElementById(id);
+const translations={
+ fr:{
+  title:"AI Content Calendar",subtitle:"Organisez et planifiez vos publications sur tous vos réseaux sociaux.",
+  total:"Total publications",draft:"Brouillons",scheduled:"Programmées",published:"Publiées",
+  add:"Ajouter une publication",new:"Nouvelle publication",titleLabel:"Titre",platform:"Réseau social",
+  date:"Date de publication",time:"Heure",type:"Type de contenu",status:"Statut",
+  content:"Contenu / Notes",save:"Enregistrer",cancel:"Annuler",today:"Aujourd'hui",
+  export:"Exporter CSV",print:"Imprimer / PDF",list:"Toutes les publications",
+  allPlatforms:"Tous les réseaux",allStatuses:"Tous les statuts",empty:"Aucune publication pour le moment.",
+  edit:"Modifier",delete:"Supprimer",confirm:"Supprimer cette publication ?",
+  saved:"Publication enregistrée.",deleted:"Publication supprimée.",
+  draftStatus:"Brouillon",scheduledStatus:"Programmée",publishedStatus:"Publiée",
+  weekdays:["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"],
+  months:["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],
+  required:"Veuillez remplir le titre et la date.",noExport:"Aucune publication à exporter."
+ },
+ en:{
+  title:"AI Content Calendar",subtitle:"Organize and plan your social media posts.",
+  total:"Total posts",draft:"Drafts",scheduled:"Scheduled",published:"Published",
+  add:"Add a post",new:"New post",titleLabel:"Title",platform:"Social network",
+  date:"Publication date",time:"Time",type:"Content type",status:"Status",
+  content:"Content / Notes",save:"Save",cancel:"Cancel",today:"Today",
+  export:"Export CSV",print:"Print / PDF",list:"All posts",
+  allPlatforms:"All platforms",allStatuses:"All statuses",empty:"No posts yet.",
+  edit:"Edit",delete:"Delete",confirm:"Delete this post?",
+  saved:"Post saved.",deleted:"Post deleted.",
+  draftStatus:"Draft",scheduledStatus:"Scheduled",publishedStatus:"Published",
+  weekdays:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+  months:["January","February","March","April","May","June","July","August","September","October","November","December"],
+  required:"Please enter a title and date.",noExport:"No posts to export."
+ }
+};
+function T(){return translations[lang]}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(posts));renderAll()}
+function statusName(s){return T()[s+"Status"]}
+function toggleTheme(){document.body.classList.toggle("dark");localStorage.setItem("smartbiz-calendar-dark",document.body.classList.contains("dark")?"1":"0")}
+function toggleLanguage(){lang=lang==="fr"?"en":"fr";$("langBtn").textContent=lang==="fr"?"EN":"FR";renderAll();setLabels()}
+function setLabels(){
+ const t=T();
+ $("title").textContent=t.title;$("subtitle").textContent=t.subtitle;
+ $("sTotal").textContent=t.total;$("sDraft").textContent=t.draft;
+ $("sScheduled").textContent=t.scheduled;$("sPublished").textContent=t.published;
+ $("formTitle").textContent=t.add;$("newBtn").textContent=t.new;
+ $("lTitle").textContent=t.titleLabel;$("lPlatform").textContent=t.platform;
+ $("lDate").textContent=t.date;$("lTime").textContent=t.time;
+ $("lType").textContent=t.type;$("lStatus").textContent=t.status;
+ $("lContent").textContent=t.content;$("saveBtn").textContent=t.save;
+ $("cancelBtn").textContent=t.cancel;$("todayBtn").textContent=t.today;
+ $("exportBtn").textContent=t.export;$("printBtn").textContent=t.print;
+ $("listTitle").textContent=t.list;
+ $("filterPlatform").options[0].textContent=t.allPlatforms;
+ $("filterStatus").options[0].textContent=t.allStatuses;
+}
+function renderStats(){
+ $("total").textContent=posts.length;
+ $("draftCount").textContent=posts.filter(p=>p.status==="draft").length;
+ $("scheduledCount").textContent=posts.filter(p=>p.status==="scheduled").length;
+ $("publishedCount").textContent=posts.filter(p=>p.status==="published").length;
+}
+function renderCalendar(){
+ const t=T(),year=current.getFullYear(),month=current.getMonth();
+ $("monthLabel").textContent=t.months[month]+" "+year;
+ const box=$("calendar");box.innerHTML="";
+ t.weekdays.forEach(d=>{let el=document.createElement("div");el.className="day-name";el.textContent=d;box.appendChild(el)});
+ let first=new Date(year,month,1);
+ let offset=(first.getDay()+6)%7;
+ let days=new Date(year,month+1,0).getDate();
+ for(let i=0;i<offset;i++){let blank=document.createElement("div");box.appendChild(blank)}
+ for(let day=1;day<=days;day++){
+  const date=year+"-"+String(month+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+  let cell=document.createElement("div");cell.className="day";
+  if(date===new Date().toISOString().slice(0,10))cell.classList.add("today");
+  let number=document.createElement("div");number.className="day-number";number.textContent=day;cell.appendChild(number);
+  posts.filter(p=>p.date===date).forEach(p=>{
+   let e=document.createElement("div");e.className="event "+p.status;
+   e.textContent=p.time+" · "+p.platform+" : "+p.title;
+   e.title=p.title+" — "+statusName(p.status);
+   e.onclick=()=>editPost(p.id);cell.appendChild(e);
+  });
+  box.appendChild(cell);
+ }
+}
+function renderList(){
+ const t=T(),box=$("postList");
+ let filtered=[...posts].filter(p=>
+  (!$("filterPlatform").value||p.platform===$("filterPlatform").value)&&
+  (!$("filterStatus").value||p.status===$("filterStatus").value)
+ ).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ box.innerHTML="";
+ if(!filtered.length){box.innerHTML='<div class="empty">'+t.empty+'</div>';return}
+ filtered.forEach(p=>{
+  let row=document.createElement("div");row.className="list-item";
+  let info=document.createElement("div");
+  let title=document.createElement("strong");title.textContent=p.title;
+  let details=document.createElement("div");details.className="muted";details.style.fontSize="13px";
+  details.textContent=p.platform+" · "+p.date+" · "+p.time+" · "+p.type;
+  let badge=document.createElement("span");badge.className="badge";badge.textContent=statusName(p.status);
+  info.append(title,details,badge);
+  let actions=document.createElement("div");actions.className="actions no-print";
+  let edit=document.createElement("button");edit.className="secondary";edit.textContent=t.edit;edit.onclick=()=>editPost(p.id);
+  let del=document.createElement("button");del.className="danger";del.textContent=t.delete;del.onclick=()=>deletePost(p.id);
+  actions.append(edit,del);row.append(info,actions);box.appendChild(row);
+ });
+}
+function renderAll(){renderStats();renderCalendar();renderList()}
+function changeMonth(n){current.setMonth(current.getMonth()+n);renderCalendar()}
+function goToday(){current=new Date();renderCalendar()}
+function resetForm(){
+ $("postForm").reset();$("postId").value="";$("postTime").value="09:00";
+ $("formTitle").textContent=T().add;$("saveBtn").textContent=T().save;
+}
+$("postForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const title=$("postTitle").value.trim(),date=$("postDate").value;
+ if(!title||!date){alert(T().required);return}
+ const id=$("postId").value;
+ const post={
+  id:id||String(Date.now()),title,platform:$("platform").value,date,
+  time:$("postTime").value||"09:00",type:$("postType").value,
+  status:$("postStatus").value,content:$("postContent").value.trim()
+ };
+ if(id){posts=posts.map(p=>p.id===id?post:p)}else{posts.push(post)}
+ save();resetForm();alert(T().saved);
+});
+function editPost(id){
+ const p=posts.find(x=>x.id===id);if(!p)return;
+ $("postId").value=p.id;$("postTitle").value=p.title;
+ $("platform").value=p.platform;$("postDate").value=p.date;
+ $("postTime").value=p.time;$("postType").value=p.type;
+ $("postStatus").value=p.status;$("postContent").value=p.content||"";
+ $("formTitle").textContent=T().edit;$("saveBtn").textContent=T().save;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function deletePost(id){
+ if(!confirm(T().confirm))return;
+ posts=posts.filter(p=>p.id!==id);save();alert(T().deleted);
+}
+function exportCSV(){
+ if(!posts.length){alert(T().noExport);return}
+ const headers=["Titre","Réseau","Date","Heure","Type","Statut","Contenu"];
+ const rows=posts.map(p=>[p.title,p.platform,p.date,p.time,p.type,p.status,p.content||""]);
+ const csv=[headers,...rows].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="smartbiz-content-calendar.csv";a.click();URL.revokeObjectURL(a.href);
+}
+if(localStorage.getItem("smartbiz-calendar-dark")==="1")document.body.classList.add("dark");
+setLabels();renderAll();
+</script>
+</body>
+</html>
