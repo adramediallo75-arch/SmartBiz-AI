@@ -1,31 +1,21 @@
-<!DOCTYPE html><html lang="fr">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Business Plan - SmartBiz AI</title>
-<link rel="stylesheet" href="style.css"><style>
+<title>Business Plan - SmartBiz AI</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
 body {
     font-family: Arial, sans-serif;
     background: #f4f6fb;
     margin: 0;
     color: #172033;
 }
-
-#app {
-    display: none;
-}
-
-#loading {
-    text-align: center;
-    padding: 60px 20px;
-}
-
-.container {
-    max-width: 900px;
-    margin: 25px auto;
-    padding: 20px;
-}
-
+#app { display: none; }
+#loading { text-align: center; padding: 60px 20px; }
+.container { max-width: 900px; margin: 25px auto; padding: 20px; }
 .header {
     background: #10234b;
     color: white;
@@ -33,12 +23,7 @@ body {
     border-radius: 10px;
     margin-bottom: 20px;
 }
-
-.header a {
-    color: white;
-    text-decoration: none;
-}
-
+.header a { color: white; text-decoration: none; }
 .card {
     background: white;
     padding: 22px;
@@ -46,13 +31,11 @@ body {
     margin-bottom: 20px;
     box-shadow: 0 2px 10px #00000010;
 }
-
 label {
     display: block;
     font-weight: bold;
     margin-top: 14px;
 }
-
 input, textarea, select {
     width: 100%;
     box-sizing: border-box;
@@ -62,11 +45,7 @@ input, textarea, select {
     border-radius: 7px;
     font-size: 15px;
 }
-
-textarea {
-    min-height: 85px;
-}
-
+textarea { min-height: 85px; }
 button {
     background: #1769e0;
     color: white;
@@ -77,131 +56,133 @@ button {
     cursor: pointer;
     font-weight: bold;
 }
-
-button:hover {
-    background: #0d4eae;
-}
-
+button:hover { background: #0d4eae; }
 #result {
     white-space: pre-wrap;
-    line-height: 1.6;
+    line-height: 1.7;
     overflow-wrap: anywhere;
 }
-
 footer {
     text-align: center;
     padding: 20px;
     color: #667085;
 }
-
 @media print {
-    .no-print, .header, footer {
-        display: none !important;
-    }
-
-    body {
-        background: white;
-    }
-
-    .card {
-        box-shadow: none;
-    }
+    .no-print, .header, footer { display: none !important; }
+    body { background: white; }
+    .card { box-shadow: none; }
 }
-</style></head><body><div id="loading">
-    <h2>Loading SmartBiz AI...</h2>
-    <p>Please wait.</p>
-</div><div id="app"><div class="container"><div class="header no-print">
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+    <h2>Chargement de SmartBiz AI...</h2>
+    <p>Veuillez patienter.</p>
+</div>
+
+<div id="app">
+<div class="container">
+
+<div class="header no-print">
     <h2>SMARTBIZ AI</h2>
-    <a href="dashboard.html">← Dashboard</a>
-</div><div class="card no-print"><h1>AI Business Plan</h1>
+    <a href="dashboard.html" id="backLink">← Tableau de bord</a>
+</div>
 
-<p>Create a detailed business plan for your company or project.</p>
+<div class="card no-print">
 
-<label>Business Plan Type</label>
+<h1 id="pageTitle">Plan d'affaires</h1>
+<p id="intro">Créez un plan d'affaires détaillé pour votre entreprise ou votre projet.</p>
+
+<label id="typeLabel">Type de plan d'affaires</label>
 <select id="planType">
     <option value="Simple">Simple</option>
-    <option value="Professional">Professional</option>
-    <option value="Financing">Financing</option>
+    <option value="Professional">Professionnel</option>
+    <option value="Financing">Financement</option>
 </select>
 
-<label>Language</label>
+<label id="languageLabel">Langue du document</label>
 <select id="language">
     <option value="Français">Français</option>
     <option value="English">English</option>
 </select>
 
-<label>Business Name</label>
-<input id="businessName" placeholder="Company name">
+<label id="nameLabel">Nom de l'entreprise</label>
+<input id="businessName" placeholder="Nom de l'entreprise">
 
-<label>Business Sector</label>
-<input id="sector" placeholder="Agriculture, technology, commerce...">
+<label id="sectorLabel">Secteur d'activité</label>
+<input id="sector" placeholder="Agriculture, technologie, commerce...">
 
-<label>Business Location</label>
-<input id="location" placeholder="City, country">
+<label id="locationLabel">Localisation</label>
+<input id="location" placeholder="Ville, pays">
 
-<label>Promoter Name</label>
-<input id="promoter" placeholder="Promoter name">
+<label id="promoterLabel">Nom du promoteur</label>
+<input id="promoter" placeholder="Nom du promoteur">
 
-<label>Project Description</label>
+<label id="descriptionLabel">Description du projet</label>
 <textarea id="description"></textarea>
 
-<label>Starting Budget (FCFA)</label>
+<label id="budgetLabel">Budget de démarrage (FCFA)</label>
 <input id="budget" type="number" min="0" placeholder="0">
 
-<label>Products or Services</label>
+<label id="productsLabel">Produits ou services</label>
 <textarea id="products"></textarea>
 
-<label>Target Customers</label>
+<label id="customersLabel">Clients cibles</label>
 <textarea id="customers"></textarea>
 
-<label>Competitors</label>
+<label id="competitorsLabel">Concurrents</label>
 <textarea id="competitors"></textarea>
 
-<label>Marketing Strategy</label>
+<label id="marketingLabel">Stratégie marketing</label>
 <textarea id="marketing"></textarea>
 
-<label>Human Resources</label>
+<label id="humanLabel">Ressources humaines</label>
 <textarea id="humanResources"></textarea>
 
-<label>Equipment and Materials</label>
+<label id="equipmentLabel">Équipements et matériels</label>
 <textarea id="equipment"></textarea>
 
-<label>Expected Monthly Sales (FCFA)</label>
+<label id="salesLabel">Ventes mensuelles prévues (FCFA)</label>
 <input id="sales" type="number" min="0" placeholder="0">
 
-<label>Expected Monthly Expenses (FCFA)</label>
+<label id="expensesLabel">Dépenses mensuelles prévues (FCFA)</label>
 <input id="expenses" type="number" min="0" placeholder="0">
 
-<label>Other Information</label>
+<label id="otherLabel">Autres informations</label>
 <textarea id="other"></textarea>
 
-<button onclick="generatePlan()">Generate Business Plan</button>
+<button onclick="generatePlan()" id="generateButton">Générer le plan d'affaires</button>
+<button onclick="window.print()" id="pdfButton">Télécharger / Enregistrer en PDF</button>
+<button onclick="copyPlan()" id="copyButton">Copier le plan d'affaires</button>
 
-<button onclick="window.print()">Download / Save as PDF</button>
+</div>
 
-<button onclick="copyPlan()">Copy Business Plan</button>
+<div class="card">
+    <h2 id="resultTitle">Plan d'affaires généré</h2>
+    <div id="result">Votre plan d'affaires apparaîtra ici.</div>
+</div>
 
-</div><div class="card"><h2>Generated Business Plan</h2>
+</div>
 
-<div id="result">Your business plan will appear here.</div>
+<footer>SmartBiz AI - Your Business, Smarter with AI.</footer>
+</div>
 
-</div></div><footer>
-SmartBiz AI - Your Business, Smarter with AI.
-</footer></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 
+<script>
 const loading = document.getElementById("loading");
 const app = document.getElementById("app");
 
 async function checkUser() {
-
     try {
-
         if (typeof supabaseClient === "undefined") {
             throw new Error("Supabase client unavailable");
         }
 
-        const { data, error } =
-            await supabaseClient.auth.getSession();
+        const { data, error } = await supabaseClient.auth.getSession();
 
         if (error) throw error;
 
@@ -218,13 +199,11 @@ async function checkUser() {
         if (toolError) throw toolError;
 
         if (!enabled) {
-
             loading.innerHTML = `
-                <h2>AI Business Plan temporarily unavailable</h2>
-                <p>This tool has been disabled by the administrator.</p>
-                <a href="dashboard.html">Return to Dashboard</a>
+                <h2>Outil temporairement indisponible</h2>
+                <p>L'administrateur a désactivé cet outil.</p>
+                <a href="dashboard.html">Retour au tableau de bord</a>
             `;
-
             return;
         }
 
@@ -232,13 +211,11 @@ async function checkUser() {
         app.style.display = "block";
 
     } catch (error) {
-
         console.error(error);
-
         loading.innerHTML = `
-            <h2>Connection error</h2>
-            <p>Please refresh the page and try again.</p>
-            <a href="dashboard.html">Dashboard</a>
+            <h2>Erreur de connexion</h2>
+            <p>Veuillez actualiser la page et réessayer.</p>
+            <a href="dashboard.html">Tableau de bord</a>
         `;
     }
 }
@@ -249,193 +226,301 @@ function value(id) {
     return document.getElementById(id).value.trim();
 }
 
-function generatePlan() {
-
-    const language = value("language");
-    const type = value("planType");
-
-    const name = value("businessName") || "Not provided";
-    const sector = value("sector") || "Not provided";
-    const location = value("location") || "Not provided";
-    const promoter = value("promoter") || "Not provided";
-    const description = value("description") || "Not provided";
-
-    const budget = Number(value("budget")) || 0;
-
-    const products = value("products") || "Not provided";
-    const customers = value("customers") || "Not provided";
-    const competitors = value("competitors") || "Not provided";
-    const marketing = value("marketing") || "Not provided";
-    const human = value("humanResources") || "Not provided";
-    const equipment = value("equipment") || "Not provided";
-
-    const sales = Number(value("sales")) || 0;
-    const expenses = Number(value("expenses")) || 0;
-
-    const other = value("other") || "Not provided";
-
-    const balance = sales - expenses;
-
-    let output = "";
-
-    if (language === "Français") {
-
-        output = `
-PLAN D'AFFAIRES
-================================
-
-1. PRÉSENTATION DU PROJET
-
-Nom du projet : ${name}
-Secteur : ${sector}
-Localisation : ${location}
-Promoteur : ${promoter}
-Type de plan : ${type}
-
-2. RÉSUMÉ EXÉCUTIF
-
-${description}
-
-Le projet consiste à développer une activité dans le secteur ${sector}, située à ${location}. Son promoteur est ${promoter}.
-
-3. DESCRIPTION DES PRODUITS ET SERVICES
-
-${products}
-
-4. ANALYSE DE LA CLIENTÈLE
-
-${customers}
-
-5. ANALYSE DE LA CONCURRENCE
-
-${competitors}
-
-6. STRATÉGIE MARKETING
-
-${marketing}
-
-7. RESSOURCES HUMAINES
-
-${human}
-
-8. ÉQUIPEMENTS ET MATÉRIELS
-
-${equipment}
-
-9. PLAN FINANCIER
-
-Budget initial : ${budget.toLocaleString("fr-FR")} FCFA
-
-Ventes mensuelles prévues : ${sales.toLocaleString("fr-FR")} FCFA
-
-Dépenses mensuelles prévues : ${expenses.toLocaleString("fr-FR")} FCFA
-
-Solde mensuel prévisionnel : ${balance.toLocaleString("fr-FR")} FCFA
-
-10. INFORMATIONS COMPLÉMENTAIRES
-
-${other}
-
-11. CONCLUSION
-
-Ce projet présente une proposition d'activité qui devra être étudiée et adaptée aux réalités du marché local. Les prévisions financières sont indicatives et doivent être vérifiées avant toute décision de financement.
-
-================================
-SMARTBIZ AI
-Your Business, Smarter with AI.
-`;
-
-    } else {
-
-        output = `
-BUSINESS PLAN
-================================
-
-1. PROJECT PRESENTATION
-
-Business name: ${name}
-Sector: ${sector}
-Location: ${location}
-Promoter: ${promoter}
-Plan type: ${type}
-
-2. EXECUTIVE SUMMARY
-
-${description}
-
-The project aims to develop a business in the ${sector} sector, located in ${location}. The promoter is ${promoter}.
-
-3. PRODUCTS AND SERVICES
-
-${products}
-
-4. TARGET CUSTOMERS
-
-${customers}
-
-5. COMPETITIVE ANALYSIS
-
-${competitors}
-
-6. MARKETING STRATEGY
-
-${marketing}
-
-7. HUMAN RESOURCES
-
-${human}
-
-8. EQUIPMENT AND MATERIALS
-
-${equipment}
-
-9. FINANCIAL PLAN
-
-Initial budget: ${budget.toLocaleString("en-US")} FCFA
-
-Expected monthly sales: ${sales.toLocaleString("en-US")} FCFA
-
-Expected monthly expenses: ${expenses.toLocaleString("en-US")} FCFA
-
-Estimated monthly balance: ${balance.toLocaleString("en-US")} FCFA
-
-10. ADDITIONAL INFORMATION
-
-${other}
-
-11. CONCLUSION
-
-This project presents a business proposal that should be studied and adapted to local market conditions. Financial projections are indicative and should be verified before any financing decision.
-
-================================
-SMARTBIZ AI
-Your Business, Smarter with AI.
-`;
+const translations = {
+    fr: {
+        title: "Plan d'affaires",
+        intro: "Créez un plan d'affaires détaillé pour votre entreprise ou votre projet.",
+        back: "← Tableau de bord",
+        type: "Type de plan d'affaires",
+        language: "Langue du document",
+        name: "Nom de l'entreprise",
+        sector: "Secteur d'activité",
+        location: "Localisation",
+        promoter: "Nom du promoteur",
+        description: "Description du projet",
+        budget: "Budget de démarrage (FCFA)",
+        products: "Produits ou services",
+        customers: "Clients cibles",
+        competitors: "Concurrents",
+        marketing: "Stratégie marketing",
+        human: "Ressources humaines",
+        equipment: "Équipements et matériels",
+        sales: "Ventes mensuelles prévues (FCFA)",
+        expenses: "Dépenses mensuelles prévues (FCFA)",
+        other: "Autres informations",
+        generate: "Générer le plan d'affaires",
+        pdf: "Télécharger / Enregistrer en PDF",
+        copy: "Copier le plan d'affaires",
+        result: "Plan d'affaires généré",
+        empty: "Votre plan d'affaires apparaîtra ici.",
+        missing: "Non renseigné",
+        simple: "Simple",
+        professional: "Professionnel",
+        financing: "Financement",
+        copied: "Plan d'affaires copié avec succès !",
+        copyError: "Copie impossible. Sélectionnez et copiez le texte manuellement.",
+        first: "Veuillez générer votre plan d'affaires d'abord.",
+        conclusion: "Ce projet présente une proposition d'activité qui devra être étudiée et adaptée aux réalités du marché local. Les prévisions financières sont indicatives et doivent être vérifiées avant toute décision de financement.",
+        plan: "PLAN D'AFFAIRES",
+        presentation: "PRÉSENTATION DU PROJET",
+        summary: "RÉSUMÉ EXÉCUTIF",
+        productsTitle: "PRODUITS ET SERVICES",
+        customersTitle: "CLIENTÈLE CIBLE",
+        competitorsTitle: "ANALYSE DE LA CONCURRENCE",
+        marketingTitle: "STRATÉGIE MARKETING",
+        humanTitle: "RESSOURCES HUMAINES",
+        equipmentTitle: "ÉQUIPEMENTS ET MATÉRIELS",
+        financial: "PLAN FINANCIER",
+        additional: "INFORMATIONS COMPLÉMENTAIRES",
+        conclusionTitle: "CONCLUSION",
+        project: "Nom du projet",
+        promoterName: "Promoteur",
+        planType: "Type de plan",
+        sectorName: "Secteur",
+        initial: "Budget initial",
+        monthlySales: "Ventes mensuelles prévues",
+        monthlyExpenses: "Dépenses mensuelles prévues",
+        balance: "Solde mensuel prévisionnel",
+        aims: "Le projet consiste à développer une activité dans le secteur",
+        located: "située à",
+        promoterIs: "Son promoteur est"
+    },
+    en: {
+        title: "Business Plan",
+        intro: "Create a detailed business plan for your company or project.",
+        back: "← Dashboard",
+        type: "Business Plan Type",
+        language: "Document Language",
+        name: "Business Name",
+        sector: "Business Sector",
+        location: "Business Location",
+        promoter: "Promoter Name",
+        description: "Project Description",
+        budget: "Starting Budget (FCFA)",
+        products: "Products or Services",
+        customers: "Target Customers",
+        competitors: "Competitors",
+        marketing: "Marketing Strategy",
+        human: "Human Resources",
+        equipment: "Equipment and Materials",
+        sales: "Expected Monthly Sales (FCFA)",
+        expenses: "Expected Monthly Expenses (FCFA)",
+        other: "Additional Information",
+        generate: "Generate Business Plan",
+        pdf: "Download / Save as PDF",
+        copy: "Copy Business Plan",
+        result: "Generated Business Plan",
+        empty: "Your business plan will appear here.",
+        missing: "Not provided",
+        simple: "Simple",
+        professional: "Professional",
+        financing: "Financing",
+        copied: "Business plan copied successfully!",
+        copyError: "Copy failed. Please select and copy the text manually.",
+        first: "Please generate your business plan first.",
+        conclusion: "This project presents a business proposal that should be studied and adapted to local market conditions. Financial projections are indicative and should be verified before any financing decision.",
+        plan: "BUSINESS PLAN",
+        presentation: "PROJECT PRESENTATION",
+        summary: "EXECUTIVE SUMMARY",
+        productsTitle: "PRODUCTS AND SERVICES",
+        customersTitle: "TARGET CUSTOMERS",
+        competitorsTitle: "COMPETITIVE ANALYSIS",
+        marketingTitle: "MARKETING STRATEGY",
+        humanTitle: "HUMAN RESOURCES",
+        equipmentTitle: "EQUIPMENT AND MATERIALS",
+        financial: "FINANCIAL PLAN",
+        additional: "ADDITIONAL INFORMATION",
+        conclusionTitle: "CONCLUSION",
+        project: "Project name",
+        promoterName: "Promoter",
+        planType: "Plan type",
+        sectorName: "Sector",
+        initial: "Initial budget",
+        monthlySales: "Expected monthly sales",
+        monthlyExpenses: "Expected monthly expenses",
+        balance: "Estimated monthly balance",
+        aims: "The project aims to develop a business in the",
+        located: "sector, located in",
+        promoterIs: "The promoter is"
+    }
+};
+
+const fieldIds = {
+    pageTitle: "title",
+    intro: "intro",
+    backLink: "back",
+    typeLabel: "type",
+    languageLabel: "language",
+    nameLabel: "name",
+    sectorLabel: "sector",
+    locationLabel: "location",
+    promoterLabel: "promoter",
+    descriptionLabel: "description",
+    budgetLabel: "budget",
+    productsLabel: "products",
+    customersLabel: "customers",
+    competitorsLabel: "competitors",
+    marketingLabel: "marketing",
+    humanLabel: "human",
+    equipmentLabel: "equipment",
+    salesLabel: "sales",
+    expensesLabel: "expenses",
+    otherLabel: "other",
+    generateButton: "generate",
+    pdfButton: "pdf",
+    copyButton: "copy",
+    resultTitle: "result"
+};
+
+function updateLanguage() {
+    const lang = value("language") === "English" ? "en" : "fr";
+    const t = translations[lang];
+
+    document.documentElement.lang = lang;
+
+    for (const [id, key] of Object.entries(fieldIds)) {
+        document.getElementById(id).textContent = t[key];
     }
 
-    document.getElementById("result").textContent = output;
+    const type = document.getElementById("planType");
+    type.options[0].text = t.simple;
+    type.options[1].text = t.professional;
+    type.options[2].text = t.financing;
+
+    document.getElementById("businessName").placeholder = t.name;
+    document.getElementById("sector").placeholder =
+        lang === "fr" ? "Agriculture, technologie, commerce..." : "Agriculture, technology, trade...";
+    document.getElementById("location").placeholder =
+        lang === "fr" ? "Ville, pays" : "City, country";
+    document.getElementById("promoter").placeholder = t.promoter;
+
+    if (document.getElementById("result").dataset.generated !== "true") {
+        document.getElementById("result").textContent = t.empty;
+    }
 }
 
-function copyPlan() {
+document.getElementById("language").addEventListener("change", updateLanguage);
+updateLanguage();
 
-    const text = document.getElementById("result").innerText;
+function generatePlan() {
+    const lang = value("language") === "English" ? "en" : "fr";
+    const t = translations[lang];
 
-    if (!text || text === "Your business plan will appear here.") {
+    const typeValue = value("planType");
+    const type = typeValue === "Professional"
+        ? t.professional
+        : typeValue === "Financing"
+        ? t.financing
+        : t.simple;
 
-        alert("Generate your business plan first.");
+    const name = value("businessName") || t.missing;
+    const sector = value("sector") || t.missing;
+    const location = value("location") || t.missing;
+    const promoter = value("promoter") || t.missing;
+    const description = value("description") || t.missing;
+    const budget = Number(value("budget")) || 0;
+    const products = value("products") || t.missing;
+    const customers = value("customers") || t.missing;
+    const competitors = value("competitors") || t.missing;
+    const marketing = value("marketing") || t.missing;
+    const human = value("humanResources") || t.missing;
+    const equipment = value("equipment") || t.missing;
+    const sales = Number(value("sales")) || 0;
+    const expenses = Number(value("expenses")) || 0;
+    const other = value("other") || t.missing;
+    const balance = sales - expenses;
+
+    const locale = lang === "fr" ? "fr-FR" : "en-US";
+
+    const money = number => number.toLocaleString(locale) + " FCFA";
+
+    let output = `
+${t.plan}
+================================
+
+1. ${t.presentation}
+
+${t.project} : ${name}
+${t.sectorName} : ${sector}
+${t.location} : ${location}
+${t.promoterName} : ${promoter}
+${t.planType} : ${type}
+
+2. ${t.summary}
+
+${description}
+
+${t.aims} ${sector}, ${t.located} ${location}. ${t.promoterIs} ${promoter}.
+
+3. ${t.productsTitle}
+
+${products}
+
+4. ${t.customersTitle}
+
+${customers}
+
+5. ${t.competitorsTitle}
+
+${competitors}
+
+6. ${t.marketingTitle}
+
+${marketing}
+
+7. ${t.humanTitle}
+
+${human}
+
+8. ${t.equipmentTitle}
+
+${equipment}
+
+9. ${t.financial}
+
+${t.initial} : ${money(budget)}
+
+${t.monthlySales} : ${money(sales)}
+
+${t.monthlyExpenses} : ${money(expenses)}
+
+${t.balance} : ${money(balance)}
+
+10. ${t.additional}
+
+${other}
+
+11. ${t.conclusionTitle}
+
+${t.conclusion}
+
+================================
+SMARTBIZ AI
+Your Business, Smarter with AI.
+`;
+
+    document.getElementById("result").textContent = output;
+    document.getElementById("result").dataset.generated = "true";
+}
+
+async function copyPlan() {
+    const result = document.getElementById("result");
+    const lang = value("language") === "English" ? "en" : "fr";
+    const t = translations[lang];
+
+    if (result.dataset.generated !== "true") {
+        alert(t.first);
         return;
     }
 
-    navigator.clipboard.writeText(text)
-
-        .then(() => {
-            alert("Business plan copied successfully!");
-        })
-
-        .catch(() => {
-            alert("Copy failed. Please select and copy the text manually.");
-        });
+    try {
+        await navigator.clipboard.writeText(result.innerText);
+        alert(t.copied);
+    } catch (error) {
+        alert(t.copyError);
+    }
 }
+</script>
 
-</script></body>
+</body>
 </html>
