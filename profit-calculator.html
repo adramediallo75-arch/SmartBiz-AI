@@ -1,359 +1,1003 @@
-<!DOCTYPE html><html lang="fr">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartBiz AI - Profit Calculator</title><style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f3f6fc;
- color:#172033;
-}
-header{
- background:linear-gradient(120deg,#101d3a,#1769e0);
- color:white;
- padding:20px;
-}
-.header-content{
- max-width:950px;
- margin:auto;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
- gap:12px;
-}
-header a,button{
- border:0;
- border-radius:8px;
- padding:11px 15px;
- cursor:pointer;
- font-weight:bold;
- text-decoration:none;
-}
-header a,.language-btn{
- background:#ffffff25;
- color:white;
-}
-.container{
- max-width:950px;
- margin:30px auto;
- padding:0 16px;
-}
-.card{
- background:white;
- padding:23px;
- border-radius:14px;
- margin-bottom:20px;
- box-shadow:0 4px 15px #00000008;
-}
-h2{color:#1769e0}
-label{
- display:block;
- font-weight:bold;
- margin:15px 0 7px;
-}
-input,select{
- width:100%;
- padding:13px;
- border:1px solid #dce3ef;
- border-radius:8px;
- font-size:15px;
-}
-.calculate{
- width:100%;
- padding:14px;
- margin-top:20px;
- background:#1769e0;
- color:white;
- font-size:16px;
-}
-.results{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:13px;
-}
-.result{
- background:#edf4ff;
- padding:18px;
- border-radius:10px;
- overflow-wrap:anywhere;
-}
-.result p{margin:0;color:#64748b;font-size:13px}
-.result strong{
- display:block;
- margin-top:10px;
- font-size:21px;
- color:#1769e0;
-}
-.status{
- font-weight:bold;
- margin-top:15px;
- padding:14px;
- border-radius:8px;
- background:#edf4ff;
-}
-.secondary{
- width:100%;
- padding:13px;
- margin-top:12px;
- background:#64748b;
- color:white;
-}
-footer{
- text-align:center;
- color:#718096;
- padding:25px;
-}
-@media print{
- header,.no-print,footer{display:none!important}
- body{background:white}
- .card{box-shadow:none}
-}
-</style></head><body><header>
-<div class="header-content">
- <div>
-  <h1>⚡ SmartBiz AI</h1>
-  <p>Profit Calculator</p>
- </div>
- <div>
-  <button class="language-btn" onclick="toggleLanguage()" id="languageBtn">🇬🇧 English</button>
-  <a href="dashboard.html" id="backBtn">← Tableau de bord</a>
- </div>
-</div>
-</header><main class="container"><section class="card">
-<h2 id="title">📊 Calculateur de bénéfices</h2>
-<p id="description">Calculez vos coûts, vos ventes et vos bénéfices.</p><label id="currencyLabel" for="currency">Devise</label>
-<select id="currency">
 
+<title>SmartBiz AI - Profit Calculator</title>
+
+<style>
+:root {
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --text:#172033;
+    --muted:#687386;
+    --primary:#3157d5;
+    --border:#e3e7ef;
+    --green:#16834a;
+    --red:#d93636;
+}
+
+body.dark {
+    --bg:#111827;
+    --card:#1f2937;
+    --text:#f9fafb;
+    --muted:#c0c7d2;
+    --border:#374151;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+header {
+    background:var(--card);
+    border-bottom:1px solid var(--border);
+    padding:16px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.logo {
+    font-size:23px;
+    font-weight:bold;
+    color:var(--primary);
+}
+
+nav {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+button,a {
+    border:none;
+    padding:11px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+button {
+    background:var(--primary);
+    color:white;
+}
+
+.secondary {
+    background:var(--bg);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+
+.container {
+    width:92%;
+    max-width:1200px;
+    margin:30px auto;
+}
+
+.subtitle {
+    color:var(--muted);
+}
+
+.section-title {
+    margin:30px 0 15px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:16px;
+}
+
+.card h3 {
+    margin-top:0;
+}
+
+label {
+    display:block;
+    font-weight:bold;
+    margin:13px 0 7px;
+}
+
+input,select,textarea {
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--bg);
+    color:var(--text);
+    font-size:15px;
+}
+
+.calculate {
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    font-size:16px;
+}
+
+.result {
+    font-size:25px;
+    font-weight:bold;
+    color:var(--green);
+    margin-top:10px;
+}
+
+.stat-label {
+    color:var(--muted);
+    font-size:14px;
+}
+
+.positive {
+    color:var(--green);
+}
+
+.negative {
+    color:var(--red);
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th,td {
+    padding:12px;
+    border-bottom:1px solid var(--border);
+    text-align:left;
+}
+
+.table-wrap {
+    overflow-x:auto;
+}
+
+.actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+}
+
+footer {
+    text-align:center;
+    padding:25px;
+    color:var(--muted);
+}
+
+@media(max-width:600px) {
+    .container {
+        width:95%;
+    }
+
+    header {
+        padding:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">SMARTBIZ AI</div>
+
+<nav>
+<a href="dashboard.html" class="secondary"
+data-fr="← Tableau de bord"
+data-en="← Dashboard">
+← Tableau de bord
+</a>
+
+<button class="secondary" onclick="toggleLanguage()">
+FR / EN
+</button>
+
+<button class="secondary" onclick="toggleDarkMode()">
+🌙
+</button>
+</nav>
+
+</header>
+
+<main class="container">
+
+<h1>💰 AI Profit Calculator</h1>
+
+<p class="subtitle"
+data-fr="Analysez vos ventes, vos dépenses et la rentabilité de votre activité."
+data-en="Analyze your sales, expenses and business profitability.">
+Analysez vos ventes, vos dépenses et la rentabilité de votre activité.
+</p>
+
+
+<!-- PARAMÈTRES GÉNÉRAUX -->
+
+<h2 class="section-title"
+data-fr="1. Informations générales"
+data-en="1. General Information">
+1. Informations générales
+</h2>
+
+<section class="card">
+
+<label data-fr="Nom du produit ou service"
+data-en="Product or service name">
+Nom du produit ou service
+</label>
+
+<input id="productName" type="text"
+placeholder="Exemple : Produit A">
+
+<label data-fr="Devise"
+data-en="Currency">
+Devise
+</label>
+
+<select id="currency">
 <option value="XOF">FCFA (XOF)</option>
 <option value="USD">Dollar (USD)</option>
 <option value="EUR">Euro (EUR)</option>
 <option value="GBP">Livre sterling (GBP)</option>
 <option value="NGN">Naira (NGN)</option>
 <option value="GHS">Cedi (GHS)</option>
-</select><label id="productLabel" for="product">Nom du produit ou service</label>
-<input id="product" type="text" placeholder="Exemple : Vente de produits">
+</select>
 
-<label id="quantityLabel" for="quantity">Quantité vendue</label>
-<input id="quantity" type="number" min="1" step="1" value="10">
+<label data-fr="Quantité vendue"
+data-en="Quantity sold">
+Quantité vendue
+</label>
 
-<label id="purchaseLabel" for="purchase">Coût unitaire d'achat ou de production</label>
-<input id="purchase" type="number" min="0" step="0.01" placeholder="Exemple : 500">
+<input id="quantity" type="number" min="0" value="100">
 
-<label id="expensesLabel" for="expenses">Autres dépenses totales</label>
-<input id="expenses" type="number" min="0" step="0.01" placeholder="Transport, publicité, électricité...">
+<label data-fr="Prix de vente unitaire"
+data-en="Unit selling price">
+Prix de vente unitaire
+</label>
 
-<label id="sellingLabel" for="selling">Prix de vente unitaire</label>
-<input id="selling" type="number" min="0" step="0.01" placeholder="Exemple : 1000">
+<input id="sellingPrice" type="number" min="0" value="1000">
 
-<button class="calculate no-print" onclick="calculate()" id="calculateBtn">
-Calculer mes bénéfices
+<label data-fr="Coût unitaire d'achat ou de production"
+data-en="Unit purchase or production cost">
+Coût unitaire d'achat ou de production
+</label>
+
+<input id="unitCost" type="number" min="0" value="500">
+
+</section>
+
+
+<!-- DÉPENSES -->
+
+<h2 class="section-title"
+data-fr="2. Gestion des dépenses"
+data-en="2. Expense Management">
+2. Gestion des dépenses
+</h2>
+
+<section class="card">
+
+<div class="grid">
+
+<div>
+<label data-fr="Dépenses fixes totales"
+data-en="Total fixed expenses">
+Dépenses fixes totales
+</label>
+
+<input id="fixedCosts" type="number" min="0" value="0">
+</div>
+
+<div>
+<label data-fr="Autres dépenses variables"
+data-en="Other variable expenses">
+Autres dépenses variables
+</label>
+
+<input id="variableCosts" type="number" min="0" value="0">
+</div>
+
+</div>
+
+<p class="subtitle"
+data-fr="Les dépenses fixes ne varient pas directement avec la quantité vendue. Les dépenses variables supplémentaires sont ajoutées aux coûts de production."
+data-en="Fixed expenses do not directly change with the quantity sold. Additional variable expenses are added to production costs.">
+Les dépenses fixes ne varient pas directement avec la quantité vendue. Les dépenses variables supplémentaires sont ajoutées aux coûts de production.
+</p>
+
+</section>
+
+
+<!-- TVA -->
+
+<h2 class="section-title"
+data-fr="3. Paramètres fiscaux"
+data-en="3. Tax Settings">
+3. Paramètres fiscaux
+</h2>
+
+<section class="card">
+
+<label data-fr="Taux de TVA (%)"
+data-en="VAT rate (%)">
+Taux de TVA (%)
+</label>
+
+<input id="vatRate" type="number" min="0" max="100" value="0">
+
+<p class="subtitle"
+data-fr="Le taux doit correspondre à celui applicable à votre activité."
+data-en="The rate should match the one applicable to your business.">
+Le taux doit correspondre à celui applicable à votre activité.
+</p>
+
+</section>
+
+
+<!-- CALCUL -->
+
+<button class="calculate" onclick="calculateProfit()"
+data-fr="📊 Calculer ma rentabilité"
+data-en="📊 Calculate my profitability">
+📊 Calculer ma rentabilité
 </button>
-</section><section class="card" id="results" style="display:none">
-<h2 id="resultsTitle">📈 Résultats</h2><div class="results"><div class="result">
-<p id="revenueLabel">Chiffre d'affaires</p>
-<strong id="revenue">0</strong>
-</div><div class="result">
-<p id="costLabel">Coût total</p>
-<strong id="totalCost">0</strong>
-</div><div class="result">
-<p id="profitLabel">Bénéfice net estimé</p>
-<strong id="profit">0</strong>
-</div><div class="result">
-<p id="marginLabel">Marge bénéficiaire</p>
-<strong id="margin">0 %</strong>
-</div><div class="result">
-<p id="unitCostLabel">Coût de revient unitaire</p>
-<strong id="unitCost">0</strong>
-</div><div class="result">
-<p id="recommendedLabel">Prix conseillé (marge cible 20 %)</p>
-<strong id="recommended">0</strong>
-</div></div><div class="status" id="status"></div><button class="calculate no-print" onclick="window.print()" id="printBtn">
-🖨️ Imprimer / Enregistrer en PDF
-</button><button class="secondary no-print" onclick="resetCalculator()" id="resetBtn">
-Nouveau calcul
+
+<!-- RÉSULTATS FINANCIERS -->
+
+<h2 class="section-title"
+data-fr="4. Résultats financiers"
+data-en="4. Financial Results">
+4. Résultats financiers
+</h2>
+
+<section class="grid">
+
+<div class="card">
+    <span class="stat-label"
+    data-fr="Chiffre d'affaires"
+    data-en="Revenue">Chiffre d'affaires</span>
+    <div class="result" id="revenueResult">0</div>
+</div>
+
+<div class="card">
+    <span class="stat-label"
+    data-fr="Coût total"
+    data-en="Total Cost">Coût total</span>
+    <div class="result" id="costResult">0</div>
+</div>
+
+<div class="card">
+    <span class="stat-label"
+    data-fr="Bénéfice net estimé"
+    data-en="Estimated Net Profit">Bénéfice net estimé</span>
+    <div class="result" id="profitResult">0</div>
+</div>
+
+<div class="card">
+    <span class="stat-label"
+    data-fr="Marge bénéficiaire"
+    data-en="Profit Margin">Marge bénéficiaire</span>
+    <div class="result" id="marginResult">0 %</div>
+</div>
+
+</section>
+
+
+<!-- SEUIL DE RENTABILITÉ -->
+
+<h2 class="section-title"
+data-fr="5. Seuil de rentabilité"
+data-en="5. Break-even Point">
+5. Seuil de rentabilité
+</h2>
+
+<section class="card">
+
+<p class="subtitle"
+data-fr="Quantité minimale à vendre pour couvrir les dépenses fixes et les coûts variables."
+data-en="Minimum quantity to sell to cover fixed and variable costs.">
+Quantité minimale à vendre pour couvrir les dépenses fixes et les coûts variables.
+</p>
+
+<div class="result" id="breakEvenResult">0</div>
+
+<p id="breakEvenMessage" class="subtitle"></p>
+
+</section>
+
+
+<!-- PRIX CONSEILLÉ -->
+
+<h2 class="section-title"
+data-fr="6. Prix de vente conseillé"
+data-en="6. Suggested Selling Price">
+6. Prix de vente conseillé
+</h2>
+
+<section class="card">
+
+<label data-fr="Marge bénéficiaire souhaitée (%)"
+data-en="Desired profit margin (%)">
+Marge bénéficiaire souhaitée (%)
+</label>
+
+<input type="number" id="desiredMargin"
+min="0" max="99" value="20">
+
+<button onclick="calculateSuggestedPrice()"
+data-fr="Calculer le prix conseillé"
+data-en="Calculate suggested price">
+Calculer le prix conseillé
 </button>
-</section></main><footer>
-<p>SmartBiz AI</p>
-<p>Your Business, Smarter with AI.</p>
-</footer><script>
-let language=localStorage.getItem("smartbiz-language")||"fr";
 
-const translations={
-fr:{
- language:"🇬🇧 English",
- back:"← Tableau de bord",
- title:"📊 Calculateur de bénéfices",
- description:"Calculez vos coûts, vos ventes et vos bénéfices.",
- currency:"Devise",
- product:"Nom du produit ou service",
- productPlaceholder:"Exemple : Vente de produits",
- quantity:"Quantité vendue",
- purchase:"Coût unitaire d'achat ou de production",
- purchasePlaceholder:"Exemple : 500",
- expenses:"Autres dépenses totales",
- expensesPlaceholder:"Transport, publicité, électricité...",
- selling:"Prix de vente unitaire",
- sellingPlaceholder:"Exemple : 1000",
- calculate:"Calculer mes bénéfices",
- results:"📈 Résultats",
- revenue:"Chiffre d'affaires",
- cost:"Coût total",
- profit:"Bénéfice net estimé",
- margin:"Marge bénéficiaire",
- unitCost:"Coût de revient unitaire",
- recommended:"Prix conseillé (marge cible 20 %)",
- print:"🖨️ Imprimer / Enregistrer en PDF",
- reset:"Nouveau calcul",
- error:"Veuillez vérifier les valeurs saisies. La quantité doit être positive et les autres valeurs ne doivent pas être négatives.",
- positive:"✅ Votre activité dégage un bénéfice estimé.",
- negative:"⚠️ Votre activité présente une perte estimée.",
- neutral:"Votre activité est à l'équilibre."
-},
-en:{
- language:"🇫🇷 Français",
- back:"← Dashboard",
- title:"📊 Profit Calculator",
- description:"Calculate your costs, sales and profits.",
- currency:"Currency",
- product:"Product or service name",
- productPlaceholder:"Example: Product sales",
- quantity:"Quantity sold",
- purchase:"Unit purchase or production cost",
- purchasePlaceholder:"Example: 500",
- expenses:"Total additional expenses",
- expensesPlaceholder:"Transport, advertising, electricity...",
- selling:"Unit selling price",
- sellingPlaceholder:"Example: 1000",
- calculate:"Calculate my profits",
- results:"📈 Results",
- revenue:"Revenue",
- cost:"Total cost",
- profit:"Estimated net profit",
- margin:"Profit margin",
- unitCost:"Unit cost",
- recommended:"Suggested price (20% target margin)",
- print:"🖨️ Print / Save as PDF",
- reset:"New calculation",
- error:"Please check your entries. Quantity must be positive and other values cannot be negative.",
- positive:"✅ Your business is generating an estimated profit.",
- negative:"⚠️ Your business has an estimated loss.",
- neutral:"Your business is breaking even."
+<div class="result" id="suggestedPriceResult">0</div>
+
+</section>
+
+
+<!-- RÉCAPITULATIF TVA -->
+
+<h2 class="section-title"
+data-fr="7. Résumé de la TVA"
+data-en="7. VAT Summary">
+7. Résumé de la TVA
+</h2>
+
+<section class="card">
+
+<div class="grid">
+
+<div>
+<span class="stat-label"
+data-fr="Montant de TVA"
+data-en="VAT Amount">Montant de TVA</span>
+<div class="result" id="vatAmountResult">0</div>
+</div>
+
+<div>
+<span class="stat-label"
+data-fr="Total avec TVA"
+data-en="Total Including VAT">Total avec TVA</span>
+<div class="result" id="totalVatResult">0</div>
+</div>
+
+</div>
+
+<p class="subtitle"
+data-fr="Calcul indicatif : vérifiez les règles fiscales applicables à votre activité."
+data-en="Indicative calculation: verify the tax rules applicable to your business.">
+Calcul indicatif : vérifiez les règles fiscales applicables à votre activité.
+</p>
+
+</section>
+
+
+<!-- ANALYSE -->
+
+<h2 class="section-title"
+data-fr="8. Analyse de rentabilité"
+data-en="8. Profitability Analysis">
+8. Analyse de rentabilité
+</h2>
+
+<section class="card">
+
+<h3 id="analysisTitle">Analyse</h3>
+
+<p id="analysisText" class="subtitle">
+Effectuez un calcul pour obtenir votre analyse.
+</p>
+
+</section>
+
+
+<!-- HISTORIQUE -->
+
+<h2 class="section-title"
+data-fr="9. Historique des calculs"
+data-en="9. Calculation History">
+9. Historique des calculs
+</h2>
+
+<section class="card">
+
+<div class="actions">
+
+<button onclick="saveCalculation()"
+data-fr="💾 Enregistrer ce calcul"
+data-en="💾 Save this calculation">
+💾 Enregistrer ce calcul
+</button>
+
+<button class="secondary" onclick="clearHistory()"
+data-fr="Effacer l'historique"
+data-en="Clear history">
+Effacer l'historique
+</button>
+
+</div>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th data-fr="Produit" data-en="Product">Produit</th>
+<th data-fr="Chiffre d'affaires" data-en="Revenue">Chiffre d'affaires</th>
+<th data-fr="Bénéfice" data-en="Profit">Bénéfice</th>
+<th data-fr="Date" data-en="Date">Date</th>
+</tr>
+</thead>
+
+<tbody id="historyTable">
+
+<tr>
+<td colspan="4">Aucun calcul enregistré.</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- GRAPHIQUE -->
+
+<h2 class="section-title"
+data-fr="10. Graphique financier"
+data-en="10. Financial Chart">
+10. Graphique financier
+</h2>
+
+<section class="card">
+
+<canvas id="profitChart" height="120"></canvas>
+
+</section>
+
+
+<!-- EXPORTATION -->
+
+<h2 class="section-title"
+data-fr="11. Exporter les résultats"
+data-en="11. Export Results">
+11. Exporter les résultats
+</h2>
+
+<section class="card">
+
+<p class="subtitle"
+data-fr="Imprimez ou enregistrez votre rapport au format PDF."
+data-en="Print or save your report as a PDF.">
+Imprimez ou enregistrez votre rapport au format PDF.
+</p>
+
+<div class="actions">
+
+<button onclick="window.print()"
+data-fr="📄 Exporter en PDF"
+data-en="📄 Export PDF">
+📄 Exporter en PDF
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PIED DE PAGE -->
+
+</main>
+
+<footer>
+© 2026 SmartBiz AI — Your Business, Smarter with AI.
+</footer>
+
+</main>
+ <script>
+/* ==================================
+   SMARTBIZ AI - PROFIT CALCULATOR
+   PARTIE 3 : JAVASCRIPT
+================================== */
+
+let currentLanguage =
+    localStorage.getItem("smartbiz-language") || "fr";
+
+let lastCalculation = null;
+
+const historyKey = "smartbiz-profit-history";
+
+function getNumber(id) {
+    const value = parseFloat(document.getElementById(id)?.value);
+    return Number.isFinite(value) && value > 0 ? value : 0;
 }
-};
 
-function applyLanguage(){
- const t=translations[language];
- document.documentElement.lang=language;
-
- const fields={
-  languageBtn:"language",
-  backBtn:"back",
-  title:"title",
-  description:"description",
-  currencyLabel:"currency",
-  productLabel:"product",
-  quantityLabel:"quantity",
-  purchaseLabel:"purchase",
-  expensesLabel:"expenses",
-  sellingLabel:"selling",
-  calculateBtn:"calculate",
-  resultsTitle:"results",
-  revenueLabel:"revenue",
-  costLabel:"cost",
-  profitLabel:"profit",
-  marginLabel:"margin",
-  unitCostLabel:"unitCost",
-  recommendedLabel:"recommended",
-  printBtn:"print",
-  resetBtn:"reset"
- };
-
- Object.entries(fields).forEach(([id,key])=>{
-  document.getElementById(id).textContent=t[key];
- });
-
- document.getElementById("product").placeholder=t.productPlaceholder;
- document.getElementById("purchase").placeholder=t.purchasePlaceholder;
- document.getElementById("expenses").placeholder=t.expensesPlaceholder;
- document.getElementById("selling").placeholder=t.sellingPlaceholder;
-
+function getCurrency() {
+    return document.getElementById("currency")?.value || "XOF";
 }
 
-function toggleLanguage(){
- language=language==="fr"?"en":"fr";
- localStorage.setItem("smartbiz-language",language);
- applyLanguage();
+function formatMoney(value) {
+    return new Intl.NumberFormat(
+        currentLanguage === "fr" ? "fr-FR" : "en-US",
+        {
+            style: "currency",
+            currency: getCurrency(),
+            maximumFractionDigits: getCurrency() === "XOF" ? 0 : 2
+        }
+    ).format(value);
 }
 
-function formatMoney(value,currency){
- return new Intl.NumberFormat(language==="fr"?"fr-FR":"en-US",{
-  style:"currency",
-  currency:currency,
-  maximumFractionDigits:2
- }).format(value);
+function show(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
 }
 
-function calculate(){
+/* ==================================
+   CALCUL DES BÉNÉFICES
+================================== */
 
- const quantity=Number(document.getElementById("quantity").value);
- const purchase=Number(document.getElementById("purchase").value);
- const expenses=Number(document.getElementById("expenses").value||0);
- const selling=Number(document.getElementById("selling").value);
- const currency=document.getElementById("currency").value;
+function calculateProfit() {
 
- const t=translations[language];
+    const quantity = getNumber("quantity");
+    const sellingPrice = getNumber("sellingPrice");
+    const unitCost = getNumber("unitCost");
+    const fixedCosts = getNumber("fixedCosts");
+    const variableCosts = getNumber("variableCosts");
+    const vatRate = getNumber("vatRate");
 
- if(!Number.isFinite(quantity)||!Number.isFinite(purchase)||
- !Number.isFinite(expenses)||!Number.isFinite(selling)||
- quantity<=0||purchase<0||expenses<0||selling<0||
- !Number.isInteger(quantity)){
+    const revenue = quantity * sellingPrice;
+    const productionCost = quantity * unitCost;
+    const totalCost = productionCost + fixedCosts + variableCosts;
 
-  alert(t.error);
-  return;
- }
+    const profit = revenue - totalCost;
 
- const revenue=quantity*selling;
- const totalCost=(quantity*purchase)+expenses;
- const profit=revenue-totalCost;
- const margin=revenue>0?(profit/revenue)*100:0;
- const unitCost=totalCost/quantity;
- const recommended=unitCost/0.8;
+    const margin = revenue > 0
+        ? (profit / revenue) * 100
+        : 0;
 
- document.getElementById("revenue").textContent=formatMoney(revenue,currency);
- document.getElementById("totalCost").textContent=formatMoney(totalCost,currency);
- document.getElementById("profit").textContent=formatMoney(profit,currency);
- document.getElementById("margin").textContent=margin.toFixed(2)+" %";
- document.getElementById("unitCost").textContent=formatMoney(unitCost,currency);
- document.getElementById("recommended").textContent=formatMoney(recommended,currency);
+    const vatAmount = revenue * vatRate / 100;
+    const totalWithVat = revenue + vatAmount;
 
- const status=document.getElementById("status");
+    const variableCostPerUnit = quantity > 0
+        ? unitCost + variableCosts / quantity
+        : 0;
 
- if(profit>0){
-  status.textContent=t.positive;
-  status.style.color="#15803d";
- }else if(profit<0){
-  status.textContent=t.negative;
-  status.style.color="#dc2626";
- }else{
-  status.textContent=t.neutral;
-  status.style.color="#64748b";
- }
+    const contribution = sellingPrice - variableCostPerUnit;
 
- document.getElementById("results").style.display="block";
+    let breakEven = null;
+
+    if (contribution > 0) {
+        breakEven = Math.ceil(fixedCosts / contribution);
+    }
+
+    lastCalculation = {
+        date: new Date().toLocaleString(),
+        quantity,
+        revenue,
+        totalCost,
+        profit,
+        margin,
+        breakEven
+    };
+
+    show("revenueResult", formatMoney(revenue));
+    show("costResult", formatMoney(totalCost));
+    show("profitResult", formatMoney(profit));
+    show("marginResult", margin.toFixed(2) + "%");
+
+    show(
+        "breakEvenResult",
+        breakEven === null
+            ? (currentLanguage === "fr"
+                ? "Non calculable"
+                : "Not calculable")
+            : breakEven
+    );
+
+    show("vatAmountResult", formatMoney(vatAmount));
+    show("totalVatResult", formatMoney(totalWithVat));
+
+    if (profit > 0) {
+        show(
+            "analysisTitle",
+            currentLanguage === "fr" ? "Bénéfice positif" : "Positive profit"
+        );
+        show(
+            "analysisText",
+            currentLanguage === "fr"
+                ? "Votre activité dégage un bénéfice estimé."
+                : "Your business is generating an estimated profit."
+        );
+    } else if (profit < 0) {
+        show(
+            "analysisTitle",
+            currentLanguage === "fr" ? "Perte estimée" : "Estimated loss"
+        );
+        show(
+            "analysisText",
+            currentLanguage === "fr"
+                ? "Vos coûts dépassent vos recettes."
+                : "Your costs are higher than your revenue."
+        );
+    } else {
+        show(
+            "analysisTitle",
+            currentLanguage === "fr" ? "Équilibre" : "Break-even"
+        );
+        show(
+            "analysisText",
+            currentLanguage === "fr"
+                ? "Vos recettes couvrent exactement vos coûts."
+                : "Your revenue exactly covers your costs."
+        );
+    }
+
+    drawChart(revenue, totalCost, profit);
+
+    return lastCalculation;
 }
 
-function resetCalculator(){
- document.getElementById("product").value="";
- document.getElementById("quantity").value=10;
- document.getElementById("purchase").value="";
- document.getElementById("expenses").value="";
- document.getElementById("selling").value="";
- document.getElementById("results").style.display="none";
+/* ==================================
+   PRIX DE VENTE CONSEILLÉ
+================================== */
+
+function calculateSuggestedPrice() {
+
+    const quantity = getNumber("quantity");
+    const unitCost = getNumber("unitCost");
+    const fixedCosts = getNumber("fixedCosts");
+    const variableCosts = getNumber("variableCosts");
+
+    const desiredMargin = getNumber("desiredMargin");
+
+    if (quantity <= 0 || desiredMargin >= 100) {
+        show(
+            "suggestedPriceResult",
+            currentLanguage === "fr"
+                ? "Vérifiez la quantité et la marge."
+                : "Check quantity and margin."
+        );
+        return;
+    }
+
+    const costPerUnit =
+        unitCost +
+        variableCosts / quantity +
+        fixedCosts / quantity;
+
+    const suggestedPrice =
+        costPerUnit / (1 - desiredMargin / 100);
+
+    show("suggestedPriceResult", formatMoney(suggestedPrice));
 }
 
-applyLanguage();
-</script></body>
+/* ==================================
+   HISTORIQUE DES CALCULS
+================================== */
+
+function getHistory() {
+    try {
+        return JSON.parse(localStorage.getItem(historyKey)) || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveCalculation() {
+
+    if (!lastCalculation) {
+        calculateProfit();
+    }
+
+    const history = getHistory();
+
+    history.unshift({
+        ...lastCalculation,
+        currency: getCurrency()
+    });
+
+    localStorage.setItem(
+        historyKey,
+        JSON.stringify(history.slice(0, 30))
+    );
+
+    displayHistory();
+}
+
+function displayHistory() {
+
+    const table = document.getElementById("historyTable");
+
+    if (!table) return;
+
+    const history = getHistory();
+
+    if (history.length === 0) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="5">
+                    ${currentLanguage === "fr"
+                        ? "Aucun calcul enregistré."
+                        : "No saved calculations."}
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    table.innerHTML = history.map(item => `
+        <tr>
+            <td>${item.date}</td>
+            <td>${item.quantity}</td>
+            <td>${new Intl.NumberFormat().format(item.revenue)}
+                ${item.currency}</td>
+            <td>${new Intl.NumberFormat().format(item.totalCost)}
+                ${item.currency}</td>
+            <td>${new Intl.NumberFormat().format(item.profit)}
+                ${item.currency}</td>
+        </tr>
+    `).join("");
+}
+
+function clearHistory() {
+
+    if (!confirm(
+        currentLanguage === "fr"
+            ? "Supprimer tout l'historique ?"
+            : "Delete all history?"
+    )) return;
+
+    localStorage.removeItem(historyKey);
+    displayHistory();
+}
+
+/* ==================================
+   GRAPHIQUE
+================================== */
+
+function drawChart(revenue, costs, profit) {
+
+    const canvas = document.getElementById("profitChart");
+
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+
+    const width = canvas.width = canvas.clientWidth || 600;
+    const height = canvas.height = 220;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const values = [revenue, costs, profit];
+
+    const maxValue = Math.max(
+        ...values.map(value => Math.abs(value)),
+        1
+    );
+
+    const labels = currentLanguage === "fr"
+        ? ["Recettes", "Coûts", "Bénéfice"]
+        : ["Revenue", "Costs", "Profit"];
+
+    const barWidth = width / 5;
+    const positions = [width * 0.18, width * 0.50, width * 0.82];
+
+    values.forEach((value, index) => {
+
+        const barHeight =
+            Math.abs(value) / maxValue * 125;
+
+        const x = positions[index] - barWidth / 2;
+        const y = 155 - barHeight;
+
+        ctx.fillStyle = value < 0 ? "#d9534f" : "#2878d0";
+
+        ctx.fillRect(
+            x,
+            value < 0 ? 155 : y,
+            barWidth,
+            barHeight
+        );
+
+        ctx.fillStyle = "#222";
+        ctx.font = "12px Arial";
+        ctx.textAlign = "center";
+
+        ctx.fillText(
+            labels[index],
+            positions[index],
+            180
+        );
+    });
+}
+
+/* ==================================
+   LANGUE FRANÇAIS / ANGLAIS
+================================== */
+
+function toggleLanguage() {
+
+    currentLanguage =
+        currentLanguage === "fr" ? "en" : "fr";
+
+    localStorage.setItem(
+        "smartbiz-language",
+        currentLanguage
+    );
+
+    document.querySelectorAll("[data-fr][data-en]").forEach(element => {
+        element.textContent =
+            currentLanguage === "fr"
+                ? element.getAttribute("data-fr")
+                : element.getAttribute("data-en");
+    });
+
+    displayHistory();
+
+    if (lastCalculation) {
+        drawChart(
+            lastCalculation.revenue,
+            lastCalculation.totalCost,
+            lastCalculation.profit
+        );
+    }
+}
+
+/* ==================================
+   MODE SOMBRE
+================================== */
+
+function toggleDarkMode() {
+
+    document.body.classList.toggle("dark-mode");
+
+    localStorage.setItem(
+        "smartbiz-dark",
+        document.body.classList.contains("dark-mode")
+            ? "on"
+            : "off"
+    );
+}
+
+/* ==================================
+   INITIALISATION
+================================== */
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    if (localStorage.getItem("smartbiz-dark") === "on") {
+        document.body.classList.add("dark-mode");
+    }
+
+    displayHistory();
+
+});
+
+</script>
+
+</body>
 </html>
