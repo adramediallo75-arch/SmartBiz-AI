@@ -1,43 +1,527 @@
-async function checkUser(){
-    try{
-        if(typeof supabaseClient==="undefined"){
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBiz AI - Marketing</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #222;
+}
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+h1 {
+    color: #2563eb;
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-top: 16px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    padding: 12px 18px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 18px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    min-height: 80px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#app {
+    display: none;
+}
+
+#loading {
+    text-align: center;
+    margin: 80px auto;
+}
+
+a {
+    color: #2563eb;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.secondary {
+    background: #475569;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+    <h2>SmartBiz AI</h2>
+    <p id="loadingText">Vérification de votre connexion...</p>
+</div>
+
+<div class="container" id="app">
+
+    <div class="top">
+        <a href="dashboard.html" id="backLink">← Tableau de bord</a>
+
+        <select id="language" onchange="updateLanguage()"
+                style="width:auto;">
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+
+    <h1 id="title">AI Marketing</h1>
+
+    <p id="intro">
+        Créez des contenus marketing pour développer votre activité.
+    </p>
+
+    <label id="productLabel">Nom du produit ou service</label>
+    <input type="text" id="product"
+           placeholder="Exemple : Formation en élevage">
+
+    <label id="descriptionLabel">Description du produit</label>
+    <textarea id="description" rows="3"
+              placeholder="Décrivez votre produit ou service"></textarea>
+
+    <label id="audienceLabel">Public cible</label>
+    <input type="text" id="audience"
+           placeholder="Exemple : Entrepreneurs, clients...">
+
+    <label id="platformLabel">Plateforme</label>
+    <select id="platform">
+        <option value="Facebook">Facebook</option>
+        <option value="Instagram">Instagram</option>
+        <option value="WhatsApp">WhatsApp</option>
+        <option value="LinkedIn">LinkedIn</option>
+        <option value="TikTok">TikTok</option>
+    </select>
+
+    <label id="toneLabel">Style du message</label>
+    <select id="tone">
+        <option value="professional" id="tone1">Professionnel</option>
+        <option value="persuasive" id="tone2">Persuasif</option>
+        <option value="friendly" id="tone3">Amical</option>
+        <option value="creative" id="tone4">Créatif</option>
+    </select>
+
+    <label id="lengthLabel">Longueur du contenu</label>
+    <select id="length">
+        <option value="short" id="length1">Court</option>
+        <option value="medium" id="length2">Moyen</option>
+        <option value="long" id="length3">Long</option>
+    </select>
+
+    <button onclick="generateMarketing()" id="generateButton">
+        Générer le contenu
+    </button>
+
+    <h3 id="resultTitle">Résultat</h3>
+
+    <div class="result" id="result">
+        Votre contenu marketing apparaîtra ici.
+    </div>
+
+    <div class="actions">
+        <button onclick="copyResult()" id="copyButton">
+            Copier
+        </button>
+
+        <button onclick="downloadResult()" class="secondary"
+                id="downloadButton">
+            Télécharger
+        </button>
+    </div>
+
+    <p style="font-size:12px;color:#64748b;margin-top:20px;"
+       id="notice">
+        Version de démonstration : les textes sont créés à partir de modèles.
+        Ce générateur n'est pas encore connecté à une IA générative.
+    </p>
+
+</div>
+
+<script>
+
+const loading = document.getElementById("loading");
+const app = document.getElementById("app");
+
+let currentLanguage = "fr";
+
+const translations = {
+    fr: {
+        loading: "Vérification de votre connexion...",
+        back: "← Tableau de bord",
+        title: "Marketing IA",
+        intro: "Créez des contenus marketing pour développer votre activité.",
+        product: "Nom du produit ou service",
+        description: "Description du produit",
+        audience: "Public cible",
+        platform: "Plateforme",
+        tone: "Style du message",
+        tone1: "Professionnel",
+        tone2: "Persuasif",
+        tone3: "Amical",
+        tone4: "Créatif",
+        length: "Longueur du contenu",
+        length1: "Court",
+        length2: "Moyen",
+        length3: "Long",
+        generate: "Générer le contenu",
+        result: "Résultat",
+        placeholder: "Votre contenu marketing apparaîtra ici.",
+        copy: "Copier",
+        download: "Télécharger",
+        notice: "Version de démonstration : les textes sont créés à partir de modèles. Ce générateur n'est pas encore connecté à une IA générative.",
+        productPlaceholder: "Exemple : Formation en élevage",
+        descriptionPlaceholder: "Décrivez votre produit ou service",
+        audiencePlaceholder: "Exemple : Entrepreneurs, clients...",
+        error: "Veuillez remplir le nom et la description du produit.",
+        copied: "Contenu copié !",
+        disabledTitle: "Marketing IA temporairement indisponible",
+        disabledText: "Cet outil a été désactivé par l'administrateur.",
+        dashboard: "Retour au tableau de bord",
+        connection: "Erreur de connexion",
+        refresh: "Veuillez actualiser la page et réessayer."
+    },
+
+    en: {
+        loading: "Checking your connection...",
+        back: "← Dashboard",
+        title: "AI Marketing",
+        intro: "Create marketing content to grow your business.",
+        product: "Product or service name",
+        description: "Product description",
+        audience: "Target audience",
+        platform: "Platform",
+        tone: "Message tone",
+        tone1: "Professional",
+        tone2: "Persuasive",
+        tone3: "Friendly",
+        tone4: "Creative",
+        length: "Content length",
+        length1: "Short",
+        length2: "Medium",
+        length3: "Long",
+        generate: "Generate content",
+        result: "Result",
+        placeholder: "Your marketing content will appear here.",
+        copy: "Copy",
+        download: "Download",
+        notice: "Demo version: texts are created from templates. This generator is not yet connected to a generative AI.",
+        productPlaceholder: "Example: Poultry farming course",
+        descriptionPlaceholder: "Describe your product or service",
+        audiencePlaceholder: "Example: Entrepreneurs, customers...",
+        error: "Please enter the product name and description.",
+        copied: "Content copied!",
+        disabledTitle: "AI Marketing temporarily unavailable",
+        disabledText: "This tool has been disabled by the administrator.",
+        dashboard: "Return to Dashboard",
+        connection: "Connection error",
+        refresh: "Please refresh the page and try again."
+    }
+};
+
+function updateLanguage() {
+
+    currentLanguage = document.getElementById("language").value;
+
+    const t = translations[currentLanguage];
+
+    document.documentElement.lang = currentLanguage;
+
+    document.getElementById("loadingText").textContent = t.loading;
+    document.getElementById("backLink").textContent = t.back;
+    document.getElementById("title").textContent = t.title;
+    document.getElementById("intro").textContent = t.intro;
+
+    document.getElementById("productLabel").textContent = t.product;
+    document.getElementById("descriptionLabel").textContent = t.description;
+    document.getElementById("audienceLabel").textContent = t.audience;
+    document.getElementById("platformLabel").textContent = t.platform;
+    document.getElementById("toneLabel").textContent = t.tone;
+    document.getElementById("lengthLabel").textContent = t.length;
+
+    document.getElementById("tone1").textContent = t.tone1;
+    document.getElementById("tone2").textContent = t.tone2;
+    document.getElementById("tone3").textContent = t.tone3;
+    document.getElementById("tone4").textContent = t.tone4;
+
+    document.getElementById("length1").textContent = t.length1;
+    document.getElementById("length2").textContent = t.length2;
+    document.getElementById("length3").textContent = t.length3;
+
+    document.getElementById("generateButton").textContent = t.generate;
+    document.getElementById("resultTitle").textContent = t.result;
+    document.getElementById("copyButton").textContent = t.copy;
+    document.getElementById("downloadButton").textContent = t.download;
+    document.getElementById("notice").textContent = t.notice;
+
+    document.getElementById("product").placeholder = t.productPlaceholder;
+    document.getElementById("description").placeholder = t.descriptionPlaceholder;
+    document.getElementById("audience").placeholder = t.audiencePlaceholder;
+
+    if (!document.getElementById("result").dataset.generated) {
+        document.getElementById("result").textContent = t.placeholder;
+    }
+}
+
+async function checkUser() {
+
+    try {
+
+        if (typeof supabaseClient === "undefined") {
             throw new Error("Supabase client unavailable");
         }
 
-        const {data,error}=await supabaseClient.auth.getSession();
+        const { data, error } = await supabaseClient.auth.getSession();
 
-        if(error) throw error;
+        if (error) throw error;
 
-        if(!data.session){
+        if (!data.session) {
             window.location.replace("login.html");
             return;
         }
 
-        const {data:enabled,error:toolError}=await supabaseClient.rpc(
-            "check_ai_tool",
-            {p_tool_key:"marketing"}
-        );
+        const { data: enabled, error: toolError } =
+            await supabaseClient.rpc(
+                "check_ai_tool",
+                { p_tool_key: "marketing" }
+            );
 
-        if(toolError) throw toolError;
+        if (toolError) throw toolError;
 
-        if(!enabled){
-            loading.innerHTML=`
-                <h2>AI Marketing temporarily unavailable</h2>
-                <p>This tool has been disabled by the administrator.</p>
-                <a href="dashboard.html">Return to Dashboard</a>
+        if (!enabled) {
+
+            loading.innerHTML = `
+                <h2>${translations[currentLanguage].disabledTitle}</h2>
+                <p>${translations[currentLanguage].disabledText}</p>
+                <a href="dashboard.html">
+                    ${translations[currentLanguage].dashboard}
+                </a>
             `;
+
             return;
         }
 
-        loading.style.display="none";
-        app.style.display="block";
+        loading.style.display = "none";
+        app.style.display = "block";
 
-    }catch(error){
+    } catch (error) {
+
         console.error(error);
-        loading.innerHTML=`
-            <h2>Connection error</h2>
-            <p>Please refresh the page and try again.</p>
+
+        loading.innerHTML = `
+            <h2>${translations[currentLanguage].connection}</h2>
+            <p>${translations[currentLanguage].refresh}</p>
             <a href="dashboard.html">Dashboard</a>
         `;
     }
 }
+
+function generateMarketing() {
+
+    const t = translations[currentLanguage];
+
+    const product = document.getElementById("product").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const audience = document.getElementById("audience").value.trim();
+    const platform = document.getElementById("platform").value;
+    const tone = document.getElementById("tone").value;
+    const length = document.getElementById("length").value;
+
+    if (!product || !description) {
+        alert(t.error);
+        return;
+    }
+
+    let content = "";
+
+    if (currentLanguage === "fr") {
+
+        const opening = tone === "professional"
+            ? `Découvrez ${product} !`
+            : tone === "persuasive"
+            ? `Vous recherchez une solution ? Découvrez ${product} !`
+            : tone === "friendly"
+            ? `Bonjour à tous ! Nous vous présentons ${product}.`
+            : `Une nouvelle opportunité arrive avec ${product} !`;
+
+        content = `${opening}
+
+${description}
+
+${audience ? "Ce message s'adresse à : " + audience + ".\n" : ""}
+Disponible dès maintenant !
+
+Contactez-nous pour en savoir plus.
+
+#Marketing #Business #Entrepreneuriat`;
+
+        if (length === "medium") {
+            content += `
+
+N'attendez plus pour découvrir les avantages de notre offre.
+Partagez cette publication avec vos proches et vos contacts !`;
+        }
+
+        if (length === "long") {
+            content += `
+
+Notre objectif est de vous proposer une solution adaptée à vos besoins.
+Nous mettons notre engagement et notre expérience à votre disposition.
+
+Pour obtenir davantage d'informations, contactez-nous directement.
+
+Merci pour votre confiance !`;
+        }
+
+    } else {
+
+        const opening = tone === "professional"
+            ? `Discover ${product}!`
+            : tone === "persuasive"
+            ? `Looking for a solution? Discover ${product}!`
+            : tone === "friendly"
+            ? `Hello everyone! Let us introduce ${product}.`
+            : `A new opportunity is here with ${product}!`;
+
+        content = `${opening}
+
+${description}
+
+${audience ? "This message is for: " + audience + ".\n" : ""}
+Available now!
+
+Contact us to learn more.
+
+#Marketing #Business #Entrepreneurship`;
+
+        if (length === "medium") {
+            content += `
+
+Don't wait to discover the benefits of our offer.
+Share this post with your friends and contacts!`;
+        }
+
+        if (length === "long") {
+            content += `
+
+Our goal is to provide a solution that meets your needs.
+We are committed to offering you a useful service.
+
+For more information, contact us directly.
+
+Thank you for your trust!`;
+        }
+    }
+
+    content += `\n\n${platform}`;
+
+    const result = document.getElementById("result");
+    result.textContent = content;
+    result.dataset.generated = "true";
+}
+
+async function copyResult() {
+
+    const result = document.getElementById("result").textContent;
+
+    try {
+        await navigator.clipboard.writeText(result);
+        alert(translations[currentLanguage].copied);
+    } catch (error) {
+        alert("Copy failed. Please select and copy the text manually.");
+    }
+}
+
+function downloadResult() {
+
+    const result = document.getElementById("result").textContent;
+
+    const blob = new Blob([result], {
+        type: "text/plain;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "smartbiz-marketing.txt";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+document.getElementById("language").addEventListener("change", updateLanguage);
+
+updateLanguage();
+checkUser();
+
+</script>
+
+</body>
+</html>
