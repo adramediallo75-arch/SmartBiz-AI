@@ -3,37 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Assistant - SmartBiz AI</title>
+<title>AI Business Assistant - SmartBiz AI</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172033}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fc;
+ color:#172033;
+}
+
 .container{max-width:1100px;margin:auto;padding:18px}
-.header{background:#10234b;color:white;padding:20px;border-radius:12px}
+
+.header{
+ background:#10234b;
+ color:white;
+ padding:20px;
+ border-radius:12px;
+}
+
 .header a{color:white;text-decoration:none}
+
 .hero{text-align:center;padding:25px 10px}
 .hero h1{color:#173d78}
-.card{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #0000000d}
-label{display:block;font-weight:bold;margin:14px 0 6px}
-select,textarea,input{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:7px;font-size:15px}
+
+.card{
+ background:white;
+ padding:22px;
+ border-radius:12px;
+ margin-bottom:20px;
+ box-shadow:0 3px 12px #0000000d;
+}
+
+label{
+ display:block;
+ font-weight:bold;
+ margin:14px 0 6px;
+}
+
+select,input,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #ccd3df;
+ border-radius:7px;
+ font-size:15px;
+}
+
 textarea{min-height:130px;resize:vertical}
-button{border:0;background:#1769e0;color:white;padding:12px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+
+button{
+ border:0;
+ background:#1769e0;
+ color:white;
+ padding:12px 17px;
+ border-radius:7px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
 button:hover{background:#104fae}
+
 .secondary{background:#52627c}
 .green{background:#16834a}
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:15px}
-.tool{background:#f2f6ff;color:#173d78;border:1px solid #d8e3f5;padding:15px 10px;text-align:center;border-radius:9px;cursor:pointer}
-.tool.active{background:#173d78;color:white}
-.result{background:#f6f8fc;border-radius:9px;padding:18px;min-height:150px;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
-.history-item{padding:12px;border-bottom:1px solid #e5e9f0;cursor:pointer}
+
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-top:15px;
+}
+
+.tools{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:10px;
+ margin-top:15px;
+}
+
+.tool{
+ background:#f2f6ff;
+ color:#173d78;
+ border:1px solid #d8e3f5;
+ padding:15px 10px;
+ text-align:center;
+ border-radius:9px;
+ cursor:pointer;
+}
+
+.tool.active{
+ background:#173d78;
+ color:white;
+}
+
+.result{
+ background:#f6f8fc;
+ border-radius:9px;
+ padding:18px;
+ min-height:150px;
+ white-space:pre-wrap;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+
+.history-item{
+ padding:12px;
+ border-bottom:1px solid #e5e9f0;
+ cursor:pointer;
+}
+
 .history-item:hover{background:#f5f7fb}
+
 .small{font-size:13px;color:#667085}
 .status{color:#1769e0;font-weight:bold}
+
 footer{text-align:center;padding:20px;color:#667085}
+
 #loading{text-align:center;padding:30px;font-weight:bold}
-@media(max-width:600px){.container{padding:10px}.card{padding:15px}}
-@media print{.no-print{display:none!important}}
+
+@media(max-width:600px){
+ .container{padding:10px}
+ .card{padding:15px}
+}
+
+@media print{
+ .no-print{display:none!important}
+}
 </style>
 </head>
 
@@ -45,85 +141,290 @@ footer{text-align:center;padding:20px;color:#667085}
 
 <header class="header no-print">
 <h2>SMARTBIZ AI</h2>
-<a href="dashboard.html">← Dashboard</a>
+<a href="dashboard.html" id="dashboardLink">← Dashboard</a>
 </header>
 
 <section class="hero">
-<h1>AI Business Assistant</h1>
-<p>Your intelligent business support assistant.</p>
-<p>Ideas, strategy, management and productivity in one place.</p>
+<h1 id="pageTitle">AI Business Assistant</h1>
+<p id="subtitle">Your intelligent business support assistant.</p>
+<p id="description">Ideas, strategy, management and productivity in one place.</p>
 </section>
 
 <div class="card no-print">
 
-<h2>Choose Your Assistant</h2>
+<h2 id="chooseTitle">Choose Your Assistant</h2>
 
 <div class="tools">
-<div class="tool active" onclick="selectTool('Business Advice',this)">💼<br>Business Advice</div>
-<div class="tool" onclick="selectTool('Business Ideas',this)">💡<br>Business Ideas</div>
-<div class="tool" onclick="selectTool('Management',this)">📊<br>Management</div>
-<div class="tool" onclick="selectTool('Marketing',this)">📢<br>Marketing</div>
-<div class="tool" onclick="selectTool('Customer Service',this)">🤝<br>Customer Service</div>
-<div class="tool" onclick="selectTool('Productivity',this)">⏱️<br>Productivity</div>
-<div class="tool" onclick="selectTool('Problem Solving',this)">🧠<br>Problem Solving</div>
+
+<div class="tool active" data-tool="advice" onclick="selectTool('advice',this)">
+💼<br><span data-i18n="advice">Business Advice</span>
 </div>
 
-<label>Language</label>
-<select id="language">
+<div class="tool" data-tool="ideas" onclick="selectTool('ideas',this)">
+💡<br><span data-i18n="ideas">Business Ideas</span>
+</div>
+
+<div class="tool" data-tool="management" onclick="selectTool('management',this)">
+📊<br><span data-i18n="management">Management</span>
+</div>
+
+<div class="tool" data-tool="marketing" onclick="selectTool('marketing',this)">
+📢<br><span data-i18n="marketing">Marketing</span>
+</div>
+
+<div class="tool" data-tool="customer" onclick="selectTool('customer',this)">
+🤝<br><span data-i18n="customer">Customer Service</span>
+</div>
+
+<div class="tool" data-tool="productivity" onclick="selectTool('productivity',this)">
+⏱️<br><span data-i18n="productivity">Productivity</span>
+</div>
+
+<div class="tool" data-tool="problem" onclick="selectTool('problem',this)">
+🧠<br><span data-i18n="problem">Problem Solving</span>
+</div>
+
+</div>
+
+<label id="languageLabel">Language</label>
+
+<select id="language" onchange="updateLanguage()">
 <option value="fr">Français</option>
 <option value="en">English</option>
 </select>
 
-<label>Your Business or Industry (optional)</label>
-<input id="business" placeholder="Example: Restaurant, agriculture, technology...">
+<label id="businessLabel">Your Business or Industry (optional)</label>
 
-<label>Your Question</label>
-<textarea id="question" maxlength="5000" placeholder="Describe your business question or problem..."></textarea>
+<input
+ id="business"
+ placeholder="Example: Restaurant, agriculture, technology..."
+>
 
-<p class="small"><span id="count">0</span> / 5000 characters</p>
+<label id="questionLabel">Your Question</label>
+
+<textarea
+ id="question"
+ maxlength="5000"
+ placeholder="Describe your business question or problem..."
+></textarea>
+
+<p class="small">
+<span id="count">0</span>
+<span id="characterText">/ 5000 characters</span>
+</p>
 
 <div class="actions">
-<button onclick="generateAnswer()">Generate Answer</button>
-<button class="secondary" onclick="clearQuestion()">Clear</button>
-<button class="secondary" onclick="newConversation()">New Conversation</button>
-</div>
 
+<button onclick="generateAnswer()" id="generateButton">
+Generate Answer
+</button>
+
+<button class="secondary" onclick="clearQuestion()" id="clearButton">
+Clear
+</button>
+
+<button class="secondary" onclick="newConversation()" id="newButton">
+New Conversation
+</button>
+
+</div>
 </div>
 
 <div class="card">
-<h2>Assistant Response</h2>
+
+<h2 id="responseTitle">Assistant Response</h2>
+
 <p id="status" class="status"></p>
-<div class="result" id="answer">Your assistant response will appear here.</div>
+
+<div class="result" id="answer">
+Your assistant response will appear here.
+</div>
 
 <div class="actions no-print">
-<button class="green" onclick="copyAnswer()">Copy Answer</button>
-<button class="secondary" onclick="downloadAnswer()">Download TXT</button>
+
+<button class="green" onclick="copyAnswer()" id="copyButton">
+Copy Answer
+</button>
+
+<button class="secondary" onclick="downloadAnswer()" id="downloadButton">
+Download TXT
+</button>
+
 </div>
 </div>
 
 <div class="card no-print">
-<h2>Conversation History</h2>
+
+<h2 id="historyTitle">Conversation History</h2>
+
 <div id="history">
-<p class="small">Your recent conversations will appear here.</p>
-</div>
-<button class="secondary" onclick="clearHistory()">Clear History</button>
+<p class="small" id="emptyHistory">
+Your recent conversations will appear here.
+</p>
 </div>
 
-<footer>SmartBiz AI - Your Business, Smarter with AI.</footer>
+<button class="secondary" onclick="clearHistory()" id="historyClearButton">
+Clear History
+</button>
+
+</div>
+
+<footer id="footerText">
+SmartBiz AI - Your Business, Smarter with AI.
+</footer>
 
 </div>
 
 <script>
-let selectedTool="Business Advice";
+let selectedTool="advice";
 let conversationHistory=[];
 
 const question=document.getElementById("question");
+
+const translations={
+
+fr:{
+ dashboard:"← Tableau de bord",
+ pageTitle:"Assistant IA pour entreprises",
+ subtitle:"Votre assistant intelligent pour les affaires.",
+ description:"Idées, stratégie, gestion et productivité au même endroit.",
+ chooseTitle:"Choisissez votre assistant",
+ advice:"Conseils aux entreprises",
+ ideas:"Idées commerciales",
+ management:"Gestion",
+ marketing:"Marketing",
+ customer:"Service client",
+ productivity:"Productivité",
+ problem:"Résolution de problèmes",
+ language:"Langue",
+ business:"Votre entreprise ou secteur d'activité (facultatif)",
+ businessPlaceholder:"Exemple : Restaurant, agriculture, technologie...",
+ question:"Votre question",
+ questionPlaceholder:"Décrivez votre question ou votre problème professionnel...",
+ characters:"/ 5000 caractères",
+ generate:"Générer une réponse",
+ clear:"Effacer",
+ new:"Nouvelle conversation",
+ response:"Réponse de l'assistant",
+ copy:"Copier la réponse",
+ download:"Télécharger TXT",
+ history:"Historique des conversations",
+ emptyHistory:"Vos conversations récentes apparaîtront ici.",
+ clearHistory:"Effacer l'historique",
+ footer:"SmartBiz AI - Votre entreprise, plus intelligente grâce à l'IA.",
+ initialAnswer:"Votre réponse apparaîtra ici.",
+ enterQuestion:"Veuillez écrire votre question.",
+ preparing:"Préparation de votre réponse...",
+ ready:"Votre réponse est prête.",
+ copied:"Réponse copiée avec succès !",
+ copyFailed:"Impossible de copier la réponse.",
+ noAnswer:"Aucune réponse disponible.",
+ demo:"MODE DÉMONSTRATION : cette réponse utilise un modèle automatique. Elle n'est pas générée par une véritable IA.",
+ noHistory:"Aucune conversation pour le moment."
+},
+
+en:{
+ dashboard:"← Dashboard",
+ pageTitle:"AI Business Assistant",
+ subtitle:"Your intelligent business support assistant.",
+ description:"Ideas, strategy, management and productivity in one place.",
+ chooseTitle:"Choose Your Assistant",
+ advice:"Business Advice",
+ ideas:"Business Ideas",
+ management:"Management",
+ marketing:"Marketing",
+ customer:"Customer Service",
+ productivity:"Productivity",
+ problem:"Problem Solving",
+ language:"Language",
+ business:"Your Business or Industry (optional)",
+ businessPlaceholder:"Example: Restaurant, agriculture, technology...",
+ question:"Your Question",
+ questionPlaceholder:"Describe your business question or problem...",
+ characters:"/ 5000 characters",
+ generate:"Generate Answer",
+ clear:"Clear",
+ new:"New Conversation",
+ response:"Assistant Response",
+ copy:"Copy Answer",
+ download:"Download TXT",
+ history:"Conversation History",
+ emptyHistory:"Your recent conversations will appear here.",
+ clearHistory:"Clear History",
+ footer:"SmartBiz AI - Your Business, Smarter with AI.",
+ initialAnswer:"Your assistant response will appear here.",
+ enterQuestion:"Please enter your question.",
+ preparing:"Preparing your response...",
+ ready:"Your response is ready.",
+ copied:"Answer copied successfully!",
+ copyFailed:"Unable to copy the answer.",
+ noAnswer:"No answer available.",
+ demo:"DEMO MODE: This response uses an automated template. It is not generated by a real AI.",
+ noHistory:"No conversation yet."
+}
+
+};
+
+function currentLanguage(){
+return document.getElementById("language").value;
+}
+
+function t(key){
+return translations[currentLanguage()][key];
+}
+
+function updateLanguage(){
+
+const lang=currentLanguage();
+
+document.documentElement.lang=lang;
+
+document.getElementById("dashboardLink").textContent=t("dashboard");
+document.getElementById("pageTitle").textContent=t("pageTitle");
+document.getElementById("subtitle").textContent=t("subtitle");
+document.getElementById("description").textContent=t("description");
+document.getElementById("chooseTitle").textContent=t("chooseTitle");
+
+document.getElementById("languageLabel").textContent=t("language");
+document.getElementById("businessLabel").textContent=t("business");
+document.getElementById("business").placeholder=t("businessPlaceholder");
+
+document.getElementById("questionLabel").textContent=t("question");
+document.getElementById("question").placeholder=t("questionPlaceholder");
+
+document.getElementById("characterText").textContent=t("characters");
+
+document.getElementById("generateButton").textContent=t("generate");
+document.getElementById("clearButton").textContent=t("clear");
+document.getElementById("newButton").textContent=t("new");
+
+document.getElementById("responseTitle").textContent=t("response");
+document.getElementById("copyButton").textContent=t("copy");
+document.getElementById("downloadButton").textContent=t("download");
+
+document.getElementById("historyTitle").textContent=t("history");
+document.getElementById("historyClearButton").textContent=t("clearHistory");
+document.getElementById("footerText").textContent=t("footer");
+
+document.querySelectorAll("[data-i18n]").forEach(element=>{
+element.textContent=t(element.dataset.i18n);
+});
+
+if(conversationHistory.length===0){
+document.getElementById("emptyHistory").textContent=t("emptyHistory");
+}
+
+if(!document.getElementById("status").textContent){
+document.getElementById("answer").textContent=t("initialAnswer");
+}
+}
 
 question.addEventListener("input",function(){
 document.getElementById("count").textContent=this.value.length;
 });
 
 function selectTool(tool,element){
+
 selectedTool=tool;
 
 document.querySelectorAll(".tool").forEach(item=>{
@@ -133,550 +434,341 @@ item.classList.remove("active");
 element.classList.add("active");
 }
 
+const toolNames={
+fr:{
+advice:"CONSEILS AUX ENTREPRISES",
+ideas:"IDÉES COMMERCIALES",
+management:"GESTION D'ENTREPRISE",
+marketing:"STRATÉGIE MARKETING",
+customer:"SERVICE CLIENT",
+productivity:"PRODUCTIVITÉ",
+problem:"RÉSOLUTION DE PROBLÈMES"
+},
+en:{
+advice:"BUSINESS ADVICE",
+ideas:"BUSINESS IDEAS",
+management:"BUSINESS MANAGEMENT",
+marketing:"MARKETING STRATEGY",
+customer:"CUSTOMER SERVICE",
+productivity:"PRODUCTIVITY",
+problem:"PROBLEM SOLVING"
+}
+};
+
+function buildResponse(business,userQuestion){
+
+const lang=currentLanguage();
+const fr=lang==="fr";
+const company=business||(fr?"Non précisé":"Not specified");
+
+const sections={
+
+advice:fr?`
+1. OBJECTIF
+Définissez précisément le résultat que vous souhaitez obtenir.
+
+2. ANALYSE
+Examinez vos ressources, vos clients, vos difficultés et vos possibilités de développement.
+
+3. RECOMMANDATIONS
+• Fixez un objectif clair.
+• Identifiez vos priorités.
+• Évaluez les coûts et les avantages.
+• Comparez plusieurs solutions.
+
+4. PLAN D'ACTION
+Étape 1 : Analysez votre situation actuelle.
+Étape 2 : Choisissez une solution adaptée.
+Étape 3 : Établissez un calendrier.
+Étape 4 : Mesurez les résultats.
+
+5. CONSEIL FINAL
+Avancez progressivement et vérifiez les résultats avant de prendre des décisions importantes.
+`:`1. OBJECTIVE
+Define the result you want to achieve.
+
+2. ANALYSIS
+Review your resources, customers, challenges and opportunities.
+
+3. RECOMMENDATIONS
+• Set a clear objective.
+• Identify your priorities.
+• Evaluate costs and benefits.
+• Compare possible solutions.
+
+4. ACTION PLAN
+Step 1: Review your current situation.
+Step 2: Choose an appropriate solution.
+Step 3: Set a schedule.
+Step 4: Measure the results.
+
+5. FINAL ADVICE
+Progress gradually and review results before making important decisions.`,
+
+ideas:fr?`
+1. IDÉES À EXPLORER
+• Vendre un produit répondant à un besoin réel.
+• Proposer un service spécialisé.
+• Développer une activité complémentaire en ligne.
+
+2. ÉTUDE DU MARCHÉ
+Identifiez les clients potentiels et leurs besoins.
+
+3. ÉVALUATION
+Comparez les idées selon le budget, la demande, la concurrence et les compétences nécessaires.
+
+4. TEST
+Testez votre idée à petite échelle avant d'investir davantage.
+
+5. PROCHAINE ÉTAPE
+Préparez une petite étude de marché et un budget prévisionnel.
+`:`1. IDEAS TO EXPLORE
+• Sell a product that meets a real need.
+• Offer a specialized service.
+• Develop an additional online activity.
+
+2. MARKET RESEARCH
+Identify potential customers and their needs.
+
+3. EVALUATION
+Compare ideas based on budget, demand, competition and required skills.
+
+4. TEST
+Test your idea on a small scale before investing more.
+
+5. NEXT STEP
+Prepare a simple market study and estimated budget.`,
+
+management:fr?`
+1. ORGANISATION
+Définissez les responsabilités et les tâches de chacun.
+
+2. GESTION FINANCIÈRE
+Suivez les recettes, les dépenses, les factures et la trésorerie.
+
+3. GESTION DES STOCKS
+Notez les entrées, les sorties et les quantités disponibles.
+
+4. SUIVI
+Préparez un tableau de bord hebdomadaire.
+
+5. AMÉLIORATION
+Repérez les activités qui coûtent trop cher ou prennent trop de temps.
+`:`1. ORGANIZATION
+Define responsibilities and tasks.
+
+2. FINANCIAL MANAGEMENT
+Track revenue, expenses, invoices and cash flow.
+
+3. INVENTORY MANAGEMENT
+Record incoming goods, outgoing goods and available stock.
+
+4. MONITORING
+Prepare a weekly dashboard.
+
+5. IMPROVEMENT
+Identify activities that cost too much or take too much time.`,
+
+marketing:fr?`
+1. CLIENTÈLE CIBLE
+Identifiez les personnes susceptibles d'acheter vos produits ou services.
+
+2. POSITIONNEMENT
+Expliquez clairement ce que vous vendez et ce qui rend votre offre intéressante.
+
+3. CANAUX DE COMMUNICATION
+• Facebook
+• Instagram
+• TikTok
+• WhatsApp Business
+• Site internet
+
+4. CONTENU
+Publiez des informations utiles, des présentations de produits et des offres commerciales.
+
+5. MESURE DES RÉSULTATS
+Suivez les demandes reçues, les ventes et les retours des clients.
+`:`1. TARGET AUDIENCE
+Identify people likely to buy your products or services.
+
+2. POSITIONING
+Explain clearly what you sell and what makes your offer valuable.
+
+3. COMMUNICATION CHANNELS
+• Facebook
+• Instagram
+• TikTok
+• WhatsApp Business
+• Website
+
+4. CONTENT
+Publish useful information, product presentations and promotional offers.
+
+5. MEASURE RESULTS
+Track inquiries, sales and customer feedback.`,
+
+customer:fr?`
+1. ACCUEIL
+Répondez poliment et rapidement.
+
+2. COMPRÉHENSION
+Écoutez la demande et identifiez le problème.
+
+3. SOLUTION
+Proposez une réponse claire et réaliste.
+
+4. FIDÉLISATION
+• Respectez vos engagements.
+• Remerciez vos clients.
+• Demandez leur avis.
+• Traitez les réclamations sérieusement.
+
+5. EXEMPLE DE MESSAGE
+Bonjour,
+
+Merci de nous avoir contactés. Nous avons bien reçu votre demande et nous allons l'examiner afin de vous apporter une réponse adaptée.
+
+Merci pour votre confiance.
+`:`1. WELCOME
+Respond politely and promptly.
+
+2. UNDERSTANDING
+Listen to the request and identify the problem.
+
+3. SOLUTION
+Provide a clear and realistic answer.
+
+4. CUSTOMER LOYALTY
+• Keep your promises.
+• Thank your customers.
+• Ask for feedback.
+• Handle complaints professionally.
+
+5. SAMPLE MESSAGE
+Hello,
+
+Thank you for contacting us. We have received your request and will review it to provide an appropriate response.
+
+Thank you for your trust.`,
+
+productivity:fr?`
+1. PRIORITÉS
+Classez vos tâches selon leur importance et leur urgence.
+
+2. ORGANISATION
+• Préparez une liste quotidienne.
+• Fixez des délais réalistes.
+• Limitez les distractions.
+• Prévoyez du temps pour les imprévus.
+
+3. AUTOMATISATION
+Identifiez les tâches répétitives qui peuvent être simplifiées.
+
+4. SUIVI
+Vérifiez les tâches terminées et celles qui restent.
+
+5. CONSEIL
+Concentrez-vous sur les activités qui contribuent à vos objectifs.
+`:`1. PRIORITIES
+Rank tasks according to importance and urgency.
+
+2. ORGANIZATION
+• Prepare a daily task list.
+• Set realistic deadlines.
+• Reduce distractions.
+• Allow time for unexpected work.
+
+3. AUTOMATION
+Identify repetitive tasks that can be simplified.
+
+4. MONITORING
+Review completed and remaining tasks.
+
+5. ADVICE
+Focus on activities that contribute to your objectives.`,
+
+problem:fr?`
+1. IDENTIFIER LE PROBLÈME
+Décrivez clairement ce qui ne fonctionne pas.
+
+2. RECHERCHER LES CAUSES
+Distinguez les causes possibles des conséquences.
+
+3. ENVISAGER DES SOLUTIONS
+Préparez plusieurs solutions possibles.
+
+4. COMPARER
+Évaluez leur coût, leur délai, leurs avantages et leurs risques.
+
+5. PASSER À L'ACTION
+Choisissez une solution et testez-la.
+
+6. ÉVALUER
+Observez les résultats et adaptez votre approche si nécessaire.
+`:`1. IDENTIFY THE PROBLEM
+Clearly describe what is not working.
+
+2. FIND THE CAUSES
+Separate possible causes from consequences.
+
+3. EXPLORE SOLUTIONS
+Prepare several possible solutions.
+
+4. COMPARE
+Evaluate costs, timing, benefits and risks.
+
+5. TAKE ACTION
+Choose one solution and test it.
+
+6. REVIEW
+Monitor the results and adjust your approach if necessary.`
+
+};
+
+return `${toolNames[lang][selectedTool]}
+
+${fr?"Entreprise ou secteur":"Business or industry"} : ${company}
+
+${fr?"Votre question":"Your question"} :
+${userQuestion}
+
+${sections[selectedTool]}
+
+--------------------------------
+${t("demo")}`;
+}
+
 function generateAnswer(){
 
-const lang=document.getElementById("language").value;
 const business=document.getElementById("business").value.trim();
 const userQuestion=question.value.trim();
 
 if(!userQuestion){
-alert(lang==="fr"?"Veuillez écrire votre question.":"Please enter your question.");
+alert(t("enterQuestion"));
 return;
 }
 
-const answer=document.getElementById("answer");
 const status=document.getElementById("status");
+const answer=document.getElementById("answer");
 
-status.textContent=lang==="fr"?"Préparation de votre réponse...":"Preparing your response...";
+status.textContent=t("preparing");
 
-let response="";
-
-if(lang==="fr"){
-
-const businessName=business||"Votre activité";
-
-const templates={
-
-"Business Advice":`
-CONSEIL AUX ENTREPRISES
-
-Activité : ${businessName}
-
-Votre question :
-${userQuestion}
-
-1. OBJECTIF
-
-Déterminez précisément le résultat que vous souhaitez obtenir.
-
-2. ANALYSE
-
-Examinez votre situation actuelle :
-• Vos ressources disponibles.
-• Vos clients et leurs besoins.
-• Vos difficultés principales.
-• Vos possibilités de développement.
-
-3. RECOMMANDATIONS
-
-• Définissez une priorité.
-• Étudiez les solutions possibles.
-• Évaluez les coûts et les avantages.
-• Commencez par une action réalisable.
-
-4. PLAN D'ACTION
-
-Première étape : faire un état des lieux.
-
-Deuxième étape : choisir une solution adaptée.
-
-Troisième étape : établir un calendrier.
-
-Quatrième étape : mesurer les résultats.
-
-5. CONSEIL FINAL
-
-Avancez progressivement et vérifiez les résultats avant d'engager de nouvelles dépenses.
-`,
-
-"Business Ideas":`
-GÉNÉRATEUR D'IDÉES COMMERCIALES
-
-Secteur : ${businessName}
-
-Votre demande :
-${userQuestion}
-
-1. TROIS PISTES À EXPLORER
-
-• Vente de produits ou services répondant à un besoin local.
-• Création d'une offre spécialisée pour une clientèle précise.
-• Développement d'une activité en ligne complémentaire.
-
-2. COMMENT CHOISIR ?
-
-Comparez chaque idée selon :
-• La demande des clients.
-• Le budget de démarrage.
-• Les compétences nécessaires.
-• La concurrence.
-• Les possibilités de rentabilité.
-
-3. TESTER AVANT D'INVESTIR
-
-Interrogez des clients potentiels et testez votre offre à petite échelle.
-
-4. PROCHAINE ACTION
-
-Choisissez une idée et préparez une petite étude de marché.
-`,
-
-"Management":`
-GESTION ET MANAGEMENT
-
-Activité : ${businessName}
-
-Votre question :
-${userQuestion}
-
-1. ORGANISATION
-
-Définissez les responsabilités et les tâches de chacun.
-
-2. GESTION FINANCIÈRE
-
-Suivez régulièrement :
-• Les recettes.
-• Les dépenses.
-• Les factures.
-• Les dettes et créances.
-• La trésorerie disponible.
-
-3. GESTION DES STOCKS
-
-Notez les entrées, les sorties et les quantités disponibles.
-
-4. SUIVI
-
-Préparez un tableau de bord hebdomadaire.
-
-5. AMÉLIORATION
-
-Repérez les tâches qui prennent trop de temps ou coûtent trop cher et cherchez à les simplifier.
-`,
-
-"Marketing":`
-STRATÉGIE MARKETING
-
-Activité : ${businessName}
-
-Votre objectif :
-${userQuestion}
-
-1. CLIENTÈLE CIBLE
-
-Identifiez les personnes susceptibles d'acheter vos produits ou services.
-
-2. POSITIONNEMENT
-
-Expliquez clairement :
-• Ce que vous vendez.
-• À qui vous le vendez.
-• Quel problème vous résolvez.
-• Pourquoi votre offre est intéressante.
-
-3. CANAUX DE COMMUNICATION
-
-Étudiez les possibilités :
-• Facebook.
-• Instagram.
-• TikTok.
-• WhatsApp Business.
-• Site internet.
-
-4. PLAN DE CONTENU
-
-Publiez des informations utiles, des présentations de produits, des témoignages autorisés et des offres commerciales.
-
-5. MESURE DES RÉSULTATS
-
-Suivez les demandes reçues, les ventes et les retours des clients.
-`,
-
-"Customer Service":`
-SERVICE CLIENT ET RELATION CLIENT
-
-Activité : ${businessName}
-
-Votre demande :
-${userQuestion}
-
-1. ACCUEIL
-
-Répondez poliment et rapidement aux clients.
-
-2. COMPRÉHENSION
-
-Écoutez la demande et identifiez précisément le problème.
-
-3. SOLUTION
-
-Proposez une réponse claire, réaliste et adaptée.
-
-4. FIDÉLISATION
-
-• Remerciez vos clients.
-• Respectez vos engagements.
-• Demandez leur avis.
-• Traitez les réclamations avec sérieux.
-
-5. EXEMPLE DE MESSAGE
-
-Bonjour,
-
-Merci de nous avoir contactés. Nous avons bien reçu votre demande et nous allons examiner votre situation afin de vous apporter une réponse adaptée.
-
-Merci pour votre confiance.
-`,
-
-"Productivity":`
-PRODUCTIVITÉ ET ORGANISATION
-
-Activité : ${businessName}
-
-Votre objectif :
-${userQuestion}
-
-1. PRIORITÉS
-
-Classez vos tâches selon leur importance et leur urgence.
-
-2. ORGANISATION QUOTIDIENNE
-
-• Notez les tâches du jour.
-• Fixez un délai pour chaque tâche.
-• Évitez les distractions.
-• Gardez du temps pour les imprévus.
-
-3. AUTOMATISATION
-
-Identifiez les tâches répétitives qui peuvent être simplifiées avec des outils numériques.
-
-4. SUIVI
-
-À la fin de la journée, vérifiez les tâches terminées et celles qui restent à faire.
-
-5. CONSEIL
-
-Concentrez-vous sur les activités qui contribuent réellement à vos objectifs.
-`,
-
-"Problem Solving":`
-RÉSOLUTION DE PROBLÈMES
-
-Activité : ${businessName}
-
-Problème présenté :
-${userQuestion}
-
-1. IDENTIFIER LE PROBLÈME
-
-Décrivez clairement ce qui ne fonctionne pas.
-
-2. RECHERCHER LES CAUSES
-
-Distinguez les causes possibles des simples conséquences.
-
-3. ENVISAGER DES SOLUTIONS
-
-Préparez au moins trois solutions possibles.
-
-4. COMPARER
-
-Évaluez chaque solution selon :
-• Son coût.
-• Son délai.
-• Ses avantages.
-• Ses risques.
-
-5. PASSER À L'ACTION
-
-Choisissez une solution, testez-la et observez les résultats.
-
-6. ÉVALUER
-
-Si le problème persiste, revoyez votre analyse.
-`
-
-};
-
-response=templates[selectedTool];
-
-response+=`
-\n--------------------------------
-Réponse préparée par SmartBiz AI.
-
-MODE DÉMONSTRATION :
-Ce résultat repose sur un modèle automatique. Il ne s'agit pas d'une analyse générée par une véritable IA.
-`;
-
-}else{
-
-const businessName=business||"Your business";
-
-const templates={
-
-"Business Advice":`
-BUSINESS ADVICE
-
-Business: ${businessName}
-
-Your question:
-${userQuestion}
-
-1. OBJECTIVE
-
-Define the result you want to achieve.
-
-2. SITUATION ANALYSIS
-
-Review your resources, customers, challenges and opportunities.
-
-3. RECOMMENDATIONS
-
-• Set a clear priority.
-• Compare possible solutions.
-• Evaluate costs and benefits.
-• Start with a realistic action.
-
-4. ACTION PLAN
-
-First: Review your current situation.
-
-Second: Choose an appropriate solution.
-
-Third: Set a schedule.
-
-Fourth: Measure your results.
-
-5. FINAL ADVICE
-
-Progress step by step and evaluate results before making major investments.
-`,
-
-"Business Ideas":`
-BUSINESS IDEAS
-
-Industry: ${businessName}
-
-Your request:
-${userQuestion}
-
-1. THREE IDEAS TO EXPLORE
-
-• Sell products or services that solve a local problem.
-• Create a specialized offer for a specific customer group.
-• Develop an online business as an additional activity.
-
-2. HOW TO CHOOSE
-
-Compare customer demand, startup costs, skills, competition and growth opportunities.
-
-3. TEST BEFORE INVESTING
-
-Talk to potential customers and test your offer on a small scale.
-
-4. NEXT STEP
-
-Choose one idea and prepare a simple market study.
-`,
-
-"Management":`
-BUSINESS MANAGEMENT
-
-Business: ${businessName}
-
-Your question:
-${userQuestion}
-
-1. ORGANIZATION
-
-Define responsibilities and tasks.
-
-2. FINANCIAL MANAGEMENT
-
-Track revenue, expenses, invoices, debts and available cash.
-
-3. INVENTORY
-
-Record incoming goods, outgoing goods and available stock.
-
-4. MONITORING
-
-Prepare a weekly dashboard.
-
-5. IMPROVEMENT
-
-Identify tasks that take too much time or cost too much and simplify them.
-`,
-
-"Marketing":`
-MARKETING STRATEGY
-
-Business: ${businessName}
-
-Your objective:
-${userQuestion}
-
-1. TARGET AUDIENCE
-
-Identify the people most likely to buy your products or services.
-
-2. POSITIONING
-
-Explain what you sell, who you serve and what problem you solve.
-
-3. COMMUNICATION CHANNELS
-
-Consider Facebook, Instagram, TikTok, WhatsApp Business and your website.
-
-4. CONTENT PLAN
-
-Publish useful information, product presentations, customer feedback and promotional offers.
-
-5. MEASURE RESULTS
-
-Track customer inquiries, sales and feedback.
-`,
-
-"Customer Service":`
-CUSTOMER SERVICE
-
-Business: ${businessName}
-
-Your request:
-${userQuestion}
-
-1. WELCOME
-
-Respond politely and promptly.
-
-2. UNDERSTAND
-
-Listen carefully and identify the customer's problem.
-
-3. SOLUTION
-
-Provide a clear and realistic response.
-
-4. CUSTOMER LOYALTY
-
-Keep your promises, request feedback and handle complaints professionally.
-
-5. SAMPLE MESSAGE
-
-Hello,
-
-Thank you for contacting us. We have received your request and will review your situation to provide an appropriate response.
-
-Thank you for your trust.
-`,
-
-"Productivity":`
-PRODUCTIVITY AND ORGANIZATION
-
-Business: ${businessName}
-
-Your objective:
-${userQuestion}
-
-1. PRIORITIES
-
-Organize tasks according to importance and urgency.
-
-2. DAILY PLANNING
-
-• List your tasks.
-• Set deadlines.
-• Avoid distractions.
-• Allow time for unexpected work.
-
-3. AUTOMATION
-
-Identify repetitive tasks that digital tools can simplify.
-
-4. MONITORING
-
-Review completed and remaining tasks at the end of each day.
-
-5. ADVICE
-
-Focus on activities that contribute to your main objectives.
-`,
-
-"Problem Solving":`
-PROBLEM SOLVING
-
-Business: ${businessName}
-
-Problem:
-${userQuestion}
-
-1. IDENTIFY THE PROBLEM
-
-Describe clearly what is not working.
-
-2. FIND THE CAUSES
-
-Separate possible causes from symptoms.
-
-3. EXPLORE SOLUTIONS
-
-Prepare at least three possible solutions.
-
-4. COMPARE
-
-Evaluate costs, timing, benefits and risks.
-
-5. TAKE ACTION
-
-Choose one solution, test it and monitor the results.
-
-6. REVIEW
-
-If the problem continues, review your analysis.
-`
-
-};
-
-response=templates[selectedTool];
-
-response+=`
-\n--------------------------------
-Prepared by SmartBiz AI.
-
-DEMO MODE:
-This result uses an automated template. It is not an answer generated by a real AI.
-`;
-
-}
+const response=buildResponse(business,userQuestion);
 
 answer.textContent=response;
-status.textContent=lang==="fr"?"Réponse prête.":"Response ready.";
+status.textContent=t("ready");
 
 saveHistory(selectedTool,userQuestion,response);
 }
 
-function saveHistory(tool,question,answer){
+function saveHistory(tool,questionText,answerText){
 
-const item={
-tool,
-question,
-answer,
-date:new Date().toLocaleString()
-};
-
-conversationHistory.unshift(item);
+conversationHistory.unshift({
+tool:tool,
+question:questionText,
+answer:answerText,
+date:new Date().toLocaleString(currentLanguage()==="fr"?"fr-FR":"en-US")
+});
 
 if(conversationHistory.length>20){
 conversationHistory.pop();
@@ -691,17 +783,20 @@ const box=document.getElementById("history");
 box.innerHTML="";
 
 if(conversationHistory.length===0){
-box.innerHTML='<p class="small">No conversation yet.</p>';
+const p=document.createElement("p");
+p.className="small";
+p.textContent=t("noHistory");
+box.appendChild(p);
 return;
 }
 
-conversationHistory.forEach(item=>{
+conversationHistory.forEach((item,index)=>{
 
 const div=document.createElement("div");
 div.className="history-item";
 
 const title=document.createElement("strong");
-title.textContent=item.tool+" - "+item.date;
+title.textContent=toolNames[currentLanguage()][item.tool]+" - "+item.date;
 
 const preview=document.createElement("p");
 preview.textContent=item.question;
@@ -713,6 +808,7 @@ div.onclick=()=>{
 document.getElementById("answer").textContent=item.answer;
 document.getElementById("question").value=item.question;
 document.getElementById("count").textContent=item.question.length;
+document.getElementById("status").textContent=t("ready");
 };
 
 box.appendChild(div);
@@ -727,42 +823,54 @@ document.getElementById("count").textContent="0";
 
 function newConversation(){
 clearQuestion();
-document.getElementById("answer").textContent="Your assistant response will appear here.";
+document.getElementById("answer").textContent=t("initialAnswer");
 document.getElementById("status").textContent="";
 }
 
-function copyAnswer(){
+async function copyAnswer(){
 
 const text=document.getElementById("answer").innerText;
 
 if(!text){
-alert("No answer to copy.");
+alert(t("noAnswer"));
 return;
 }
 
-navigator.clipboard.writeText(text)
-.then(()=>alert("Answer copied successfully!"))
-.catch(()=>alert("Copy failed."));
+try{
+await navigator.clipboard.writeText(text);
+alert(t("copied"));
+}catch(error){
+alert(t("copyFailed"));
+}
 }
 
 function downloadAnswer(){
 
 const text=document.getElementById("answer").innerText;
 
+if(!text){
+alert(t("noAnswer"));
+return;
+}
+
 const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
 const link=document.createElement("a");
+const url=URL.createObjectURL(blob);
 
-link.href=URL.createObjectURL(blob);
+link.href=url;
 link.download="smartbiz-ai-answer.txt";
 link.click();
 
-URL.revokeObjectURL(link.href);
+setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 function clearHistory(){
 conversationHistory=[];
 renderHistory();
 }
+
+updateLanguage();
+
 </script>
 
 <!-- SUPABASE AUTHENTICATION -->
