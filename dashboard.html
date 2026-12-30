@@ -2,822 +2,488 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartBiz AI | Dashboard</title><style>
-*{box-sizing:border-box}
-
-:root{
- --bg:#f3f6fc;
- --card:#fff;
- --text:#172033;
- --muted:#718096;
- --primary:#1769e0;
- --border:#e5eaf2;
+<title>SmartBiz AI - Dashboard</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+:root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #172033;
+    --muted: #687386;
+    --primary: #3157d5;
+    --border: #e3e7ef;
 }
 
-body.dark{
- --bg:#101827;
- --card:#1c293b;
- --text:#f1f5f9;
- --muted:#b0bdcf;
- --border:#334155;
+body.dark {
+    --bg: #111827;
+    --card: #1f2937;
+    --text: #f9fafb;
+    --muted: #c0c7d2;
+    --border: #374151;
 }
 
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:var(--bg);
- color:var(--text);
- transition:.2s;
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: .2s;
 }
 
-button,input{font-family:inherit}
-
-#loading{
- text-align:center;
- padding:70px 15px;
+header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-header{
- background:linear-gradient(120deg,#101d3a,#1769e0);
- color:white;
- padding:20px;
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--primary);
 }
 
-.header-content{
- max-width:1200px;
- margin:auto;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
- gap:15px;
+nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
-.logo h1{margin:0;font-size:26px}
-.logo p{margin:6px 0 0;color:#d8e5ff;font-size:13px}
-
-.header-actions{
- display:flex;
- gap:10px;
- flex-wrap:wrap;
+button, .nav-link {
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    background: var(--primary);
+    color: white;
 }
 
-.header-actions button{
- border:0;
- border-radius:8px;
- padding:11px 15px;
- cursor:pointer;
- font-weight:bold;
+.secondary {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
 }
 
-.theme-btn,.language-btn{
- background:#ffffff20;
- color:white;
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
 }
 
-.logout{
- background:#ef4444;
- color:white;
+h1 { margin-bottom: 5px; }
+
+.subtitle, .muted {
+    color: var(--muted);
 }
 
-.container{
- max-width:1200px;
- margin:30px auto;
- padding:0 18px;
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
 }
 
-.welcome{
- background:linear-gradient(120deg,#17376d,#1769e0);
- color:white;
- padding:30px;
- border-radius:17px;
- margin-bottom:25px;
+.stat, .tool-card, .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
 }
 
-.welcome h2{margin:0 0 10px;font-size:26px}
-.welcome p{line-height:1.6;color:#e2ebff}
-.account{font-size:13px;opacity:.9}
-
-.section-heading{
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
- gap:12px;
- margin:28px 0 17px;
+.stat strong {
+    display: block;
+    font-size: 27px;
+    color: var(--primary);
+    margin-top: 8px;
 }
 
-.section-heading h2{margin:0;font-size:21px}
-
-.search{
- width:100%;
- max-width:340px;
- padding:12px 15px;
- border:1px solid var(--border);
- border-radius:9px;
- background:var(--card);
- color:var(--text);
- font-size:14px;
+.section-title {
+    margin: 30px 0 15px;
 }
 
-.stats-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
- gap:16px;
+.search {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    margin: 10px 0 20px;
 }
 
-.stat-card{
- background:var(--card);
- border:1px solid var(--border);
- padding:22px;
- border-radius:14px;
+.tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
 }
 
-.stat-icon{font-size:27px}
-.stat-card h3{
- font-size:14px;
- color:var(--muted);
- margin:12px 0;
-}
-.stat-number{font-size:28px;font-weight:bold}
-.stat-card p{font-size:12px;color:var(--muted)}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
- gap:18px;
+.tool-card {
+    text-decoration: none;
+    color: var(--text);
+    display: block;
+    transition: .2s;
 }
 
-.tool{
- background:var(--card);
- border:1px solid var(--border);
- padding:23px;
- border-radius:15px;
- box-shadow:0 4px 15px #00000008;
- transition:.2s;
+.tool-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
 }
 
-.tool:hover{
- transform:translateY(-4px);
- box-shadow:0 9px 25px #00000012;
+.tool-card h3 { margin-top: 0; }
+
+.tool-card p {
+    color: var(--muted);
+    line-height: 1.5;
 }
 
-.tool-icon{
- width:50px;
- height:50px;
- display:flex;
- align-items:center;
- justify-content:center;
- background:#eaf1ff;
- border-radius:12px;
- font-size:25px;
- margin-bottom:16px;
+.tool-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
 }
 
-body.dark .tool-icon{background:#293d5c}
-
-.tool h3{
- margin:0 0 10px;
- font-size:18px;
- color:var(--primary);
+.activity-list {
+    padding-left: 20px;
+    line-height: 2;
+    color: var(--muted);
 }
 
-.tool p{
- color:var(--muted);
- line-height:1.6;
- min-height:48px;
- font-size:14px;
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
 }
+</style></head><body><header>
+    <div class="logo">SMARTBIZ AI</div><nav>
+    <a class="nav-link" href="subscription.html" data-fr="Mon abonnement" data-en="My Subscription">Mon abonnement</a>
+    <a class="nav-link" href="pricing.html" data-fr="Tarifs" data-en="Pricing">Tarifs</a>
+    <button class="secondary" onclick="toggleLanguage()">FR / EN</button>
+    <button class="secondary" onclick="toggleDarkMode()">🌙</button>
+    <button onclick="logoutUser()" data-fr="Déconnexion" data-en="Logout">Déconnexion</button>
+</nav>
 
-.tool a{
- display:block;
- text-align:center;
- text-decoration:none;
- background:var(--primary);
- color:white;
- padding:12px;
- border-radius:8px;
- font-weight:bold;
- margin-top:17px;
-}
+</header><main class="container"><h1>
+    <span data-fr="Bienvenue sur SmartBiz AI" data-en="Welcome to SmartBiz AI">Bienvenue sur SmartBiz AI</span>
+</h1>
 
-.tool a:hover{background:#1054ba}
-
-.no-results{
- display:none;
- background:var(--card);
- padding:25px;
- border-radius:12px;
- text-align:center;
- color:var(--muted);
-}
-
-.activity-layout{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:18px;
-}
-
-.panel{
- background:var(--card);
- border:1px solid var(--border);
- border-radius:14px;
- padding:22px;
-}
-
-.panel h3{margin-top:0}
-
-.activity-item{
- padding:13px 0;
- border-bottom:1px solid var(--border);
- display:flex;
- justify-content:space-between;
- gap:12px;
- font-size:14px;
-}
-
-.activity-item:last-child{border-bottom:0}
-.activity-item small{color:var(--muted)}
-
-.empty{
- color:var(--muted);
- font-size:14px;
- line-height:1.6;
-}
-
-.favorite-link{
- display:block;
- padding:12px;
- border:1px solid var(--border);
- border-radius:9px;
- margin-bottom:10px;
- text-decoration:none;
- color:var(--text);
-}
-
-.favorite-link:hover{border-color:var(--primary)}
-
-.info{
- background:var(--card);
- border:1px solid var(--border);
- border-radius:14px;
- padding:22px;
- margin-top:28px;
-}
-
-.info h3{margin-top:0}
-.info p{color:var(--muted);line-height:1.7}
-
-footer{
- text-align:center;
- color:var(--muted);
- padding:30px 15px;
- font-size:13px;
-}
-
-@media(max-width:600px){
- .header-content{align-items:flex-start}
- .logo h1{font-size:22px}
- .header-actions{width:100%}
- .header-actions button{flex:1}
- .welcome{padding:23px}
- .welcome h2{font-size:22px}
- .section-heading{align-items:stretch}
- .search{max-width:none}
- .grid{grid-template-columns:1fr}
- .activity-layout{grid-template-columns:1fr}
-}
-</style></head><body><div id="loading">
-<h2>SmartBiz AI</h2>
-<p>Chargement de votre tableau de bord...</p>
-</div><div id="app" style="display:none"><header>
-<div class="header-content"><div class="logo">
-<h1>⚡ SmartBiz AI</h1>
-<p>Your Business, Smarter with AI.</p>
-</div><div class="header-actions">
-<button class="language-btn" id="languageBtn">🇬🇧 English</button>
-<button class="theme-btn" id="themeBtn">🌙 Mode sombre</button>
-<button class="logout" id="logoutBtn">Déconnexion</button>
-</div></div>
-</header><main class="container"><section class="welcome">
-<h2 id="welcomeTitle">Bienvenue sur SmartBiz AI !</h2>
-<p id="welcomeDescription">Votre espace numérique pour créer, gérer et développer votre entreprise.</p>
-<p class="account" id="userEmail">Chargement du compte...</p>
-</section><div class="section-heading">
-<h2 id="overviewTitle">📊 Vue d'ensemble</h2>
-</div><section class="stats-grid"><div class="stat-card">
-<div class="stat-icon">🛠️</div>
-<h3 id="availableLabel">Outils disponibles</h3>
-<div class="stat-number">6</div>
-<p id="availableDescription">Vos outils professionnels</p>
-</div><div class="stat-card">
-<div class="stat-icon">📈</div>
-<h3 id="usesLabel">Utilisations des outils</h3>
-<div class="stat-number" id="totalUses">0</div>
-<p id="usesDescription">Nombre total d'ouvertures enregistrées</p>
-</div><div class="stat-card">
-<div class="stat-icon">⭐</div>
-<h3 id="usedLabel">Outils utilisés</h3>
-<div class="stat-number" id="usedTools">0</div>
-<p id="usedDescription">Nombre d'outils différents ouverts</p>
-</div></section><div class="section-heading">
-<h2 id="toolsTitle">🚀 Vos outils professionnels</h2><input
-class="search"
-id="searchInput"
-type="search"
-placeholder="🔍 Rechercher un outil..."
-
-«»
-
-</div><section class="grid" id="toolsGrid"><div class="tool" data-key="writer" data-search="writer rédaction contenu email article">
-<div class="tool-icon">✍️</div>
-<h3>Rédacteur IA</h3>
-<p>Créez des articles, des e-mails et des publications professionnelles.</p>
-<a href="writer.html">Ouvrir le Rédacteur IA →</a>
-</div><div class="tool" data-key="marketing" data-search="marketing publicité promotion campagne">
-<div class="tool-icon">📢</div>
-<h3>Marketing IA</h3>
-<p>Préparez des messages marketing et des campagnes publicitaires.</p>
-<a href="marketing.html">Ouvrir Marketing IA →</a>
-</div><div class="tool" data-key="business-plan" data-search="business plan projet entreprise stratégie">
-<div class="tool-icon">📊</div>
-<h3>Plan d'affaires IA</h3>
-<p>Organisez vos idées et préparez vos plans d'affaires.</p>
-<a href="business-plan.html">Ouvrir le Plan d'affaires →</a>
-</div><div class="tool" data-key="invoice" data-search="facture paiement calcul devis">
-<div class="tool-icon">🧾</div>
-<h3>Factures IA</h3>
-<p>Créez des factures professionnelles et calculez vos totaux.</p>
-<a href="invoice.html">Ouvrir les Factures IA →</a>
-</div><div class="tool" data-key="translator" data-search="traducteur traduction langue pdf document">
-<div class="tool-icon">🌍</div>
-<h3>Traducteur IA</h3>
-<p>Traduisez des textes et des documents.</p>
-<a href="translator.html">Ouvrir le Traducteur IA →</a>
-</div><div class="tool" data-key="assistant" data-search="assistant aide entreprise conseil">
-<div class="tool-icon">🤖</div>
-<h3>Assistant IA</h3>
-<p>Obtenez de l'aide pour vos activités professionnelles.</p>
-<a href="assistant.html">Ouvrir l'Assistant IA →</a>
-</div></section><div class="no-results" id="noResults">
-<h3 id="noResultsTitle">Aucun outil trouvé</h3>
-<p id="noResultsDescription">Essayez un autre mot-clé.</p>
-</div><div class="section-heading">
-<h2 id="activityTitle">📅 Activités récentes</h2>
-</div><section class="activity-layout"><div class="panel">
-<h3 id="lastActivitiesTitle">🕒 Dernières activités</h3>
-<div id="activityList"></div>
-</div><div class="panel">
-<h3 id="favoritesTitle">⭐ Outils les plus utilisés</h3>
-<div id="favoriteList"></div>
-</div></section><section class="info">
-<h3 id="profileTitle">👤 Informations du compte</h3>
-<p id="profileEmail">Chargement du profil...</p>
-<p id="localDescription">Vos activités sont enregistrées dans ce navigateur.</p>
-</section><section class="info">
-<h3 id="aboutTitle">💡 À propos de SmartBiz AI</h3>
-<p id="aboutText">
-SmartBiz AI est une plateforme numérique conçue pour aider les entrepreneurs,
-les startups et les petites entreprises à organiser leurs activités.
+<p class="subtitle">
+    <span data-fr="Votre espace intelligent de gestion d'entreprise."
+          data-en="Your intelligent business management space.">
+        Votre espace intelligent de gestion d'entreprise.
+    </span>
 </p>
-</section></main><footer>
-<p>SmartBiz AI</p>
-<p>Your Business, Smarter with AI.</p>
-</footer></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
-const loading=document.getElementById("loading");
-const app=document.getElementById("app");
-const userEmail=document.getElementById("userEmail");
-const welcomeTitle=document.getElementById("welcomeTitle");
-const logoutBtn=document.getElementById("logoutBtn");
-const themeBtn=document.getElementById("themeBtn");
-const languageBtn=document.getElementById("languageBtn");
 
-let activityKey="smartbiz-activities";
-let currentLanguage=localStorage.getItem("smartbiz-language")||"fr";
+<p id="userEmail" class="muted"></p>
 
-const translations={
+<section class="stats">
+    <div class="stat">
+        <span data-fr="Outils disponibles" data-en="Available tools">Outils disponibles</span>
+        <strong id="availableCount">6</strong>
+    </div>
 
-fr:{
- welcome:"Bienvenue sur SmartBiz AI !",
- description:"Votre espace numérique pour créer, gérer et développer votre entreprise.",
- overview:"📊 Vue d'ensemble",
- tools:"🚀 Vos outils professionnels",
- search:"🔍 Rechercher un outil...",
- available:"Outils disponibles",
- availableDesc:"Vos outils professionnels",
- uses:"Utilisations des outils",
- usesDesc:"Nombre total d'ouvertures enregistrées",
- used:"Outils utilisés",
- usedDesc:"Nombre d'outils différents ouverts",
- activity:"📅 Activités récentes",
- last:"🕒 Dernières activités",
- favorites:"⭐ Outils les plus utilisés",
- account:"👤 Informations du compte",
- about:"💡 À propos de SmartBiz AI",
- aboutText:"SmartBiz AI est une plateforme numérique conçue pour aider les entrepreneurs, les startups et les petites entreprises à organiser leurs activités.",
- local:"Vos activités sont enregistrées dans ce navigateur.",
- logout:"Déconnexion",
- dark:"🌙 Mode sombre",
- light:"☀️ Mode clair",
- writer:"Rédacteur IA",
- marketing:"Marketing IA",
- plan:"Plan d'affaires IA",
- invoice:"Factures IA",
- translator:"Traducteur IA",
- assistant:"Assistant IA",
- writerDesc:"Créez des articles, des e-mails et des publications professionnelles.",
- marketingDesc:"Préparez des messages marketing et des campagnes publicitaires.",
- planDesc:"Organisez vos idées et préparez vos plans d'affaires.",
- invoiceDesc:"Créez des factures professionnelles et calculez vos totaux.",
- translatorDesc:"Traduisez des textes et des documents.",
- assistantDesc:"Obtenez de l'aide pour vos activités professionnelles.",
- open:"Ouvrir",
- noResults:"Aucun outil trouvé",
- tryAgain:"Essayez un autre mot-clé.",
- noActivity:"Aucune activité enregistrée pour le moment.",
- noFavorites:"Ouvrez un outil pour voir vos statistiques.",
- email:"Compte connecté : ",
- profile:"E-mail : "
-},
+    <div class="stat">
+        <span data-fr="Ouvertures totales" data-en="Total openings">Ouvertures totales</span>
+        <strong id="totalOpens">0</strong>
+    </div>
 
-en:{
- welcome:"Welcome to SmartBiz AI!",
- description:"Your digital workspace to create, manage and grow your business.",
- overview:"📊 Dashboard Overview",
- tools:"🚀 Your Business Tools",
- search:"🔍 Search for a tool...",
- available:"Available Tools",
- availableDesc:"Your business tools",
- uses:"Tool Uses",
- usesDesc:"Total recorded openings",
- used:"Tools Used",
- usedDesc:"Different tools opened",
- activity:"📅 Recent Activity",
- last:"🕒 Last Activities",
- favorites:"⭐ Most Used Tools",
- account:"👤 Account Information",
- about:"💡 About SmartBiz AI",
- aboutText:"SmartBiz AI is a digital platform designed to help entrepreneurs, startups and small businesses organize their activities.",
- local:"Your activity is saved in this browser.",
- logout:"Logout",
- dark:"🌙 Dark Mode",
- light:"☀️ Light Mode",
- writer:"AI Writer",
- marketing:"AI Marketing",
- plan:"AI Business Plan",
- invoice:"AI Invoice",
- translator:"AI Translator",
- assistant:"AI Assistant",
- writerDesc:"Create professional articles, emails and publications.",
- marketingDesc:"Prepare marketing messages and advertising campaigns.",
- planDesc:"Organize your ideas and prepare business plans.",
- invoiceDesc:"Create professional invoices and calculate totals.",
- translatorDesc:"Translate texts and documents.",
- assistantDesc:"Get help with your business activities.",
- open:"Open",
- noResults:"No tools found",
- tryAgain:"Try another search term.",
- noActivity:"No activity recorded yet.",
- noFavorites:"Open a tool to see your usage statistics.",
- email:"Connected account: ",
- profile:"Email: "
+    <div class="stat">
+        <span data-fr="Outils utilisés" data-en="Tools used">Outils utilisés</span>
+        <strong id="uniqueOpens">0</strong>
+    </div>
+</section>
+
+<h2 class="section-title" data-fr="Mes outils" data-en="My tools">Mes outils</h2>
+
+<input
+    class="search"
+    id="searchInput"
+    type="search"
+    placeholder="Rechercher un outil..."
+    oninput="filterTools()"
+>
+
+<section class="tools" id="toolsGrid">
+
+    <a class="tool-card" href="writer.html" data-tool="writer"
+       data-search="rédaction writer texte email article">
+        <div class="tool-icon">✍️</div>
+        <h3>AI Writer</h3>
+        <p data-fr="Créez des textes et contenus professionnels."
+           data-en="Create professional texts and content.">
+            Créez des textes et contenus professionnels.
+        </p>
+    </a>
+
+    <a class="tool-card" href="marketing.html" data-tool="marketing"
+       data-search="marketing publicité réseaux sociaux">
+        <div class="tool-icon">📢</div>
+        <h3>AI Marketing</h3>
+        <p data-fr="Préparez vos publications et campagnes marketing."
+           data-en="Prepare your posts and marketing campaigns.">
+            Préparez vos publications et campagnes marketing.
+        </p>
+    </a>
+
+    <a class="tool-card" href="business-plan.html" data-tool="business-plan"
+       data-search="business plan projet entreprise">
+        <div class="tool-icon">📊</div>
+        <h3>AI Business Plan</h3>
+        <p data-fr="Organisez vos idées et projets d'entreprise."
+           data-en="Organize your business ideas and projects.">
+            Organisez vos idées et projets d'entreprise.
+        </p>
+    </a>
+
+    <a class="tool-card" href="invoice.html" data-tool="invoice"
+       data-search="facture invoice devis">
+        <div class="tool-icon">🧾</div>
+        <h3>AI Invoice</h3>
+        <p data-fr="Créez et imprimez vos factures."
+           data-en="Create and print your invoices.">
+            Créez et imprimez vos factures.
+        </p>
+    </a>
+
+    <a class="tool-card" href="translator.html" data-tool="translator"
+       data-search="traduction translator langues">
+        <div class="tool-icon">🌍</div>
+        <h3>AI Translator</h3>
+        <p data-fr="Traduisez vos textes dans plusieurs langues."
+           data-en="Translate your texts into different languages.">
+            Traduisez vos textes dans plusieurs langues.
+        </p>
+    </a>
+
+    <a class="tool-card" href="assistant.html" data-tool="assistant"
+       data-search="assistant aide entreprise">
+        <div class="tool-icon">🤖</div>
+        <h3>AI Assistant</h3>
+        <p data-fr="Accédez à votre assistant professionnel."
+           data-en="Access your business assistant.">
+            Accédez à votre assistant professionnel.
+        </p>
+    </a>
+
+</section>
+
+<h2 class="section-title" data-fr="Mon abonnement" data-en="My subscription">Mon abonnement</h2>
+
+<section class="panel">
+    <h3 data-fr="Consulter mon abonnement" data-en="View my subscription">
+        Consulter mon abonnement
+    </h3>
+    <p class="muted"
+       data-fr="Consultez votre formule et les informations de votre compte."
+       data-en="View your plan and account information.">
+        Consultez votre formule et les informations de votre compte.
+    </p>
+    <a href="subscription.html" class="nav-link"
+       data-fr="Voir mon abonnement" data-en="View my subscription">
+        Voir mon abonnement
+    </a>
+</section>
+
+<h2 class="section-title" data-fr="Outils les plus utilisés" data-en="Most used tools">
+    Outils les plus utilisés
+</h2>
+
+<section class="panel">
+    <ol id="mostUsed" class="activity-list">
+        <li data-fr="Aucune activité pour le moment."
+            data-en="No activity yet.">
+            Aucune activité pour le moment.
+        </li>
+    </ol>
+</section>
+
+<h2 class="section-title" data-fr="Activité récente" data-en="Recent activity">
+    Activité récente
+</h2>
+
+<section class="panel">
+    <ul id="recentActivity" class="activity-list">
+        <li data-fr="Aucune activité pour le moment."
+            data-en="No activity yet.">
+            Aucune activité pour le moment.
+        </li>
+    </ul>
+</section>
+
+</main><footer>
+    © 2026 SmartBiz AI — Your Business, Smarter with AI.
+</footer><script>
+const SUPABASE_URL = "https://fcxsvmijejcqmdwocyuh.supabase.co";
+
+/*
+  Le fichier supabase.js doit continuer à contenir
+  votre clé publique publishable déjà configurée.
+*/
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    window.SMARTBIZ_SUPABASE_KEY || ""
+);
+
+let currentEmail = "";
+let activityKey = "";
+let currentLanguage = localStorage.getItem("smartbiz-language") || "fr";
+
+async function checkSession() {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error || !data.session) {
+        window.location.href = "login.html";
+        return false;
+    }
+
+    currentEmail = data.session.user.email || "Utilisateur";
+    activityKey = "smartbiz-activity-" + currentEmail;
+
+    document.getElementById("userEmail").textContent = currentEmail;
+
+    return true;
 }
 
-};
-
-const toolInfo={
- writer:{icon:"✍️",url:"writer.html"},
- marketing:{icon:"📢",url:"marketing.html"},
- "business-plan":{icon:"📊",url:"business-plan.html"},
- invoice:{icon:"🧾",url:"invoice.html"},
- translator:{icon:"🌍",url:"translator.html"},
- assistant:{icon:"🤖",url:"assistant.html"}
-};
-
-function getActivities(){
- try{
-  return JSON.parse(localStorage.getItem(activityKey)||"[]");
- }catch(error){
-  return [];
- }
+function getActivity() {
+    return JSON.parse(localStorage.getItem(activityKey) || "[]");
 }
 
-function saveActivity(key,title,icon){
+function saveActivity(tool) {
+    let activity = getActivity();
 
- const activities=getActivities();
+    activity.unshift({
+        tool: tool,
+        date: new Date().toLocaleString()
+    });
 
- activities.unshift({
-  key:key,
-  title:title,
-  icon:icon,
-  date:new Date().toISOString()
- });
+    activity = activity.slice(0, 50);
 
- localStorage.setItem(
-  activityKey,
-  JSON.stringify(activities.slice(0,50))
- );
-
+    localStorage.setItem(activityKey, JSON.stringify(activity));
+    updateStatistics();
 }
 
-function updateDashboard(){
+function updateStatistics() {
+    if (!activityKey) return;
 
- const t=translations[currentLanguage];
- const activities=getActivities();
+    const activity = getActivity();
 
- document.getElementById("totalUses").textContent=activities.length;
+    document.getElementById("totalOpens").textContent = activity.length;
 
- const uniqueTools=new Set(activities.map(item=>item.key));
+    const uniqueTools = [...new Set(activity.map(item => item.tool))];
+    document.getElementById("uniqueOpens").textContent = uniqueTools.length;
 
- document.getElementById("usedTools").textContent=uniqueTools.size;
+    const counts = {};
 
- const activityList=document.getElementById("activityList");
+    activity.forEach(item => {
+        counts[item.tool] = (counts[item.tool] || 0) + 1;
+    });
 
- if(activities.length===0){
+    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
 
-  activityList.innerHTML=
-   '<p class="empty">'+t.noActivity+'</p>';
+    const mostUsed = document.getElementById("mostUsed");
+    mostUsed.innerHTML = "";
 
- }else{
+    if (sorted.length === 0) {
+        mostUsed.innerHTML = "<li>" +
+            (currentLanguage === "fr" ? "Aucune activité pour le moment." : "No activity yet.") +
+            "</li>";
+    } else {
+        sorted.slice(0, 5).forEach(([tool, count]) => {
+            const li = document.createElement("li");
+            li.textContent = tool + " — " + count;
+            mostUsed.appendChild(li);
+        });
+    }
 
-  activityList.innerHTML=activities.slice(0,5).map(item=>{
+    const recent = document.getElementById("recentActivity");
+    recent.innerHTML = "";
 
-   const date=new Date(item.date);
-
-   return `
-   <div class="activity-item">
-    <span>${item.icon} ${escapeHTML(item.title)}</span>
-    <small>${date.toLocaleDateString()} ${date.toLocaleTimeString([],{
-     hour:"2-digit",
-     minute:"2-digit"
-    })}</small>
-   </div>`;
-
-  }).join("");
-
- }
-
- const counts={};
-
- activities.forEach(item=>{
-  counts[item.key]=(counts[item.key]||0)+1;
- });
-
- const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
-
- const favoriteList=document.getElementById("favoriteList");
-
- if(sorted.length===0){
-
-  favoriteList.innerHTML=
-   '<p class="empty">'+t.noFavorites+'</p>';
-
- }else{
-
-  favoriteList.innerHTML=sorted.slice(0,3).map(([key,count])=>{
-
-   const tool=toolInfo[key];
-
-   if(!tool)return "";
-
-   return `
-   <a class="favorite-link" href="${tool.url}">
-    ${tool.icon} ${t[key==="business-plan"?"plan":key]}
-    <strong style="float:right">${count}</strong>
-   </a>`;
-
-  }).join("");
-
- }
-
+    if (activity.length === 0) {
+        recent.innerHTML = "<li>" +
+            (currentLanguage === "fr" ? "Aucune activité pour le moment." : "No activity yet.") +
+            "</li>";
+    } else {
+        activity.slice(0, 10).forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item.tool + " — " + item.date;
+            recent.appendChild(li);
+        });
+    }
 }
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,function(char){
-  return {
-   "&":"&amp;",
-   "<":"&lt;",
-   ">":"&gt;",
-   '"':"&quot;",
-   "'":"&#039;"
-  }[char];
- });
-}
-
-function changeLanguage(language){
-
- currentLanguage=language;
-
- localStorage.setItem("smartbiz-language",language);
-
- const t=translations[language];
-
- document.documentElement.lang=language;
-
- document.getElementById("welcomeTitle").textContent=t.welcome;
- document.getElementById("welcomeDescription").textContent=t.description;
-
- document.getElementById("overviewTitle").textContent=t.overview;
- document.getElementById("toolsTitle").textContent=t.tools;
- document.getElementById("searchInput").placeholder=t.search;
-
- document.getElementById("availableLabel").textContent=t.available;
- document.getElementById("availableDescription").textContent=t.availableDesc;
-
- document.getElementById("usesLabel").textContent=t.uses;
- document.getElementById("usesDescription").textContent=t.usesDesc;
-
- document.getElementById("usedLabel").textContent=t.used;
- document.getElementById("usedDescription").textContent=t.usedDesc;
-
- document.getElementById("activityTitle").textContent=t.activity;
- document.getElementById("lastActivitiesTitle").textContent=t.last;
- document.getElementById("favoritesTitle").textContent=t.favorites;
-
- document.getElementById("profileTitle").textContent=t.account;
- document.getElementById("aboutTitle").textContent=t.about;
- document.getElementById("aboutText").textContent=t.aboutText;
- document.getElementById("localDescription").textContent=t.local;
-
- document.getElementById("noResultsTitle").textContent=t.noResults;
- document.getElementById("noResultsDescription").textContent=t.tryAgain;
-
- const keys=["writer","marketing","business-plan","invoice","translator","assistant"];
-
- const names=[
-  t.writer,t.marketing,t.plan,t.invoice,t.translator,t.assistant
- ];
-
- const descriptions=[
-  t.writerDesc,t.marketingDesc,t.planDesc,
-  t.invoiceDesc,t.translatorDesc,t.assistantDesc
- ];
-
- document.querySelectorAll(".tool").forEach((card,index)=>{
-
-  card.querySelector("h3").textContent=names[index];
-  card.querySelector("p").textContent=descriptions[index];
-
-  card.querySelector("a").textContent=
-   t.open+" "+names[index]+" →";
-
- });
-
- logoutBtn.textContent=t.logout;
-
- themeBtn.textContent=
-  document.body.classList.contains("dark")?t.light:t.dark;
-
- languageBtn.textContent=
-  language==="fr"?"🇬🇧 English":"🇫🇷 Français";
-
- updateDashboard();
-
-}
-
-async function checkUser(){
-
- try{
-
-  if(typeof supabaseClient==="undefined"){
-   throw new Error("Supabase client unavailable");
-  }
-
-  const {data,error}=await supabaseClient.auth.getSession();
-
-  if(error)throw error;
-
-  const session=data.session;
-
-  if(!session){
-   window.location.replace("login.html");
-   return;
-  }
-
-  const email=session.user.email||"User";
-
-  activityKey="smartbiz-activities-"+email;
-
-  userEmail.textContent=translations[currentLanguage].email+email;
-
-  document.getElementById("profileEmail").textContent=
-   translations[currentLanguage].profile+email;
-
-  loading.style.display="none";
-  app.style.display="block";
-
-  changeLanguage(currentLanguage);
-
- }catch(error){
-
-  console.error("Dashboard error:",error);
-
-  loading.innerHTML=`
-  <h2>SmartBiz AI</h2>
-  <p>Impossible de charger le tableau de bord.</p>
-  <p>Vérifiez votre connexion et actualisez la page.</p>
-  <a href="login.html">Retour à la connexion</a>`;
-
- }
-
-}
-
-// Enregistrer les ouvertures des outils
-document.querySelectorAll(".tool a").forEach(link=>{
-
- link.addEventListener("click",()=>{
-
-  const card=link.closest(".tool");
-
-  saveActivity(
-   card.dataset.key,
-   card.querySelector("h3").textContent,
-   card.querySelector(".tool-icon").textContent
-  );
-
- });
-
+document.querySelectorAll(".tool-card").forEach(card => {
+    card.addEventListener("click", () => {
+        saveActivity(card.dataset.tool);
+    });
 });
 
-// Changer de langue
-languageBtn.addEventListener("click",()=>{
+function filterTools() {
+    const query = document.getElementById("searchInput").value.toLowerCase();
 
- changeLanguage(currentLanguage==="fr"?"en":"fr");
+    document.querySelectorAll(".tool-card").forEach(card => {
+        const text = (
+            card.innerText + " " + card.dataset.search
+        ).toLowerCase();
 
-});
-
-// Mode sombre
-themeBtn.addEventListener("click",()=>{
-
- document.body.classList.toggle("dark");
-
- const dark=document.body.classList.contains("dark");
-
- localStorage.setItem("smartbiz-theme",dark?"dark":"light");
-
- themeBtn.textContent=
-  dark?translations[currentLanguage].light:translations[currentLanguage].dark;
-
-});
-
-// Restaurer le thème
-if(localStorage.getItem("smartbiz-theme")==="dark"){
-
- document.body.classList.add("dark");
-
+        card.style.display = text.includes(query) ? "block" : "none";
+    });
 }
 
-// Recherche des outils
-document.getElementById("searchInput").addEventListener("input",function(){
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
 
- const query=this.value.toLowerCase().trim();
+    localStorage.setItem(
+        "smartbiz-dark",
+        document.body.classList.contains("dark") ? "yes" : "no"
+    );
+}
 
- const tools=document.querySelectorAll(".tool");
+function toggleLanguage() {
+    currentLanguage = currentLanguage === "fr" ? "en" : "fr";
 
- let visible=0;
+    localStorage.setItem("smartbiz-language", currentLanguage);
+    applyLanguage();
+}
 
- tools.forEach(tool=>{
+function applyLanguage() {
+    document.documentElement.lang = currentLanguage;
 
-  const text=(tool.innerText+" "+tool.dataset.search).toLowerCase();
+    document.querySelectorAll("[data-fr][data-en]").forEach(element => {
+        element.textContent = element.dataset[currentLanguage];
+    });
 
-  const match=text.includes(query);
+    document.getElementById("searchInput").placeholder =
+        currentLanguage === "fr" ? "Rechercher un outil..." : "Search for a tool...";
 
-  tool.style.display=match?"block":"none";
+    updateStatistics();
+}
 
-  if(match)visible++;
+async function logoutUser() {
+    await supabaseClient.auth.signOut();
+    window.location.href = "login.html";
+}
 
- });
+async function initializeDashboard() {
+    /*
+      Vérifiez que supabase.js expose bien la clé publique
+      dans window.SMARTBIZ_SUPABASE_KEY avant d'utiliser cette version.
+    */
+    const connected = await checkSession();
 
- document.getElementById("noResults").style.display=
-  visible===0?"block":"none";
+    if (!connected) return;
 
-});
+    if (localStorage.getItem("smartbiz-dark") === "yes") {
+        document.body.classList.add("dark");
+    }
 
-// Déconnexion
-logoutBtn.addEventListener("click",async()=>{
+    applyLanguage();
+    updateStatistics();
+}
 
- logoutBtn.disabled=true;
-
- try{
-
-  const {error}=await supabaseClient.auth.signOut();
-
-  if(error)throw error;
-
-  window.location.replace("login.html");
-
- }catch(error){
-
-  alert("Impossible de se déconnecter. Réessayez.");
-
-  logoutBtn.disabled=false;
-
- }
-
-});
-
-// Démarrer
-checkUser();
-
+initializeDashboard();
 </script></body>
 </html>
