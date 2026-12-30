@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Translator - SmartBiz AI</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#f3f6fc;color:#172033}
@@ -30,11 +31,22 @@ textarea{min-height:170px;resize:vertical}
 .small,footer{color:#667085;font-size:13px}
 footer{text-align:center;padding:20px}
 #loading{text-align:center;padding:40px;background:white;border-radius:12px;margin-top:30px}
-@media(max-width:600px){.container{padding:10px}.card{padding:15px}.language-row{grid-template-columns:1fr}}
-@media print{.no-print{display:none!important}body{background:white}}
+.progress-box{height:10px;background:#e5eaf2;border-radius:10px;overflow:hidden;margin-top:12px}
+.progress-bar{height:100%;width:0;background:#1769e0;transition:width .3s}
+@media(max-width:600px){
+.container{padding:10px}
+.card{padding:15px}
+.language-row{grid-template-columns:1fr}
+}
+@media print{
+.no-print{display:none!important}
+body{background:white}
+}
 </style>
 </head>
+
 <body>
+
 <div class="container">
 
 <div id="loading">
@@ -63,8 +75,12 @@ footer{text-align:center;padding:20px}
 <button class="tab" onclick="showTab('image',this)">Image Translation</button>
 </div>
 
+<!-- TEXT TRANSLATION -->
+
 <div id="textTab">
+
 <h2>Text Translator</h2>
+
 <div class="language-row">
 <div>
 <label>Source Language</label>
@@ -79,7 +95,9 @@ footer{text-align:center;padding:20px}
 <option value="wo">Wolof</option>
 </select>
 </div>
+
 <button onclick="swapLanguages()">⇄</button>
+
 <div>
 <label>Target Language</label>
 <select id="targetLanguage">
@@ -93,144 +111,215 @@ footer{text-align:center;padding:20px}
 </select>
 </div>
 </div>
+
 <label>Text to translate</label>
-<textarea id="sourceText" maxlength="10000" placeholder="Enter your text here..."></textarea>
-<p class="small"><span id="charCount">0</span> / 10,000 characters</p>
+<textarea id="sourceText" placeholder="Enter your text here..."></textarea>
+
+<p class="small"><span id="charCount">0</span> characters</p>
+
 <div class="actions">
 <button onclick="translateText('sourceText','textResult')">Translate</button>
 <button class="secondary" onclick="clearText()">Clear</button>
 </div>
+
 <h3>Translation Result</h3>
+
 <div class="result" id="textResult">Your translation will appear here.</div>
+
 <div class="actions">
 <button class="green" onclick="copyResult('textResult')">Copy Translation</button>
 <button class="secondary" onclick="downloadResult('textResult')">Download TXT</button>
 </div>
+
 </div>
 
+<!-- PDF TRANSLATION -->
+
 <div id="pdfTab" style="display:none">
+
 <h2>PDF Translator</h2>
+
 <p>Upload a PDF document to extract and translate its text.</p>
+
 <div class="upload-box">
 <input type="file" id="pdfFile" accept=".pdf,application/pdf">
 <p class="small">PDF files only. Maximum 5 MB.</p>
 </div>
+
 <div class="language-row">
+
 <div>
 <label>Source Language</label>
 <select id="pdfSource">
-<option value="fr">French</option><option value="en">English</option>
-<option value="es">Spanish</option><option value="pt">Portuguese</option>
-<option value="ar">Arabic</option><option value="de">German</option>
+<option value="fr">French</option>
+<option value="en">English</option>
+<option value="es">Spanish</option>
+<option value="pt">Portuguese</option>
+<option value="ar">Arabic</option>
+<option value="de">German</option>
 <option value="it">Italian</option>
 </select>
 </div>
+
 <div>
 <label>Target Language</label>
 <select id="pdfTarget">
-<option value="en">English</option><option value="fr">French</option>
-<option value="es">Spanish</option><option value="pt">Portuguese</option>
-<option value="ar">Arabic</option><option value="de">German</option>
+<option value="en">English</option>
+<option value="fr">French</option>
+<option value="es">Spanish</option>
+<option value="pt">Portuguese</option>
+<option value="ar">Arabic</option>
+<option value="de">German</option>
 <option value="it">Italian</option>
 </select>
 </div>
+
 </div>
+
 <div class="actions">
 <button onclick="extractPDF()">Extract PDF Text</button>
 <button onclick="translateText('pdfSourceText','pdfResult')">Translate PDF Text</button>
 </div>
+
 <p id="pdfStatus" class="status"></p>
+
+<div class="progress-box">
+<div id="pdfProgress" class="progress-bar"></div>
+</div>
+
 <label>Extracted Text</label>
 <textarea id="pdfSourceText" placeholder="Extracted PDF text will appear here..."></textarea>
+
 <h3>Translated Document</h3>
+
 <div class="result" id="pdfResult">Your translated document will appear here.</div>
+
 <div class="actions">
 <button class="green" onclick="downloadResult('pdfResult')">Download TXT</button>
 <button onclick="window.print()">Save as PDF</button>
 </div>
+
 </div>
 
+<!-- IMAGE TRANSLATION -->
+
 <div id="imageTab" style="display:none">
+
 <h2>Image Translator</h2>
+
 <p>Upload an image to recognize and translate its text.</p>
+
 <div class="upload-box">
 <input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp">
 <p class="small">JPG, PNG or WEBP. Maximum 5 MB.</p>
 </div>
+
 <img id="imagePreview" style="display:none;max-width:100%;max-height:300px;margin-top:15px;border-radius:8px">
+
 <div class="language-row">
+
 <div>
 <label>Source Language</label>
 <select id="imageSource">
-<option value="fra">French</option><option value="eng">English</option>
-<option value="spa">Spanish</option><option value="por">Portuguese</option>
-<option value="ara">Arabic</option><option value="deu">German</option>
+<option value="fra">French</option>
+<option value="eng">English</option>
+<option value="spa">Spanish</option>
+<option value="por">Portuguese</option>
+<option value="ara">Arabic</option>
+<option value="deu">German</option>
 <option value="ita">Italian</option>
 </select>
 </div>
+
 <div>
 <label>Target Language</label>
 <select id="imageTarget">
-<option value="en">English</option><option value="fr">French</option>
-<option value="es">Spanish</option><option value="pt">Portuguese</option>
-<option value="ar">Arabic</option><option value="de">German</option>
+<option value="en">English</option>
+<option value="fr">French</option>
+<option value="es">Spanish</option>
+<option value="pt">Portuguese</option>
+<option value="ar">Arabic</option>
+<option value="de">German</option>
 <option value="it">Italian</option>
 </select>
 </div>
+
 </div>
+
 <div class="actions">
 <button onclick="recognizeImage()">Recognize Image Text</button>
 <button onclick="translateText('imageSourceText','imageResult')">Translate Image Text</button>
 </div>
+
 <p id="imageStatus" class="status"></p>
+
 <label>Recognized Text</label>
 <textarea id="imageSourceText" placeholder="Recognized text will appear here..."></textarea>
+
 <h3>Translation Result</h3>
+
 <div class="result" id="imageResult">Your translation will appear here.</div>
+
 <div class="actions">
 <button class="green" onclick="copyResult('imageResult')">Copy Translation</button>
 <button onclick="downloadResult('imageResult')">Download TXT</button>
 </div>
+
 </div>
 
 </div>
 
 <footer>SmartBiz AI - Your Business, Smarter with AI.</footer>
+
 </div>
+
+<!-- LIBRARIES -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
 <script>
 
-// PROTECTION SUPABASE
+// SUPABASE PROTECTION
 
 async function checkAccess(){
+
 const loading=document.getElementById("loading");
 const app=document.getElementById("app");
 
 try{
+
 if(typeof supabaseClient==="undefined"){
 throw new Error("Supabase configuration not found.");
 }
 
-const {data:{session},error}=await supabaseClient.auth.getSession();
+const {data,error}=await supabaseClient.auth.getSession();
 
-if(error||!session){
+if(error || !data.session){
 window.location.href="login.html";
 return;
 }
 
-const {data:enabled,error:toolError}=await supabaseClient.rpc("check_ai_tool",{
-p_tool_key:"translator"
-});
+const {data:enabled,error:toolError}=await supabaseClient.rpc(
+"check_ai_tool",
+{p_tool_key:"translator"}
+);
 
-if(toolError)throw new Error("Unable to verify AI Translator access.");
+if(toolError){
+throw new Error("Unable to verify AI Translator access.");
+}
 
 if(enabled!==true){
-loading.innerHTML="<h2>AI Translator Disabled</h2><p>This tool is currently unavailable.</p><a href='dashboard.html'>Back to Dashboard</a>";
+
+loading.innerHTML=
+"<h2>AI Translator Disabled</h2>"+
+"<p>This tool is currently unavailable.</p>"+
+"<a href='dashboard.html'>Back to Dashboard</a>";
+
 return;
 }
 
@@ -238,221 +327,561 @@ loading.style.display="none";
 app.style.display="block";
 
 }catch(error){
+
 loading.textContent="Access error: "+error.message;
+
 }
+
 }
+
+// TABS
 
 function showTab(tab,button){
+
 ["text","pdf","image"].forEach(name=>{
-document.getElementById(name+"Tab").style.display=name===tab?"block":"none";
+document.getElementById(name+"Tab").style.display=
+name===tab?"block":"none";
 });
-document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+
+document.querySelectorAll(".tab").forEach(b=>{
+b.classList.remove("active");
+});
+
 button.classList.add("active");
+
 }
+
+// SWAP LANGUAGES
 
 function swapLanguages(){
+
 const s=document.getElementById("sourceLanguage");
 const t=document.getElementById("targetLanguage");
-const old=s.value;s.value=t.value;t.value=old;
+
+const old=s.value;
+s.value=t.value;
+t.value=old;
+
 }
 
+// CHARACTER COUNTER
+
 document.getElementById("sourceText").addEventListener("input",function(){
+
 document.getElementById("charCount").textContent=this.value.length;
+
 });
 
+// CLEAR TEXT
+
 function clearText(){
+
 document.getElementById("sourceText").value="";
 document.getElementById("textResult").textContent="";
 document.getElementById("charCount").textContent="0";
+
 }
+
+// LANGUAGE SETTINGS
 
 function getLanguages(id){
+
 if(id==="pdfSourceText"){
-return [document.getElementById("pdfSource").value,document.getElementById("pdfTarget").value];
+
+return [
+document.getElementById("pdfSource").value,
+document.getElementById("pdfTarget").value
+];
+
 }
+
 if(id==="imageSourceText"){
-const map={fra:"fr",eng:"en",spa:"es",por:"pt",ara:"ar",deu:"de",ita:"it"};
-return [map[document.getElementById("imageSource").value],document.getElementById("imageTarget").value];
+
+const map={
+fra:"fr",
+eng:"en",
+spa:"es",
+por:"pt",
+ara:"ar",
+deu:"de",
+ita:"it"
+};
+
+return [
+map[document.getElementById("imageSource").value],
+document.getElementById("imageTarget").value
+];
+
 }
-return [document.getElementById("sourceLanguage").value,document.getElementById("targetLanguage").value];
+
+return [
+document.getElementById("sourceLanguage").value,
+document.getElementById("targetLanguage").value
+];
+
 }
-  async function translateText(inputId,resultId){
+
+// DIVIDE LONG DOCUMENTS INTO SMALL PARTS
+
+function splitText(text,maxLength=350){
+
+const chunks=[];
+let remaining=text.trim();
+
+while(remaining.length>0){
+
+if(remaining.length<=maxLength){
+
+chunks.push(remaining);
+break;
+
+}
+
+let cut=remaining.lastIndexOf(" ",maxLength);
+
+if(cut<150){
+cut=maxLength;
+}
+
+chunks.push(remaining.substring(0,cut).trim());
+
+remaining=remaining.substring(cut).trim();
+
+}
+
+return chunks;
+
+}
+
+// TRANSLATION FUNCTION
+
+async function translateText(inputId,resultId){
+
 const input=document.getElementById(inputId);
 const output=document.getElementById(resultId);
+
 const original=input.value.trim();
 
-if(!original){alert("Please enter or extract text first.");return;}
-if(original.length>10000){alert("Maximum 10,000 characters.");return;}
+if(!original){
+
+alert("Please enter or extract text first.");
+return;
+
+}
 
 const [source,target]=getLanguages(inputId);
-if(source===target){alert("Choose two different languages.");return;}
 
-output.textContent="Translation in progress...";
+if(source===target){
+
+alert("Choose two different languages.");
+return;
+
+}
+
+const pdfStatus=document.getElementById("pdfStatus");
+const pdfProgress=document.getElementById("pdfProgress");
+
+function updateStatus(message){
+
+if(inputId==="pdfSourceText"){
+pdfStatus.textContent=message;
+}
+
+if(inputId==="imageSourceText"){
+document.getElementById("imageStatus").textContent=message;
+}
+
+}
+
+output.textContent="Preparing translation...";
+
+if(inputId==="pdfSourceText"){
+pdfProgress.style.width="0%";
+}
 
 try{
-const chunks=original.match(/[\s\S]{1,450}/g)||[];
+
+const chunks=splitText(original,350);
+
 let translated="";
 
 for(let i=0;i<chunks.length;i++){
-output.textContent="Translation in progress... "+(i+1)+"/"+chunks.length;
 
-const url="https://api.mymemory.translated.net/get?q="+
-encodeURIComponent(chunks[i])+"&langpair="+
+output.textContent=
+"Translation in progress: "+
+(i+1)+" / "+chunks.length;
+
+updateStatus(
+"Translating part "+(i+1)+" of "+chunks.length
+);
+
+if(inputId==="pdfSourceText"){
+
+pdfProgress.style.width=
+((i/chunks.length)*100)+"%";
+
+}
+
+let success=false;
+let attempts=0;
+let lastError="";
+
+while(!success && attempts<3){
+
+attempts++;
+
+try{
+
+const url=
+"https://api.mymemory.translated.net/get?q="+
+encodeURIComponent(chunks[i])+
+"&langpair="+
 encodeURIComponent(source+"|"+target);
 
 const response=await fetch(url);
-if(!response.ok)throw new Error("Translation service unavailable.");
+
+if(!response.ok){
+
+throw new Error("Translation service unavailable.");
+
+}
 
 const data=await response.json();
-if(!data.responseData||Number(data.responseStatus)!==200){
-throw new Error("Translation failed.");
+
+if(
+Number(data.responseStatus)===200 &&
+data.responseData &&
+data.responseData.translatedText
+){
+
+translated+=
+data.responseData.translatedText+" ";
+
+success=true;
+
+}else{
+
+throw new Error(
+data.responseDetails || "Translation failed."
+);
+
 }
-translated+=data.responseData.translatedText+" ";
+
+}catch(error){
+
+lastError=error.message;
+
+if(attempts<3){
+
+await new Promise(resolve=>setTimeout(resolve,2500));
+
+}
+
+}
+
+}
+
+if(!success){
+
+throw new Error(
+"Part "+(i+1)+" failed: "+lastError
+);
+
+}
+
+// Wait between requests
+
+if(i<chunks.length-1){
+
+await new Promise(resolve=>setTimeout(resolve,1200));
+
+}
+
 }
 
 output.textContent=translated.trim();
 
-}catch(error){
-output.textContent="Translation unavailable: "+error.message;
+updateStatus("Translation completed successfully.");
+
+if(inputId==="pdfSourceText"){
+pdfProgress.style.width="100%";
 }
+
+}catch(error){
+
+output.textContent=
+"Translation interrupted: "+error.message;
+
+updateStatus(
+"Translation failed. Please try again later."
+);
+
+}
+
 }
 
 // PDF EXTRACTION
 
 async function extractPDF(){
+
 const file=document.getElementById("pdfFile").files[0];
+
 const status=document.getElementById("pdfStatus");
+
 const output=document.getElementById("pdfSourceText");
 
-if(!file){alert("Select a PDF first.");return;}
-if(file.size>5*1024*1024){alert("Maximum file size is 5 MB.");return;}
-if(!window.pdfjsLib){alert("PDF library could not be loaded.");return;}
+if(!file){
+
+alert("Select a PDF first.");
+return;
+
+}
+
+if(file.size>5*1024*1024){
+
+alert("Maximum file size is 5 MB.");
+return;
+
+}
+
+if(!window.pdfjsLib){
+
+alert("PDF library could not be loaded.");
+return;
+
+}
 
 status.textContent="Reading PDF...";
+
 output.value="";
 
 try{
+
 pdfjsLib.GlobalWorkerOptions.workerSrc=
 "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+const pdf=await pdfjsLib.getDocument({
+data:await file.arrayBuffer()
+}).promise;
 
-if(pdf.numPages>30)throw new Error("Maximum 30 pages per PDF.");
+if(pdf.numPages>30){
+
+throw new Error("Maximum 30 pages per PDF.");
+
+}
 
 let fullText="";
 
 for(let i=1;i<=pdf.numPages;i++){
-status.textContent="Extracting page "+i+" of "+pdf.numPages;
+
+status.textContent=
+"Extracting page "+i+" of "+pdf.numPages;
+
 const page=await pdf.getPage(i);
+
 const content=await page.getTextContent();
-fullText+="\n\n"+content.items.map(item=>item.str).join(" ");
+
+fullText+=
+"\n\n"+
+content.items.map(item=>item.str).join(" ");
+
 }
 
 output.value=fullText.trim();
 
 status.textContent=output.value?
-"Extraction complete: "+pdf.numPages+" pages.":
+"Extraction complete: "+pdf.numPages+" pages. Characters: "+output.value.length:
 "No selectable text found. This PDF may be scanned.";
 
 }catch(error){
+
 status.textContent="PDF error: "+error.message;
+
 }
+
 }
 
 // IMAGE PREVIEW
 
 document.getElementById("imageFile").addEventListener("change",function(){
+
 const file=this.files[0];
+
 if(!file)return;
 
 if(file.size>5*1024*1024){
+
 alert("Maximum image size is 5 MB.");
+
 this.value="";
+
 return;
+
 }
 
 const preview=document.getElementById("imagePreview");
 
-if(preview.dataset.url)URL.revokeObjectURL(preview.dataset.url);
+if(preview.dataset.url){
+
+URL.revokeObjectURL(preview.dataset.url);
+
+}
 
 const url=URL.createObjectURL(file);
+
 preview.src=url;
 preview.dataset.url=url;
 preview.style.display="block";
+
 });
 
 // IMAGE OCR
 
 async function recognizeImage(){
+
 const file=document.getElementById("imageFile").files[0];
+
 const status=document.getElementById("imageStatus");
+
 const output=document.getElementById("imageSourceText");
 
-if(!file){alert("Select an image first.");return;}
-if(file.size>5*1024*1024){alert("Maximum image size is 5 MB.");return;}
-if(!window.Tesseract){alert("OCR library could not be loaded.");return;}
+if(!file){
+
+alert("Select an image first.");
+return;
+
+}
+
+if(file.size>5*1024*1024){
+
+alert("Maximum image size is 5 MB.");
+return;
+
+}
+
+if(!window.Tesseract){
+
+alert("OCR library could not be loaded.");
+return;
+
+}
 
 const language=document.getElementById("imageSource").value;
 
 status.textContent="Loading OCR...";
+
 output.value="";
 
 try{
-const result=await Tesseract.recognize(file,language,{
+
+const result=await Tesseract.recognize(
+file,
+language,
+{
 logger:function(message){
+
 if(message.status==="recognizing text"){
-status.textContent="Recognizing image: "+Math.round(message.progress*100)+"%";
+
+status.textContent=
+"Recognizing image: "+
+Math.round(message.progress*100)+"%";
+
 }else{
+
 status.textContent="Loading OCR...";
+
+}
+
 }
 }
-});
+);
 
 output.value=result.data.text.trim();
-status.textContent=output.value?"Text recognition complete.":"No text detected.";
+
+status.textContent=output.value?
+"Text recognition complete.":
+"No text detected.";
 
 }catch(error){
+
 status.textContent="OCR error: "+error.message;
+
 }
+
 }
 
 // COPY RESULT
 
 async function copyResult(id){
+
 const text=document.getElementById(id).textContent.trim();
-if(!text){alert("No translation to copy.");return;}
+
+if(!text){
+
+alert("No translation to copy.");
+return;
+
+}
 
 try{
+
 await navigator.clipboard.writeText(text);
+
 alert("Translation copied.");
+
 }catch(error){
+
 const area=document.createElement("textarea");
+
 area.value=text;
+
 document.body.appendChild(area);
+
 area.select();
+
 document.execCommand("copy");
+
 area.remove();
+
 alert("Translation copied.");
+
 }
+
 }
 
 // DOWNLOAD TXT
 
 function downloadResult(id){
-const text=document.getElementById(id).textContent.trim();
-if(!text){alert("No result to download.");return;}
 
-const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+const text=document.getElementById(id).textContent.trim();
+
+if(!text){
+
+alert("No result to download.");
+return;
+
+}
+
+const blob=new Blob(
+[text],
+{type:"text/plain;charset=utf-8"}
+);
+
 const url=URL.createObjectURL(blob);
+
 const link=document.createElement("a");
 
 link.href=url;
 link.download="smartbiz-translation.txt";
+
 document.body.appendChild(link);
+
 link.click();
+
 link.remove();
 
 setTimeout(()=>URL.revokeObjectURL(url),1000);
+
 }
 
 // START
@@ -460,5 +889,6 @@ setTimeout(()=>URL.revokeObjectURL(url),1000);
 checkAccess();
 
 </script>
+
 </body>
 </html>
