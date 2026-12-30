@@ -1074,6 +1074,53 @@ async function logoutUser() {
 
 async function initializeDashboard() {
 
+    // Compter immédiatement tous les outils accessibles
+    const actualTools = document.querySelectorAll(
+        ".tools .tool-card[href]"
+    ).length;
+
+    document.getElementById("availableCount").textContent =
+        actualTools;
+
+    // Restaurer le mode sombre
+    if (localStorage.getItem("smartbiz-dark") === "yes") {
+        document.body.classList.add("dark");
+    }
+
+    // Appliquer la langue
+    applyLanguage();
+
+    // Vérifier la connexion Supabase
+    if (!supabaseClient) {
+        console.error("Connexion Supabase indisponible.");
+        return;
+    }
+
+    const { data, error } =
+        await supabaseClient.auth.getSession();
+
+    if (error || !data.session) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    currentEmail = data.session.user.email || "Utilisateur";
+
+    activityKey = "smartbiz-activity-" + currentEmail;
+    favoriteKey = "smartbiz-favorites-" + currentEmail;
+
+    document.getElementById("userEmail").textContent =
+        currentEmail;
+
+    document.getElementById("profileEmail").textContent =
+        currentEmail;
+
+    updateStatistics();
+    updateFavorites();
+}
+
+initializeDashboard();
+
     const connected = await checkSession();
 
     if (!connected) return;
