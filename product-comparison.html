@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Product Comparison | SmartBiz AI</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#172033;--muted:#687386;--border:#e2e6ef;--primary:#6257e8;--input:#fff}
+body.dark{--bg:#111827;--card:#1f2937;--text:#f9fafb;--muted:#aab4c5;--border:#374151;--input:#111827}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:var(--card);padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+.logo{font-weight:bold;font-size:21px;color:var(--primary)}
+a{color:var(--primary);text-decoration:none}
+main{max-width:1150px;margin:28px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:19px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+label{font-size:13px;font-weight:bold}
+input,select,textarea{width:100%;padding:11px;margin-top:7px;border:1px solid var(--border);border-radius:8px;background:var(--input);color:var(--text)}
+button{border:0;border-radius:8px;padding:11px 15px;cursor:pointer;font-weight:bold}
+.primary{background:var(--primary);color:white}
+.secondary{background:var(--border);color:var(--text)}
+.danger{background:#fee2e2;color:#b91c1c}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.muted{color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.product{border:1px solid var(--border);border-radius:10px;padding:15px}
+.product h3{margin-top:0;color:var(--primary)}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{padding:12px;border:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--border)}
+.table-wrap{overflow-x:auto}
+.result{white-space:pre-wrap;line-height:1.7;padding:16px;border:1px solid var(--border);border-radius:10px;min-height:120px;background:var(--input)}
+.history-item{padding:13px 0;border-bottom:1px solid var(--border)}
+footer{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:650px){.grid,.products{grid-template-columns:1fr}}
+@media print{header,.no-print,footer{display:none!important}body{background:white;color:black}.card{border:0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">SMARTBIZ AI</div>
+ <div class="row" style="margin:0">
+  <a href="dashboard.html">← Tableau de bord</a>
+  <button class="secondary" onclick="toggleTheme()">🌙</button>
+  <button class="secondary" onclick="toggleLanguage()" id="langBtn">EN</button>
+ </div>
+</header>
+
+<main>
+<h1>AI Product Comparison</h1>
+<p class="muted" id="intro">Comparez jusqu'à cinq produits pour faciliter vos décisions commerciales.</p>
+
+<section class="card">
+ <div class="row" style="justify-content:space-between;align-items:center">
+  <h2 id="formTitle">Informations des produits</h2>
+  <button class="secondary no-print" onclick="addProduct()" id="addBtn">+ Ajouter un produit</button>
+ </div>
+ <div id="products" class="products"></div>
+ <div class="row no-print">
+  <button class="primary" onclick="compare()" id="compareBtn">Comparer les produits</button>
+  <button class="secondary" onclick="resetAll()" id="resetBtn">Réinitialiser</button>
+ </div>
+</section>
+
+<section class="card">
+ <div class="row" style="justify-content:space-between;align-items:center">
+  <h2 id="tableTitle">Tableau comparatif</h2>
+  <button class="secondary no-print" onclick="window.print()" id="printBtn">Imprimer / PDF</button>
+ </div>
+ <div id="comparison" class="table-wrap muted">Les résultats apparaîtront ici après la comparaison.</div>
+</section>
+
+<section class="card">
+ <h2 id="analysisTitle">Analyse comparative</h2>
+ <div id="analysis" class="result muted">L'analyse apparaîtra ici.</div>
+ <div class="row no-print">
+  <button class="primary" onclick="copyAnalysis()" id="copyBtn">Copier l'analyse</button>
+  <button class="secondary" onclick="downloadReport()" id="downloadBtn">Télécharger le rapport</button>
+  <button class="secondary" onclick="saveComparison()" id="saveBtn">Enregistrer</button>
+ </div>
+</section>
+
+<section class="card">
+ <div class="row" style="justify-content:space-between;align-items:center">
+  <h2 id="historyTitle">Historique</h2>
+  <button class="danger no-print" onclick="clearHistory()" id="clearBtn">Vider l'historique</button>
+ </div>
+ <div id="history"></div>
+</section>
+</main>
+
+<footer>SMARTBIZ AI — Your Business, Smarter with AI.</footer>
+
+<script>
+const KEY="smartbiz-product-comparison-v1";
+let products=[];
+let report="";
+let history=JSON.parse(localStorage.getItem(KEY)||"[]");
+let lang="fr";
+
+const translations={
+ fr:{
+  intro:"Comparez jusqu'à cinq produits pour faciliter vos décisions commerciales.",
+  form:"Informations des produits",add:"+ Ajouter un produit",
+  compare:"Comparer les produits",reset:"Réinitialiser",
+  table:"Tableau comparatif",print:"Imprimer / PDF",
+  analysis:"Analyse comparative",copy:"Copier l'analyse",
+  download:"Télécharger le rapport",save:"Enregistrer",
+  history:"Historique",clear:"Vider l'historique",
+  name:"Nom du produit",price:"Prix",currency:"Devise",
+  quality:"Qualité / Note sur 10",warranty:"Garantie",
+  advantages:"Avantages",disadvantages:"Inconvénients",
+  description:"Description / Caractéristiques",
+  empty:"Aucun produit enregistré.",confirm:"Vider tout l'historique ?",
+  remove:"Supprimer",product:"Produit",noProducts:"Ajoutez au moins deux produits.",
+  required:"Renseignez le nom et le prix de chaque produit.",
+  cheapest:"Prix le plus bas",expensive:"Prix le plus élevé",
+  bestRated:"Meilleure note déclarée",summary:"Résumé",
+  note:"Attention : les données sont fournies par l'utilisateur. Les notes et caractéristiques ne sont pas vérifiées.",
+  saved:"Comparaison enregistrée.",copied:"Analyse copiée.",
+  report:"Rapport de comparaison",load:"Charger",
+  currencies:["XOF","EUR","USD","GBP","NGN","GHS"]
+ },
+ en:{
+  intro:"Compare up to five products to support your business decisions.",
+  form:"Product information",add:"+ Add product",
+  compare:"Compare products",reset:"Reset",
+  table:"Comparison table",print:"Print / PDF",
+  analysis:"Comparison analysis",copy:"Copy analysis",
+  download:"Download report",save:"Save",
+  history:"History",clear:"Clear history",
+  name:"Product name",price:"Price",currency:"Currency",
+  quality:"Quality / Rating out of 10",warranty:"Warranty",
+  advantages:"Advantages",disadvantages:"Disadvantages",
+  description:"Description / Features",
+  empty:"No saved comparisons.",confirm:"Clear all history?",
+  remove:"Remove",product:"Product",noProducts:"Add at least two products.",
+  required:"Enter the name and price for each product.",
+  cheapest:"Lowest price",expensive:"Highest price",
+  bestRated:"Highest declared rating",summary:"Summary",
+  note:"Note: data is user-provided. Ratings and features are not verified.",
+  saved:"Comparison saved.",copied:"Analysis copied.",
+  report:"Comparison report",load:"Load",
+  currencies:["XOF","EUR","USD","GBP","NGN","GHS"]
+ }
+};
+const $=id=>document.getElementById(id);
+function T(){return translations[lang]}
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("smartbiz-comparison-dark",document.body.classList.contains("dark")?"1":"0");
+}
+function toggleLanguage(){
+ lang=lang==="fr"?"en":"fr";
+ $("langBtn").textContent=lang==="fr"?"EN":"FR";
+ applyLanguage();renderProducts();renderHistory();
+}
+function applyLanguage(){
+ const t=T();
+ $("intro").textContent=t.intro;$("formTitle").textContent=t.form;
+ $("addBtn").textContent=t.add;$("compareBtn").textContent=t.compare;
+ $("resetBtn").textContent=t.reset;$("tableTitle").textContent=t.table;
+ $("printBtn").textContent=t.print;$("analysisTitle").textContent=t.analysis;
+ $("copyBtn").textContent=t.copy;$("downloadBtn").textContent=t.download;
+ $("saveBtn").textContent=t.save;$("historyTitle").textContent=t.history;
+ $("clearBtn").textContent=t.clear;
+}
+function newProduct(){
+ return {id:Date.now()+Math.random(),name:"",price:"",currency:"XOF",
+ quality:"",warranty:"",advantages:"",disadvantages:"",description:""};
+}
+function addProduct(){
+ if(products.length>=5){alert(lang==="fr"?"Maximum : cinq produits.":"Maximum: five products.");return}
+ products.push(newProduct());renderProducts();
+}
+function renderProducts(){
+ const box=$("products");box.innerHTML="";
+ products.forEach((p,index)=>{
+  const div=document.createElement("div");div.className="product";
+  div.innerHTML=`
+   <h3>${T().product} ${index+1}</h3>
+   <label>${T().name}<input data-id="${p.id}" data-field="name" value="${escapeHTML(p.name)}"></label>
+   <div class="grid">
+    <label>${T().price}<input type="number" min="0" step="any" data-id="${p.id}" data-field="price" value="${escapeHTML(p.price)}"></label>
+    <label>${T().currency}<select data-id="${p.id}" data-field="currency">${T().currencies.map(c=>`<option ${p.currency===c?"selected":""}>${c}</option>`).join("")}</select></label>
+    <label>${T().quality}<input type="number" min="0" max="10" step="0.1" data-id="${p.id}" data-field="quality" value="${escapeHTML(p.quality)}"></label>
+    <label>${T().warranty}<input data-id="${p.id}" data-field="warranty" value="${escapeHTML(p.warranty)}"></label>
+   </div>
+   <label>${T().advantages}<textarea rows="2" data-id="${p.id}" data-field="advantages">${escapeHTML(p.advantages)}</textarea></label>
+   <label>${T().disadvantages}<textarea rows="2" data-id="${p.id}" data-field="disadvantages">${escapeHTML(p.disadvantages)}</textarea></label>
+   <label>${T().description}<textarea rows="2" data-id="${p.id}" data-field="description">${escapeHTML(p.description)}</textarea></label>
+   <button class="danger no-print" onclick="removeProduct('${p.id}')">${T().remove}</button>`;
+  box.appendChild(div);
+ });
+ box.querySelectorAll("[data-field]").forEach(el=>{
+  el.addEventListener("input",updateField);
+  el.addEventListener("change",updateField);
+ });
+}
+function updateField(e){
+ const p=products.find(x=>String(x.id)===e.target.dataset.id);
+ if(p)p[e.target.dataset.field]=e.target.value;
+}
+function removeProduct(id){
+ products=products.filter(p=>String(p.id)!==String(id));renderProducts();
+}
+function resetAll(){
+ products=[newProduct(),newProduct()];report="";
+ $("comparison").textContent=lang==="fr"?"Les résultats apparaîtront ici.":"Results will appear here.";
+ $("analysis").textContent=lang==="fr"?"L'analyse apparaîtra ici.":"Analysis will appear here.";
+ renderProducts();
+}
+function compare(){
+ if(products.length<2){alert(T().noProducts);return}
+ if(products.some(p=>!p.name.trim()||p.price===""||Number(p.price)<0)){
+  alert(T().required);return;
+ }
+ const currencies=[...new Set(products.map(p=>p.currency))];
+ let html="<table><thead><tr><th>"+T().product+"</th>";
+ products.forEach(p=>html+="<th>"+escapeHTML(p.name)+"</th>");
+ html+="</tr></thead><tbody>";
+ const fields=[
+  ["price",T().price],
+  ["currency",T().currency],
+  ["quality",T().quality],
+  ["warranty",T().warranty],
+  ["advantages",T().advantages],
+  ["disadvantages",T().disadvantages],
+  ["description",T().description]
+ ];
+ fields.forEach(([key,label])=>{
+  html+="<tr><th>"+label+"</th>";
+  products.forEach(p=>html+="<td>"+escapeHTML(p[key]||"—")+"</td>");
+  html+="</tr>";
+ });
+ html+="</tbody></table>";
+ $("comparison").innerHTML=html;
+ const sorted=[...products].sort((a,b)=>Number(a.price)-Number(b.price));
+ const pricesComparable=currencies.length===1;
+ const cheapest=pricesComparable?sorted[0]:null;
+ const highest=pricesComparable?sorted[sorted.length-1]:null;
+ const rated=products.filter(p=>p.quality!=="").sort((a,b)=>Number(b.quality)-Number(a.quality))[0];
+ let lines=[T().summary];
+ if(pricesComparable){
+  lines.push(T().cheapest+" : "+cheapest.name+" ("+cheapest.price+" "+cheapest.currency+")");
+  lines.push(T().expensive+" : "+highest.name+" ("+highest.price+" "+highest.currency+")");
+ }else{
+  lines.push(lang==="fr"?"Les devises sont différentes : les prix ne sont pas directement comparables.":"Currencies differ: prices cannot be directly compared.");
+ }
+ if(rated)lines.push(T().bestRated+" : "+rated.name+" ("+rated.quality+"/10)");
+ lines.push("");
+ lines.push(T().note);
+ report=lines.join("\n");
+ $("analysis").textContent=report;
+}
+async function copyAnalysis(){
+ if(!report)return;
+ try{await navigator.clipboard.writeText(report);alert(T().copied)}
+ catch(e){alert("Copiez le texte manuellement.")}
+}
+function downloadReport(){
+ if(!report)return;
+ const blob=new Blob([T().report+"\n\n"+report],{type:"text/plain;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="smartbiz-product-comparison.txt";a.click();URL.revokeObjectURL(a.href);
+}
+function saveComparison(){
+ if(!report)return;
+ history.unshift({id:Date.now(),date:new Date().toLocaleString(),report,products:JSON.parse(JSON.stringify(products))});
+ history=history.slice(0,50);
+ localStorage.setItem(KEY,JSON.stringify(history));renderHistory();alert(T().saved);
+}
+function renderHistory(){
+ const box=$("history");box.innerHTML="";
+ if(!history.length){box.textContent=T().empty;box.className="muted";return}
+ box.className="";
+ history.forEach(item=>{
+  const div=document.createElement("div");div.className="history-item";
+  const date=document.createElement("strong");date.textContent=item.date;
+  const summary=document.createElement("p");summary.textContent=item.products.map(p=>p.name).join(" / ");
+  const load=document.createElement("button");load.className="secondary";load.textContent=T().load;
+  load.onclick=()=>{
+   products=JSON.parse(JSON.stringify(item.products));report=item.report;
+   renderProducts();$("analysis").textContent=report;
+   window.scrollTo({top:0,behavior:"smooth"});
+  };
+  div.append(date,summary,load);box.appendChild(div);
+ });
+}
+function clearHistory(){
+ if(!confirm(T().confirm))return;
+ history=[];localStorage.setItem(KEY,"[]");renderHistory();
+}
+if(localStorage.getItem("smartbiz-comparison-dark")==="1")document.body.classList.add("dark");
+products=[newProduct(),newProduct()];
+applyLanguage();renderProducts();renderHistory();
+</script>
+</body>
+</html>
