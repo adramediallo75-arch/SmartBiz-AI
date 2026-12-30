@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html><html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
 
 :root{
  --bg:#f3f6fc;
- --card:#ffffff;
+ --card:#fff;
  --text:#172033;
  --muted:#718096;
  --primary:#1769e0;
@@ -29,6 +29,8 @@ body{
  color:var(--text);
  transition:.2s;
 }
+
+button,input{font-family:inherit}
 
 #loading{
  text-align:center;
@@ -57,7 +59,7 @@ header{
 .header-actions{
  display:flex;
  gap:10px;
- align-items:center;
+ flex-wrap:wrap;
 }
 
 .header-actions button{
@@ -68,8 +70,15 @@ header{
  font-weight:bold;
 }
 
-.theme-btn{background:#ffffff20;color:white}
-.logout{background:#ef4444;color:white}
+.theme-btn,.language-btn{
+ background:#ffffff20;
+ color:white;
+}
+
+.logout{
+ background:#ef4444;
+ color:white;
+}
 
 .container{
  max-width:1200px;
@@ -125,7 +134,11 @@ header{
 }
 
 .stat-icon{font-size:27px}
-.stat-card h3{font-size:14px;color:var(--muted);margin:12px 0}
+.stat-card h3{
+ font-size:14px;
+ color:var(--muted);
+ margin:12px 0;
+}
 .stat-number{font-size:28px;font-weight:bold}
 .stat-card p{font-size:12px;color:var(--muted)}
 
@@ -276,104 +289,96 @@ footer{
 }
 </style></head><body><div id="loading">
 <h2>SmartBiz AI</h2>
-<p>Loading your dashboard...</p>
+<p>Chargement de votre tableau de bord...</p>
 </div><div id="app" style="display:none"><header>
 <div class="header-content"><div class="logo">
 <h1>⚡ SmartBiz AI</h1>
 <p>Your Business, Smarter with AI.</p>
 </div><div class="header-actions">
-<button class="theme-btn" id="themeBtn">🌙 Dark Mode</button>
-<button class="logout" id="logoutBtn">Logout</button>
+<button class="language-btn" id="languageBtn">🇬🇧 English</button>
+<button class="theme-btn" id="themeBtn">🌙 Mode sombre</button>
+<button class="logout" id="logoutBtn">Déconnexion</button>
 </div></div>
 </header><main class="container"><section class="welcome">
-<h2 id="welcomeTitle">Welcome to SmartBiz AI!</h2>
-<p>Your digital workspace to create, manage and grow your business.</p>
-<p class="account" id="userEmail">Loading account...</p>
+<h2 id="welcomeTitle">Bienvenue sur SmartBiz AI !</h2>
+<p id="welcomeDescription">Votre espace numérique pour créer, gérer et développer votre entreprise.</p>
+<p class="account" id="userEmail">Chargement du compte...</p>
 </section><div class="section-heading">
-<h2>📊 Dashboard Overview</h2>
+<h2 id="overviewTitle">📊 Vue d'ensemble</h2>
 </div><section class="stats-grid"><div class="stat-card">
 <div class="stat-icon">🛠️</div>
-<h3>Available Tools</h3>
+<h3 id="availableLabel">Outils disponibles</h3>
 <div class="stat-number">6</div>
-<p>Your business tools</p>
+<p id="availableDescription">Vos outils professionnels</p>
 </div><div class="stat-card">
 <div class="stat-icon">📈</div>
-<h3>Tool Uses</h3>
+<h3 id="usesLabel">Utilisations des outils</h3>
 <div class="stat-number" id="totalUses">0</div>
-<p>Total recorded openings</p>
+<p id="usesDescription">Nombre total d'ouvertures enregistrées</p>
 </div><div class="stat-card">
 <div class="stat-icon">⭐</div>
-<h3>Tools Used</h3>
+<h3 id="usedLabel">Outils utilisés</h3>
 <div class="stat-number" id="usedTools">0</div>
-<p>Different tools opened</p>
+<p id="usedDescription">Nombre d'outils différents ouverts</p>
 </div></section><div class="section-heading">
-<h2>🚀 Your Business Tools</h2><input
+<h2 id="toolsTitle">🚀 Vos outils professionnels</h2><input
 class="search"
 id="searchInput"
 type="search"
-placeholder="🔍 Search for a tool..."
+placeholder="🔍 Rechercher un outil..."
 
 «»
 
-</div><section class="grid" id="toolsGrid"><div class="tool" data-key="writer" data-search="writer writing content email article">
+</div><section class="grid" id="toolsGrid"><div class="tool" data-key="writer" data-search="writer rédaction contenu email article">
 <div class="tool-icon">✍️</div>
-<h3>AI Writer</h3>
-<p>Create professional articles, emails, business letters and publications.</p>
-<a href="writer.html">Open AI Writer →</a>
-</div><div class="tool" data-key="marketing" data-search="marketing advertising promotion campaign">
+<h3>Rédacteur IA</h3>
+<p>Créez des articles, des e-mails et des publications professionnelles.</p>
+<a href="writer.html">Ouvrir le Rédacteur IA →</a>
+</div><div class="tool" data-key="marketing" data-search="marketing publicité promotion campagne">
 <div class="tool-icon">📢</div>
-<h3>AI Marketing</h3>
-<p>Prepare marketing messages, promotional content and campaign ideas.</p>
-<a href="marketing.html">Open AI Marketing →</a>
-</div><div class="tool" data-key="business-plan" data-search="business plan startup project strategy">
+<h3>Marketing IA</h3>
+<p>Préparez des messages marketing et des campagnes publicitaires.</p>
+<a href="marketing.html">Ouvrir Marketing IA →</a>
+</div><div class="tool" data-key="business-plan" data-search="business plan projet entreprise stratégie">
 <div class="tool-icon">📊</div>
-<h3>AI Business Plan</h3>
-<p>Organize your business ideas and prepare structured business plans.</p>
-<a href="business-plan.html">Open Business Plan →</a>
-</div><div class="tool" data-key="invoice" data-search="invoice billing payment calculation">
+<h3>Plan d'affaires IA</h3>
+<p>Organisez vos idées et préparez vos plans d'affaires.</p>
+<a href="business-plan.html">Ouvrir le Plan d'affaires →</a>
+</div><div class="tool" data-key="invoice" data-search="facture paiement calcul devis">
 <div class="tool-icon">🧾</div>
-<h3>AI Invoice</h3>
-<p>Create professional invoices and calculate business totals.</p>
-<a href="invoice.html">Open AI Invoice →</a>
-</div><div class="tool" data-key="translator" data-search="translator translation language pdf document">
+<h3>Factures IA</h3>
+<p>Créez des factures professionnelles et calculez vos totaux.</p>
+<a href="invoice.html">Ouvrir les Factures IA →</a>
+</div><div class="tool" data-key="translator" data-search="traducteur traduction langue pdf document">
 <div class="tool-icon">🌍</div>
-<h3>AI Translator</h3>
-<p>Translate text and documents between supported languages.</p>
-<a href="translator.html">Open AI Translator →</a>
-</div><div class="tool" data-key="assistant" data-search="assistant help business questions advice">
+<h3>Traducteur IA</h3>
+<p>Traduisez des textes et des documents.</p>
+<a href="translator.html">Ouvrir le Traducteur IA →</a>
+</div><div class="tool" data-key="assistant" data-search="assistant aide entreprise conseil">
 <div class="tool-icon">🤖</div>
-<h3>AI Assistant</h3>
-<p>Explore business guidance and get help with daily activities.</p>
-<a href="assistant.html">Open AI Assistant →</a>
+<h3>Assistant IA</h3>
+<p>Obtenez de l'aide pour vos activités professionnelles.</p>
+<a href="assistant.html">Ouvrir l'Assistant IA →</a>
 </div></section><div class="no-results" id="noResults">
-<h3>No tools found</h3>
-<p>Try another search term.</p>
+<h3 id="noResultsTitle">Aucun outil trouvé</h3>
+<p id="noResultsDescription">Essayez un autre mot-clé.</p>
 </div><div class="section-heading">
-<h2>📅 Recent Activity</h2>
+<h2 id="activityTitle">📅 Activités récentes</h2>
 </div><section class="activity-layout"><div class="panel">
-<h3>🕒 Last Activities</h3>
-<div id="activityList">
-<p class="empty">No activity recorded yet.</p>
-</div>
+<h3 id="lastActivitiesTitle">🕒 Dernières activités</h3>
+<div id="activityList"></div>
 </div><div class="panel">
-<h3>⭐ Most Used Tools</h3>
-<div id="favoriteList">
-<p class="empty">Open a tool to see your usage statistics.</p>
-</div>
+<h3 id="favoritesTitle">⭐ Outils les plus utilisés</h3>
+<div id="favoriteList"></div>
 </div></section><section class="info">
-<h3>👤 Account Information</h3>
-<p id="profileEmail">Loading profile...</p>
-<p>Your dashboard activity is saved locally in this browser.</p>
+<h3 id="profileTitle">👤 Informations du compte</h3>
+<p id="profileEmail">Chargement du profil...</p>
+<p id="localDescription">Vos activités sont enregistrées dans ce navigateur.</p>
 </section><section class="info">
-<h3>💡 About SmartBiz AI</h3>
-<p>
-SmartBiz AI is a digital business platform designed to help
-entrepreneurs, startups and small businesses organize their
-activities with practical digital tools.
-</p>
-<p>
-Our mission is to make business management simpler,
-smarter and more accessible.
+<h3 id="aboutTitle">💡 À propos de SmartBiz AI</h3>
+<p id="aboutText">
+SmartBiz AI est une plateforme numérique conçue pour aider les entrepreneurs,
+les startups et les petites entreprises à organiser leurs activités.
 </p>
 </section></main><footer>
 <p>SmartBiz AI</p>
@@ -385,8 +390,290 @@ const userEmail=document.getElementById("userEmail");
 const welcomeTitle=document.getElementById("welcomeTitle");
 const logoutBtn=document.getElementById("logoutBtn");
 const themeBtn=document.getElementById("themeBtn");
+const languageBtn=document.getElementById("languageBtn");
 
 let activityKey="smartbiz-activities";
+let currentLanguage=localStorage.getItem("smartbiz-language")||"fr";
+
+const translations={
+
+fr:{
+ welcome:"Bienvenue sur SmartBiz AI !",
+ description:"Votre espace numérique pour créer, gérer et développer votre entreprise.",
+ overview:"📊 Vue d'ensemble",
+ tools:"🚀 Vos outils professionnels",
+ search:"🔍 Rechercher un outil...",
+ available:"Outils disponibles",
+ availableDesc:"Vos outils professionnels",
+ uses:"Utilisations des outils",
+ usesDesc:"Nombre total d'ouvertures enregistrées",
+ used:"Outils utilisés",
+ usedDesc:"Nombre d'outils différents ouverts",
+ activity:"📅 Activités récentes",
+ last:"🕒 Dernières activités",
+ favorites:"⭐ Outils les plus utilisés",
+ account:"👤 Informations du compte",
+ about:"💡 À propos de SmartBiz AI",
+ aboutText:"SmartBiz AI est une plateforme numérique conçue pour aider les entrepreneurs, les startups et les petites entreprises à organiser leurs activités.",
+ local:"Vos activités sont enregistrées dans ce navigateur.",
+ logout:"Déconnexion",
+ dark:"🌙 Mode sombre",
+ light:"☀️ Mode clair",
+ writer:"Rédacteur IA",
+ marketing:"Marketing IA",
+ plan:"Plan d'affaires IA",
+ invoice:"Factures IA",
+ translator:"Traducteur IA",
+ assistant:"Assistant IA",
+ writerDesc:"Créez des articles, des e-mails et des publications professionnelles.",
+ marketingDesc:"Préparez des messages marketing et des campagnes publicitaires.",
+ planDesc:"Organisez vos idées et préparez vos plans d'affaires.",
+ invoiceDesc:"Créez des factures professionnelles et calculez vos totaux.",
+ translatorDesc:"Traduisez des textes et des documents.",
+ assistantDesc:"Obtenez de l'aide pour vos activités professionnelles.",
+ open:"Ouvrir",
+ noResults:"Aucun outil trouvé",
+ tryAgain:"Essayez un autre mot-clé.",
+ noActivity:"Aucune activité enregistrée pour le moment.",
+ noFavorites:"Ouvrez un outil pour voir vos statistiques.",
+ email:"Compte connecté : ",
+ profile:"E-mail : "
+},
+
+en:{
+ welcome:"Welcome to SmartBiz AI!",
+ description:"Your digital workspace to create, manage and grow your business.",
+ overview:"📊 Dashboard Overview",
+ tools:"🚀 Your Business Tools",
+ search:"🔍 Search for a tool...",
+ available:"Available Tools",
+ availableDesc:"Your business tools",
+ uses:"Tool Uses",
+ usesDesc:"Total recorded openings",
+ used:"Tools Used",
+ usedDesc:"Different tools opened",
+ activity:"📅 Recent Activity",
+ last:"🕒 Last Activities",
+ favorites:"⭐ Most Used Tools",
+ account:"👤 Account Information",
+ about:"💡 About SmartBiz AI",
+ aboutText:"SmartBiz AI is a digital platform designed to help entrepreneurs, startups and small businesses organize their activities.",
+ local:"Your activity is saved in this browser.",
+ logout:"Logout",
+ dark:"🌙 Dark Mode",
+ light:"☀️ Light Mode",
+ writer:"AI Writer",
+ marketing:"AI Marketing",
+ plan:"AI Business Plan",
+ invoice:"AI Invoice",
+ translator:"AI Translator",
+ assistant:"AI Assistant",
+ writerDesc:"Create professional articles, emails and publications.",
+ marketingDesc:"Prepare marketing messages and advertising campaigns.",
+ planDesc:"Organize your ideas and prepare business plans.",
+ invoiceDesc:"Create professional invoices and calculate totals.",
+ translatorDesc:"Translate texts and documents.",
+ assistantDesc:"Get help with your business activities.",
+ open:"Open",
+ noResults:"No tools found",
+ tryAgain:"Try another search term.",
+ noActivity:"No activity recorded yet.",
+ noFavorites:"Open a tool to see your usage statistics.",
+ email:"Connected account: ",
+ profile:"Email: "
+}
+
+};
+
+const toolInfo={
+ writer:{icon:"✍️",url:"writer.html"},
+ marketing:{icon:"📢",url:"marketing.html"},
+ "business-plan":{icon:"📊",url:"business-plan.html"},
+ invoice:{icon:"🧾",url:"invoice.html"},
+ translator:{icon:"🌍",url:"translator.html"},
+ assistant:{icon:"🤖",url:"assistant.html"}
+};
+
+function getActivities(){
+ try{
+  return JSON.parse(localStorage.getItem(activityKey)||"[]");
+ }catch(error){
+  return [];
+ }
+}
+
+function saveActivity(key,title,icon){
+
+ const activities=getActivities();
+
+ activities.unshift({
+  key:key,
+  title:title,
+  icon:icon,
+  date:new Date().toISOString()
+ });
+
+ localStorage.setItem(
+  activityKey,
+  JSON.stringify(activities.slice(0,50))
+ );
+
+}
+
+function updateDashboard(){
+
+ const t=translations[currentLanguage];
+ const activities=getActivities();
+
+ document.getElementById("totalUses").textContent=activities.length;
+
+ const uniqueTools=new Set(activities.map(item=>item.key));
+
+ document.getElementById("usedTools").textContent=uniqueTools.size;
+
+ const activityList=document.getElementById("activityList");
+
+ if(activities.length===0){
+
+  activityList.innerHTML=
+   '<p class="empty">'+t.noActivity+'</p>';
+
+ }else{
+
+  activityList.innerHTML=activities.slice(0,5).map(item=>{
+
+   const date=new Date(item.date);
+
+   return `
+   <div class="activity-item">
+    <span>${item.icon} ${escapeHTML(item.title)}</span>
+    <small>${date.toLocaleDateString()} ${date.toLocaleTimeString([],{
+     hour:"2-digit",
+     minute:"2-digit"
+    })}</small>
+   </div>`;
+
+  }).join("");
+
+ }
+
+ const counts={};
+
+ activities.forEach(item=>{
+  counts[item.key]=(counts[item.key]||0)+1;
+ });
+
+ const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+
+ const favoriteList=document.getElementById("favoriteList");
+
+ if(sorted.length===0){
+
+  favoriteList.innerHTML=
+   '<p class="empty">'+t.noFavorites+'</p>';
+
+ }else{
+
+  favoriteList.innerHTML=sorted.slice(0,3).map(([key,count])=>{
+
+   const tool=toolInfo[key];
+
+   if(!tool)return "";
+
+   return `
+   <a class="favorite-link" href="${tool.url}">
+    ${tool.icon} ${t[key==="business-plan"?"plan":key]}
+    <strong style="float:right">${count}</strong>
+   </a>`;
+
+  }).join("");
+
+ }
+
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,function(char){
+  return {
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#039;"
+  }[char];
+ });
+}
+
+function changeLanguage(language){
+
+ currentLanguage=language;
+
+ localStorage.setItem("smartbiz-language",language);
+
+ const t=translations[language];
+
+ document.documentElement.lang=language;
+
+ document.getElementById("welcomeTitle").textContent=t.welcome;
+ document.getElementById("welcomeDescription").textContent=t.description;
+
+ document.getElementById("overviewTitle").textContent=t.overview;
+ document.getElementById("toolsTitle").textContent=t.tools;
+ document.getElementById("searchInput").placeholder=t.search;
+
+ document.getElementById("availableLabel").textContent=t.available;
+ document.getElementById("availableDescription").textContent=t.availableDesc;
+
+ document.getElementById("usesLabel").textContent=t.uses;
+ document.getElementById("usesDescription").textContent=t.usesDesc;
+
+ document.getElementById("usedLabel").textContent=t.used;
+ document.getElementById("usedDescription").textContent=t.usedDesc;
+
+ document.getElementById("activityTitle").textContent=t.activity;
+ document.getElementById("lastActivitiesTitle").textContent=t.last;
+ document.getElementById("favoritesTitle").textContent=t.favorites;
+
+ document.getElementById("profileTitle").textContent=t.account;
+ document.getElementById("aboutTitle").textContent=t.about;
+ document.getElementById("aboutText").textContent=t.aboutText;
+ document.getElementById("localDescription").textContent=t.local;
+
+ document.getElementById("noResultsTitle").textContent=t.noResults;
+ document.getElementById("noResultsDescription").textContent=t.tryAgain;
+
+ const keys=["writer","marketing","business-plan","invoice","translator","assistant"];
+
+ const names=[
+  t.writer,t.marketing,t.plan,t.invoice,t.translator,t.assistant
+ ];
+
+ const descriptions=[
+  t.writerDesc,t.marketingDesc,t.planDesc,
+  t.invoiceDesc,t.translatorDesc,t.assistantDesc
+ ];
+
+ document.querySelectorAll(".tool").forEach((card,index)=>{
+
+  card.querySelector("h3").textContent=names[index];
+  card.querySelector("p").textContent=descriptions[index];
+
+  card.querySelector("a").textContent=
+   t.open+" "+names[index]+" →";
+
+ });
+
+ logoutBtn.textContent=t.logout;
+
+ themeBtn.textContent=
+  document.body.classList.contains("dark")?t.light:t.dark;
+
+ languageBtn.textContent=
+  language==="fr"?"🇬🇧 English":"🇫🇷 Français";
+
+ updateDashboard();
+
+}
 
 async function checkUser(){
 
@@ -411,134 +698,31 @@ async function checkUser(){
 
   activityKey="smartbiz-activities-"+email;
 
-  userEmail.textContent="Connected account: "+email;
-  document.getElementById("profileEmail").textContent="Email: "+email;
+  userEmail.textContent=translations[currentLanguage].email+email;
 
-  const username=email.split("@")[0];
-  welcomeTitle.textContent="Welcome, "+username+"!";
+  document.getElementById("profileEmail").textContent=
+   translations[currentLanguage].profile+email;
 
   loading.style.display="none";
   app.style.display="block";
 
-  updateDashboard();
+  changeLanguage(currentLanguage);
 
  }catch(error){
 
   console.error("Dashboard error:",error);
 
   loading.innerHTML=`
-  <h2>Connection error</h2>
-  <p>Unable to load your dashboard.</p>
-  <p>Please refresh the page.</p>
-  <a href="login.html">Return to Login</a>`;
+  <h2>SmartBiz AI</h2>
+  <p>Impossible de charger le tableau de bord.</p>
+  <p>Vérifiez votre connexion et actualisez la page.</p>
+  <a href="login.html">Retour à la connexion</a>`;
 
  }
 
 }
 
-function getActivities(){
-
- try{
-  return JSON.parse(localStorage.getItem(activityKey)||"[]");
- }catch(error){
-  return [];
- }
-
-}
-
-function saveActivity(key,title,icon){
-
- const activities=getActivities();
-
- activities.unshift({
-  key:key,
-  title:title,
-  icon:icon,
-  date:new Date().toISOString()
- });
-
- localStorage.setItem(activityKey,JSON.stringify(activities.slice(0,50)));
-
-}
-
-function updateDashboard(){
-
- const activities=getActivities();
-
- document.getElementById("totalUses").textContent=activities.length;
-
- const uniqueTools=new Set(activities.map(item=>item.key));
-
- document.getElementById("usedTools").textContent=uniqueTools.size;
-
- const activityList=document.getElementById("activityList");
-
- if(activities.length===0){
-
-  activityList.innerHTML='<p class="empty">No activity recorded yet. Open a tool to start building your history.</p>';
-
- }else{
-
-  activityList.innerHTML=activities.slice(0,5).map(item=>{
-
-   const date=new Date(item.date);
-
-   return `
-   <div class="activity-item">
-    <span>${item.icon} ${item.title}</span>
-    <small>${date.toLocaleDateString()} ${date.toLocaleTimeString([],{
-     hour:"2-digit",
-     minute:"2-digit"
-    })}</small>
-   </div>`;
-
-  }).join("");
-
- }
-
- const counts={};
-
- activities.forEach(item=>{
-  counts[item.key]=(counts[item.key]||0)+1;
- });
-
- const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
-
- const favoriteList=document.getElementById("favoriteList");
-
- if(sorted.length===0){
-
-  favoriteList.innerHTML='<p class="empty">No usage statistics available yet.</p>';
-
- }else{
-
-  const toolNames={
-   writer:{name:"AI Writer",icon:"✍️",url:"writer.html"},
-   marketing:{name:"AI Marketing",icon:"📢",url:"marketing.html"},
-   "business-plan":{name:"AI Business Plan",icon:"📊",url:"business-plan.html"},
-   invoice:{name:"AI Invoice",icon:"🧾",url:"invoice.html"},
-   translator:{name:"AI Translator",icon:"🌍",url:"translator.html"},
-   assistant:{name:"AI Assistant",icon:"🤖",url:"assistant.html"}
-  };
-
-  favoriteList.innerHTML=sorted.slice(0,3).map(([key,count])=>{
-
-   const tool=toolNames[key];
-
-   if(!tool)return "";
-
-   return `
-   <a class="favorite-link" href="${tool.url}">
-    ${tool.icon} ${tool.name}
-    <strong style="float:right">${count}</strong>
-   </a>`;
-
-  }).join("");
-
- }
-
-}
-
+// Enregistrer les ouvertures des outils
 document.querySelectorAll(".tool a").forEach(link=>{
 
  link.addEventListener("click",()=>{
@@ -555,47 +739,35 @@ document.querySelectorAll(".tool a").forEach(link=>{
 
 });
 
-logoutBtn.addEventListener("click",async()=>{
+// Changer de langue
+languageBtn.addEventListener("click",()=>{
 
- logoutBtn.disabled=true;
- logoutBtn.textContent="Logging out...";
-
- try{
-
-  const {error}=await supabaseClient.auth.signOut();
-
-  if(error)throw error;
-
-  window.location.replace("login.html");
-
- }catch(error){
-
-  alert("Logout failed. Please try again.");
-
-  logoutBtn.disabled=false;
-  logoutBtn.textContent="Logout";
-
- }
+ changeLanguage(currentLanguage==="fr"?"en":"fr");
 
 });
 
+// Mode sombre
 themeBtn.addEventListener("click",()=>{
 
  document.body.classList.toggle("dark");
 
  const dark=document.body.classList.contains("dark");
 
- themeBtn.textContent=dark?"☀️ Light Mode":"🌙 Dark Mode";
-
  localStorage.setItem("smartbiz-theme",dark?"dark":"light");
+
+ themeBtn.textContent=
+  dark?translations[currentLanguage].light:translations[currentLanguage].dark;
 
 });
 
+// Restaurer le thème
 if(localStorage.getItem("smartbiz-theme")==="dark"){
+
  document.body.classList.add("dark");
- themeBtn.textContent="☀️ Light Mode";
+
 }
 
+// Recherche des outils
 document.getElementById("searchInput").addEventListener("input",function(){
 
  const query=this.value.toLowerCase().trim();
@@ -617,10 +789,34 @@ document.getElementById("searchInput").addEventListener("input",function(){
  });
 
  document.getElementById("noResults").style.display=
- visible===0?"block":"none";
+  visible===0?"block":"none";
 
 });
 
+// Déconnexion
+logoutBtn.addEventListener("click",async()=>{
+
+ logoutBtn.disabled=true;
+
+ try{
+
+  const {error}=await supabaseClient.auth.signOut();
+
+  if(error)throw error;
+
+  window.location.replace("login.html");
+
+ }catch(error){
+
+  alert("Impossible de se déconnecter. Réessayez.");
+
+  logoutBtn.disabled=false;
+
+ }
+
+});
+
+// Démarrer
 checkUser();
 
 </script></body>
