@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBiz AI - Profit Calculator</title><style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fc;
+ color:#172033;
+}
+header{
+ background:linear-gradient(120deg,#101d3a,#1769e0);
+ color:white;
+ padding:20px;
+}
+.header-content{
+ max-width:950px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+header a,button{
+ border:0;
+ border-radius:8px;
+ padding:11px 15px;
+ cursor:pointer;
+ font-weight:bold;
+ text-decoration:none;
+}
+header a,.language-btn{
+ background:#ffffff25;
+ color:white;
+}
+.container{
+ max-width:950px;
+ margin:30px auto;
+ padding:0 16px;
+}
+.card{
+ background:white;
+ padding:23px;
+ border-radius:14px;
+ margin-bottom:20px;
+ box-shadow:0 4px 15px #00000008;
+}
+h2{color:#1769e0}
+label{
+ display:block;
+ font-weight:bold;
+ margin:15px 0 7px;
+}
+input,select{
+ width:100%;
+ padding:13px;
+ border:1px solid #dce3ef;
+ border-radius:8px;
+ font-size:15px;
+}
+.calculate{
+ width:100%;
+ padding:14px;
+ margin-top:20px;
+ background:#1769e0;
+ color:white;
+ font-size:16px;
+}
+.results{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:13px;
+}
+.result{
+ background:#edf4ff;
+ padding:18px;
+ border-radius:10px;
+ overflow-wrap:anywhere;
+}
+.result p{margin:0;color:#64748b;font-size:13px}
+.result strong{
+ display:block;
+ margin-top:10px;
+ font-size:21px;
+ color:#1769e0;
+}
+.status{
+ font-weight:bold;
+ margin-top:15px;
+ padding:14px;
+ border-radius:8px;
+ background:#edf4ff;
+}
+.secondary{
+ width:100%;
+ padding:13px;
+ margin-top:12px;
+ background:#64748b;
+ color:white;
+}
+footer{
+ text-align:center;
+ color:#718096;
+ padding:25px;
+}
+@media print{
+ header,.no-print,footer{display:none!important}
+ body{background:white}
+ .card{box-shadow:none}
+}
+</style></head><body><header>
+<div class="header-content">
+ <div>
+  <h1>⚡ SmartBiz AI</h1>
+  <p>Profit Calculator</p>
+ </div>
+ <div>
+  <button class="language-btn" onclick="toggleLanguage()" id="languageBtn">🇬🇧 English</button>
+  <a href="dashboard.html" id="backBtn">← Tableau de bord</a>
+ </div>
+</div>
+</header><main class="container"><section class="card">
+<h2 id="title">📊 Calculateur de bénéfices</h2>
+<p id="description">Calculez vos coûts, vos ventes et vos bénéfices.</p><label id="currencyLabel" for="currency">Devise</label>
+<select id="currency">
+
+<option value="XOF">FCFA (XOF)</option>
+<option value="USD">Dollar (USD)</option>
+<option value="EUR">Euro (EUR)</option>
+<option value="GBP">Livre sterling (GBP)</option>
+<option value="NGN">Naira (NGN)</option>
+<option value="GHS">Cedi (GHS)</option>
+</select><label id="productLabel" for="product">Nom du produit ou service</label>
+<input id="product" type="text" placeholder="Exemple : Vente de produits">
+
+<label id="quantityLabel" for="quantity">Quantité vendue</label>
+<input id="quantity" type="number" min="1" step="1" value="10">
+
+<label id="purchaseLabel" for="purchase">Coût unitaire d'achat ou de production</label>
+<input id="purchase" type="number" min="0" step="0.01" placeholder="Exemple : 500">
+
+<label id="expensesLabel" for="expenses">Autres dépenses totales</label>
+<input id="expenses" type="number" min="0" step="0.01" placeholder="Transport, publicité, électricité...">
+
+<label id="sellingLabel" for="selling">Prix de vente unitaire</label>
+<input id="selling" type="number" min="0" step="0.01" placeholder="Exemple : 1000">
+
+<button class="calculate no-print" onclick="calculate()" id="calculateBtn">
+Calculer mes bénéfices
+</button>
+</section><section class="card" id="results" style="display:none">
+<h2 id="resultsTitle">📈 Résultats</h2><div class="results"><div class="result">
+<p id="revenueLabel">Chiffre d'affaires</p>
+<strong id="revenue">0</strong>
+</div><div class="result">
+<p id="costLabel">Coût total</p>
+<strong id="totalCost">0</strong>
+</div><div class="result">
+<p id="profitLabel">Bénéfice net estimé</p>
+<strong id="profit">0</strong>
+</div><div class="result">
+<p id="marginLabel">Marge bénéficiaire</p>
+<strong id="margin">0 %</strong>
+</div><div class="result">
+<p id="unitCostLabel">Coût de revient unitaire</p>
+<strong id="unitCost">0</strong>
+</div><div class="result">
+<p id="recommendedLabel">Prix conseillé (marge cible 20 %)</p>
+<strong id="recommended">0</strong>
+</div></div><div class="status" id="status"></div><button class="calculate no-print" onclick="window.print()" id="printBtn">
+🖨️ Imprimer / Enregistrer en PDF
+</button><button class="secondary no-print" onclick="resetCalculator()" id="resetBtn">
+Nouveau calcul
+</button>
+</section></main><footer>
+<p>SmartBiz AI</p>
+<p>Your Business, Smarter with AI.</p>
+</footer><script>
+let language=localStorage.getItem("smartbiz-language")||"fr";
+
+const translations={
+fr:{
+ language:"🇬🇧 English",
+ back:"← Tableau de bord",
+ title:"📊 Calculateur de bénéfices",
+ description:"Calculez vos coûts, vos ventes et vos bénéfices.",
+ currency:"Devise",
+ product:"Nom du produit ou service",
+ productPlaceholder:"Exemple : Vente de produits",
+ quantity:"Quantité vendue",
+ purchase:"Coût unitaire d'achat ou de production",
+ purchasePlaceholder:"Exemple : 500",
+ expenses:"Autres dépenses totales",
+ expensesPlaceholder:"Transport, publicité, électricité...",
+ selling:"Prix de vente unitaire",
+ sellingPlaceholder:"Exemple : 1000",
+ calculate:"Calculer mes bénéfices",
+ results:"📈 Résultats",
+ revenue:"Chiffre d'affaires",
+ cost:"Coût total",
+ profit:"Bénéfice net estimé",
+ margin:"Marge bénéficiaire",
+ unitCost:"Coût de revient unitaire",
+ recommended:"Prix conseillé (marge cible 20 %)",
+ print:"🖨️ Imprimer / Enregistrer en PDF",
+ reset:"Nouveau calcul",
+ error:"Veuillez vérifier les valeurs saisies. La quantité doit être positive et les autres valeurs ne doivent pas être négatives.",
+ positive:"✅ Votre activité dégage un bénéfice estimé.",
+ negative:"⚠️ Votre activité présente une perte estimée.",
+ neutral:"Votre activité est à l'équilibre."
+},
+en:{
+ language:"🇫🇷 Français",
+ back:"← Dashboard",
+ title:"📊 Profit Calculator",
+ description:"Calculate your costs, sales and profits.",
+ currency:"Currency",
+ product:"Product or service name",
+ productPlaceholder:"Example: Product sales",
+ quantity:"Quantity sold",
+ purchase:"Unit purchase or production cost",
+ purchasePlaceholder:"Example: 500",
+ expenses:"Total additional expenses",
+ expensesPlaceholder:"Transport, advertising, electricity...",
+ selling:"Unit selling price",
+ sellingPlaceholder:"Example: 1000",
+ calculate:"Calculate my profits",
+ results:"📈 Results",
+ revenue:"Revenue",
+ cost:"Total cost",
+ profit:"Estimated net profit",
+ margin:"Profit margin",
+ unitCost:"Unit cost",
+ recommended:"Suggested price (20% target margin)",
+ print:"🖨️ Print / Save as PDF",
+ reset:"New calculation",
+ error:"Please check your entries. Quantity must be positive and other values cannot be negative.",
+ positive:"✅ Your business is generating an estimated profit.",
+ negative:"⚠️ Your business has an estimated loss.",
+ neutral:"Your business is breaking even."
+}
+};
+
+function applyLanguage(){
+ const t=translations[language];
+ document.documentElement.lang=language;
+
+ const fields={
+  languageBtn:"language",
+  backBtn:"back",
+  title:"title",
+  description:"description",
+  currencyLabel:"currency",
+  productLabel:"product",
+  quantityLabel:"quantity",
+  purchaseLabel:"purchase",
+  expensesLabel:"expenses",
+  sellingLabel:"selling",
+  calculateBtn:"calculate",
+  resultsTitle:"results",
+  revenueLabel:"revenue",
+  costLabel:"cost",
+  profitLabel:"profit",
+  marginLabel:"margin",
+  unitCostLabel:"unitCost",
+  recommendedLabel:"recommended",
+  printBtn:"print",
+  resetBtn:"reset"
+ };
+
+ Object.entries(fields).forEach(([id,key])=>{
+  document.getElementById(id).textContent=t[key];
+ });
+
+ document.getElementById("product").placeholder=t.productPlaceholder;
+ document.getElementById("purchase").placeholder=t.purchasePlaceholder;
+ document.getElementById("expenses").placeholder=t.expensesPlaceholder;
+ document.getElementById("selling").placeholder=t.sellingPlaceholder;
+
+}
+
+function toggleLanguage(){
+ language=language==="fr"?"en":"fr";
+ localStorage.setItem("smartbiz-language",language);
+ applyLanguage();
+}
+
+function formatMoney(value,currency){
+ return new Intl.NumberFormat(language==="fr"?"fr-FR":"en-US",{
+  style:"currency",
+  currency:currency,
+  maximumFractionDigits:2
+ }).format(value);
+}
+
+function calculate(){
+
+ const quantity=Number(document.getElementById("quantity").value);
+ const purchase=Number(document.getElementById("purchase").value);
+ const expenses=Number(document.getElementById("expenses").value||0);
+ const selling=Number(document.getElementById("selling").value);
+ const currency=document.getElementById("currency").value;
+
+ const t=translations[language];
+
+ if(!Number.isFinite(quantity)||!Number.isFinite(purchase)||
+ !Number.isFinite(expenses)||!Number.isFinite(selling)||
+ quantity<=0||purchase<0||expenses<0||selling<0||
+ !Number.isInteger(quantity)){
+
+  alert(t.error);
+  return;
+ }
+
+ const revenue=quantity*selling;
+ const totalCost=(quantity*purchase)+expenses;
+ const profit=revenue-totalCost;
+ const margin=revenue>0?(profit/revenue)*100:0;
+ const unitCost=totalCost/quantity;
+ const recommended=unitCost/0.8;
+
+ document.getElementById("revenue").textContent=formatMoney(revenue,currency);
+ document.getElementById("totalCost").textContent=formatMoney(totalCost,currency);
+ document.getElementById("profit").textContent=formatMoney(profit,currency);
+ document.getElementById("margin").textContent=margin.toFixed(2)+" %";
+ document.getElementById("unitCost").textContent=formatMoney(unitCost,currency);
+ document.getElementById("recommended").textContent=formatMoney(recommended,currency);
+
+ const status=document.getElementById("status");
+
+ if(profit>0){
+  status.textContent=t.positive;
+  status.style.color="#15803d";
+ }else if(profit<0){
+  status.textContent=t.negative;
+  status.style.color="#dc2626";
+ }else{
+  status.textContent=t.neutral;
+  status.style.color="#64748b";
+ }
+
+ document.getElementById("results").style.display="block";
+}
+
+function resetCalculator(){
+ document.getElementById("product").value="";
+ document.getElementById("quantity").value=10;
+ document.getElementById("purchase").value="";
+ document.getElementById("expenses").value="";
+ document.getElementById("selling").value="";
+ document.getElementById("results").style.display="none";
+}
+
+applyLanguage();
+</script></body>
+</html>
