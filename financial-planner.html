@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Financial Planner | SmartBiz AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#263244}
+header{background:#142d4e;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h2{margin:0}
+header a{color:white;text-decoration:none}
+button{border:0;border-radius:7px;padding:11px 15px;background:#1769d2;color:white;cursor:pointer;font-size:14px}
+button:hover{opacity:.88}
+.container{max-width:1150px;margin:25px auto;padding:15px}
+.card,.stat{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 3px 12px #0000000d}
+h2{color:#142d4e;margin-top:0}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.field{margin-bottom:12px}
+label{display:block;font-weight:bold;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid #ccd5e0;border-radius:7px;font-size:15px;background:white;color:#263244}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.stat p{color:#667085;margin:0 0 10px}
+.stat strong{font-size:22px}
+.green{color:#16834b}
+.red{color:#d04444}
+.blue{color:#1769d2}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.secondary{background:#64748b}
+.danger{background:#d04444}
+.success{background:#16834b}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px;margin-top:15px}
+th,td{padding:12px;border-bottom:1px solid #e5e9ef;text-align:left}
+th{background:#eef3f9}
+canvas{width:100%;max-height:300px}
+.badge{padding:5px 8px;border-radius:5px;background:#e9f2ff;color:#1769d2}
+footer{text-align:center;padding:25px;color:#667085}
+.empty{text-align:center;color:#777;padding:20px}
+.small{font-size:13px;color:#667085}
+body.dark-mode{background:#111827;color:#f9fafb}
+body.dark-mode .card,body.dark-mode .stat{background:#1f2937;color:white}
+body.dark-mode h2{color:#93c5fd}
+body.dark-mode input,body.dark-mode select{background:#374151;color:white;border-color:#64748b}
+body.dark-mode th{background:#374151}
+body.dark-mode td,body.dark-mode th{border-color:#4b5563}
+body.dark-mode .small{color:#cbd5e1}
+@media print{
+ header button,header a,.no-print,.actions{display:none!important}
+ body{background:white;color:black}
+ .card,.stat{box-shadow:none;border:1px solid #ddd}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white">SMARTBIZ AI</h2>
+    <div class="no-print">
+        <a href="dashboard.html">← Dashboard</a>
+        <button onclick="toggleLanguage()">FR / EN</button>
+        <button onclick="toggleDarkMode()">🌙</button>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="card">
+    <h2 data-fr="📊 Planificateur financier" data-en="📊 Financial Planner">📊 Planificateur financier</h2>
+    <p data-fr="Gérez les finances de votre entreprise et suivez votre budget."
+       data-en="Manage your business finances and track your budget.">
+       Gérez les finances de votre entreprise et suivez votre budget.
+    </p>
+</section>
+
+<section class="card">
+    <h2 data-fr="Informations générales" data-en="General information">Informations générales</h2>
+
+    <div class="form-grid">
+        <div class="field">
+            <label data-fr="Nom de l'entreprise" data-en="Business name">Nom de l'entreprise</label>
+            <input id="businessName" placeholder="Nom de votre entreprise">
+        </div>
+
+        <div class="field">
+            <label data-fr="Période du budget" data-en="Budget period">Période du budget</label>
+            <select id="budgetPeriod">
+                <option value="monthly">Mensuel / Monthly</option>
+                <option value="quarterly">Trimestriel / Quarterly</option>
+                <option value="yearly">Annuel / Yearly</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label data-fr="Devise" data-en="Currency">Devise</label>
+            <select id="currency">
+                <option value="XOF">FCFA (XOF)</option>
+                <option value="USD">Dollar (USD)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="GBP">Livre (GBP)</option>
+                <option value="NGN">Naira (NGN)</option>
+                <option value="GHS">Cedi (GHS)</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat">
+        <p data-fr="Revenus" data-en="Income">Revenus</p>
+        <strong class="green" id="totalIncome">0</strong>
+    </div>
+    <div class="stat">
+        <p data-fr="Dépenses" data-en="Expenses">Dépenses</p>
+        <strong class="red" id="totalExpenses">0</strong>
+    </div>
+    <div class="stat">
+        <p data-fr="Solde actuel" data-en="Current balance">Solde actuel</p>
+        <strong class="blue" id="totalBalance">0</strong>
+    </div>
+    <div class="stat">
+        <p data-fr="Budget restant" data-en="Remaining budget">Budget restant</p>
+        <strong id="remainingBudget">0</strong>
+    </div>
+</section>
+
+<section class="card">
+    <h2 data-fr="🎯 Budget prévisionnel" data-en="🎯 Planned budget">🎯 Budget prévisionnel</h2>
+
+    <div class="form-grid">
+        <div class="field">
+            <label data-fr="Revenus prévus" data-en="Expected income">Revenus prévus</label>
+            <input type="number" id="plannedIncome" min="0" placeholder="0">
+        </div>
+        <div class="field">
+            <label data-fr="Dépenses prévues" data-en="Expected expenses">Dépenses prévues</label>
+            <input type="number" id="plannedExpenses" min="0" placeholder="0">
+        </div>
+    </div>
+
+    <button onclick="saveBudget()" data-fr="Enregistrer le budget" data-en="Save budget">Enregistrer le budget</button>
+    <p id="budgetMessage" class="small"></p>
+</section>
+
+<section class="card">
+    <h2 data-fr="➕ Ajouter une opération" data-en="➕ Add a transaction">➕ Ajouter une opération</h2>
+
+    <div class="form-grid">
+        <div class="field">
+            <label data-fr="Type d'opération" data-en="Transaction type">Type d'opération</label>
+            <select id="transactionType">
+                <option value="income">Revenu / Income</option>
+                <option value="expense">Dépense / Expense</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label data-fr="Description" data-en="Description">Description</label>
+            <input id="description" placeholder="Ex : Vente de produits">
+        </div>
+
+        <div class="field">
+            <label data-fr="Catégorie" data-en="Category">Catégorie</label>
+            <select id="category">
+                <option value="Sales">Ventes / Sales</option>
+                <option value="Services">Services</option>
+                <option value="Salary">Salaires / Salaries</option>
+                <option value="Transport">Transport</option>
+                <option value="Supplies">Fournitures / Supplies</option>
+                <option value="Rent">Loyer / Rent</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Utilities">Factures / Utilities</option>
+                <option value="Other">Autre / Other</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label data-fr="Montant" data-en="Amount">Montant</label>
+            <input type="number" id="amount" min="0.01" step="any" placeholder="0">
+        </div>
+
+        <div class="field">
+            <label data-fr="Date" data-en="Date">Date</label>
+            <input type="date" id="transactionDate">
+        </div>
+    </div>
+
+    <button onclick="addTransaction()" id="saveButton" data-fr="Ajouter l'opération" data-en="Add transaction">Ajouter l'opération</button>
+    <button onclick="cancelEdit()" class="secondary" id="cancelButton" style="display:none" data-fr="Annuler" data-en="Cancel">Annuler</button>
+</section>
+
+<section class="card">
+    <h2 data-fr="📋 Historique financier" data-en="📋 Financial history">📋 Historique financier</h2>
+
+    <div class="form-grid no-print">
+        <div class="field">
+            <label data-fr="Filtrer par type" data-en="Filter by type">Filtrer par type</label>
+            <select id="filterType" onchange="displayTransactions()">
+                <option value="all">Tout / All</option>
+                <option value="income">Revenus / Income</option>
+                <option value="expense">Dépenses / Expenses</option>
+            </select>
+        </div>
+        <div class="field">
+            <label data-fr="Rechercher" data-en="Search">Rechercher</label>
+            <input id="searchTransaction" oninput="displayTransactions()" placeholder="Description...">
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th data-fr="Date" data-en="Date">Date</th>
+                    <th data-fr="Description" data-en="Description">Description</th>
+                    <th data-fr="Catégorie" data-en="Category">Catégorie</th>
+                    <th data-fr="Type" data-en="Type">Type</th>
+                    <th data-fr="Montant" data-en="Amount">Montant</th>
+                    <th class="no-print" data-fr="Actions" data-en="Actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="transactionTable"></tbody>
+        </table>
+    </div>
+
+    <div class="actions no-print">
+        <button onclick="exportCSV()" class="success" data-fr="Exporter CSV" data-en="Export CSV">Exporter CSV</button>
+        <button onclick="window.print()" data-fr="Exporter PDF" data-en="Export PDF">Exporter PDF</button>
+        <button onclick="clearTransactions()" class="danger" data-fr="Effacer l'historique" data-en="Clear history">Effacer l'historique</button>
+    </div>
+</section>
+
+<section class="card">
+    <h2 data-fr="📈 Analyse financière" data-en="📈 Financial analysis">📈 Analyse financière</h2>
+    <canvas id="financeChart" height="120"></canvas>
+    <p id="analysisMessage"></p>
+</section>
+
+<section class="card">
+    <h2 data-fr="📌 Conseils de gestion" data-en="📌 Management tips">📌 Conseils de gestion</h2>
+    <ul id="tips">
+        <li data-fr="Enregistrez régulièrement toutes vos opérations."
+            data-en="Record all your transactions regularly.">
+            Enregistrez régulièrement toutes vos opérations.
+        </li>
+        <li data-fr="Comparez vos dépenses avec votre budget prévisionnel."
+            data-en="Compare your expenses with your planned budget.">
+            Comparez vos dépenses avec votre budget prévisionnel.
+        </li>
+        <li data-fr="Gardez une réserve pour les imprévus."
+            data-en="Keep a reserve for unexpected expenses.">
+            Gardez une réserve pour les imprévus.
+        </li>
+    </ul>
+</section>
+
+</main>
+
+<footer>SMARTBIZ AI — Your Business, Smarter with AI.</footer>
+
+<script>
+const STORAGE_KEY = "smartbiz-financial-planner-v1";
+let transactions = [];
+let editingId = null;
+let language = localStorage.getItem("smartbiz-language") || "fr";
+let budget = {income:0, expenses:0};
+
+const $ = id => document.getElementById(id);
+
+function loadData(){
+    try{
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        transactions = Array.isArray(data.transactions) ? data.transactions : [];
+        budget = data.budget || {income:0, expenses:0};
+        $("businessName").value = data.businessName || "";
+        $("budgetPeriod").value = data.period || "monthly";
+        $("currency").value = data.currency || "XOF";
+        $("plannedIncome").value = budget.income || "";
+        $("plannedExpenses").value = budget.expenses || "";
+    }catch(e){
+        transactions = [];
+        budget = {income:0, expenses:0};
+    }
+}
+
+function saveData(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        transactions,
+        budget,
+        businessName:$("businessName").value,
+        period:$("budgetPeriod").value,
+        currency:$("currency").value
+    }));
+}
+
+function money(value){
+    const currency = $("currency").value;
+    return new Intl.NumberFormat(language==="fr"?"fr-FR":"en-US",{
+        style:"currency",
+        currency,
+        maximumFractionDigits:currency==="XOF"?0:2
+    }).format(value);
+}
+
+function addTransaction(){
+    const description = $("description").value.trim();
+    const amount = Number($("amount").value);
+    const date = $("transactionDate").value;
+
+    if(!description || !date || !Number.isFinite(amount) || amount<=0){
+        alert(language==="fr"?
+            "Veuillez remplir correctement tous les champs.":
+            "Please complete all fields correctly.");
+        return;
+    }
+
+    const item = {
+        id: editingId || Date.now().toString(),
+        type:$("transactionType").value,
+        description,
+        category:$("category").value,
+        amount,
+        date
+    };
+
+    if(editingId){
+        transactions = transactions.map(t=>t.id===editingId?item:t);
+    }else{
+        transactions.push(item);
+    }
+
+    saveData();
+    resetForm();
+    refresh();
+}
+
+function editTransaction(id){
+    const item = transactions.find(t=>t.id===id);
+    if(!item)return;
+
+    editingId=id;
+    $("transactionType").value=item.type;
+    $("description").value=item.description;
+    $("category").value=item.category;
+    $("amount").value=item.amount;
+    $("transactionDate").value=item.date;
+    $("saveButton").textContent=language==="fr"?"Enregistrer les modifications":"Save changes";
+    $("cancelButton").style.display="inline-block";
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function cancelEdit(){
+    resetForm();
+}
+
+function resetForm(){
+    editingId=null;
+    $("description").value="";
+    $("amount").value="";
+    $("transactionDate").value=new Date().toISOString().slice(0,10);
+    $("saveButton").textContent=language==="fr"?"Ajouter l'opération":"Add transaction";
+    $("cancelButton").style.display="none";
+}
+
+function deleteTransaction(id){
+    if(!confirm(language==="fr"?"Supprimer cette opération ?":"Delete this transaction?"))return;
+    transactions=transactions.filter(t=>t.id!==id);
+    saveData();
+    refresh();
+}
+
+function clearTransactions(){
+    if(!confirm(language==="fr"?
+        "Voulez-vous vraiment supprimer tout l'historique ?":
+        "Are you sure you want to delete all history?"))return;
+
+    transactions=[];
+    saveData();
+    refresh();
+}
+
+function saveBudget(){
+    budget={
+        income:Math.max(0,Number($("plannedIncome").value)||0),
+        expenses:Math.max(0,Number($("plannedExpenses").value)||0)
+    };
+    saveData();
+    refresh();
+    $("budgetMessage").textContent=language==="fr"?
+        "Budget enregistré avec succès.":
+        "Budget saved successfully.";
+}
+
+function displayTransactions(){
+    const tbody=$("transactionTable");
+    const filter=$("filterType").value;
+    const search=$("searchTransaction").value.toLowerCase();
+
+    const list=transactions
+        .filter(t=>(filter==="all"||t.type===filter))
+        .filter(t=>(t.description+" "+t.category).toLowerCase().includes(search))
+        .sort((a,b)=>b.date.localeCompare(a.date));
+
+    if(!list.length){
+        tbody.innerHTML=`<tr><td colspan="6" class="empty">${
+            language==="fr"?"Aucune opération enregistrée.":"No transactions recorded."
+        }</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML=list.map(t=>`
+        <tr>
+            <td>${escapeHTML(t.date)}</td>
+            <td>${escapeHTML(t.description)}</td>
+            <td>${escapeHTML(t.category)}</td>
+            <td><span class="badge">${t.type==="income"?
+                (language==="fr"?"Revenu":"Income"):
+                (language==="fr"?"Dépense":"Expense")}</span></td>
+            <td class="${t.type==="income"?"green":"red"}">${t.type==="income"?"+":"-"}${money(t.amount)}</td>
+            <td class="no-print">
+                <button onclick="editTransaction('${t.id}')">✏️</button>
+                <button class="danger" onclick="deleteTransaction('${t.id}')">🗑️</button>
+            </td>
+        </tr>
+    `).join("");
+}
+
+function escapeHTML(value){
+    return String(value).replace(/[&<>"']/g,c=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+}
+
+function updateDashboard(){
+    const income=transactions.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0);
+    const expenses=transactions.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);
+    const balance=income-expenses;
+    const remaining=budget.expenses-expenses;
+
+    $("totalIncome").textContent=money(income);
+    $("totalExpenses").textContent=money(expenses);
+    $("totalBalance").textContent=money(balance);
+    $("remainingBudget").textContent=money(remaining);
+
+    $("totalBalance").className=balance>=0?"green":"red";
+    $("remainingBudget").className=remaining>=0?"green":"red";
+
+    if(balance>=0){
+        $("analysisMessage").textContent=language==="fr"?
+            "Votre solde actuel est positif. Continuez à suivre vos dépenses.":
+            "Your current balance is positive. Keep tracking your expenses.";
+    }else{
+        $("analysisMessage").textContent=language==="fr"?
+            "Attention : vos dépenses dépassent vos revenus.":
+            "Warning: your expenses exceed your income.";
+    }
+
+    if(budget.expenses>0 && expenses>budget.expenses){
+        $("analysisMessage").textContent += language==="fr"?
+            " Vous avez dépassé votre budget de dépenses.":
+            " You have exceeded your expense budget.";
+    }
+}
+
+function drawChart(){
+    const canvas=$("financeChart");
+    const ctx=canvas.getContext("2d");
+    const width=canvas.clientWidth||600;
+    const height=240;
+    const ratio=window.devicePixelRatio||1;
+
+    canvas.width=width*ratio;
+    canvas.height=height*ratio;
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    ctx.clearRect(0,0,width,height);
+
+    const income=transactions.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0);
+    const expenses=transactions.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);
+    const values=[income,expenses,Math.abs(income-expenses)];
+    const labels=language==="fr"?["Revenus","Dépenses","Solde absolu"]:["Income","Expenses","Absolute balance"];
+    const max=Math.max(...values,1);
+    const barWidth=Math.min(75,width/6);
+    const positions=[width*.2,width*.5,width*.8];
+
+    ctx.font="12px Arial";
+    ctx.textAlign="center";
+
+    values.forEach((value,i)=>{
+        const barHeight=value/max*145;
+        ctx.fillStyle=i===1?"#d04444":i===2?"#1769d2":"#16834b";
+        ctx.fillRect(positions[i]-barWidth/2,175-barHeight,barWidth,barHeight);
+        ctx.fillStyle=document.body.classList.contains("dark-mode")?"#fff":"#263244";
+        ctx.fillText(labels[i],positions[i],198);
+        ctx.fillText(new Intl.NumberFormat().format(value),positions[i],Math.max(15,165-barHeight));
+    });
+}
+
+function refresh(){
+    displayTransactions();
+    updateDashboard();
+    drawChart();
+}
+
+function exportCSV(){
+    const rows=[
+        ["Date","Description","Category","Type","Amount","Currency"],
+        ...transactions.map(t=>[t.date,t.description,t.category,t.type,t.amount,$("currency").value])
+    ];
+
+    const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\n");
+    const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;
+    a.download="smartbiz-financial-report.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+function toggleDarkMode(){
+    document.body.classList.toggle("dark-mode");
+    localStorage.setItem("smartbiz-dark",
+        document.body.classList.contains("dark-mode")?"on":"off");
+    drawChart();
+}
+
+function toggleLanguage(){
+    language=language==="fr"?"en":"fr";
+    localStorage.setItem("smartbiz-language",language);
+
+    document.querySelectorAll("[data-fr][data-en]").forEach(el=>{
+        el.textContent=el.getAttribute("data-"+language);
+    });
+
+    $("saveButton").textContent=editingId?
+        (language==="fr"?"Enregistrer les modifications":"Save changes"):
+        (language==="fr"?"Ajouter l'opération":"Add transaction");
+
+    refresh();
+}
+
+$("currency").addEventListener("change",()=>{
+    saveData();
+    refresh();
+});
+
+$("businessName").addEventListener("change",saveData);
+$("budgetPeriod").addEventListener("change",saveData);
+
+window.addEventListener("resize",drawChart);
+
+loadData();
+
+if(localStorage.getItem("smartbiz-dark")==="on"){
+    document.body.classList.add("dark-mode");
+}
+
+$("transactionDate").value=new Date().toISOString().slice(0,10);
+refresh();
+</script>
+
+</body>
+</html>
