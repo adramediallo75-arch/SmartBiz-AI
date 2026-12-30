@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Business Budget - SmartBiz AI</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+--bg:#f4f6fb;--card:#fff;--text:#172033;
+--muted:#687386;--primary:#3157d5;--border:#e3e7ef;
+}
+body.dark {
+--bg:#111827;--card:#1f2937;--text:#f9fafb;
+--muted:#c0c7d2;--border:#374151;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:var(--card);padding:16px 5%;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:22px;font-weight:bold;color:var(--primary)}
+button,a{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font-weight:bold;text-decoration:none}
+button.primary,.primary{background:var(--primary);color:white}
+.secondary{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.container{max-width:1150px;width:92%;margin:25px auto}
+h1{margin-bottom:5px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin:20px 0}
+.card,.panel{background:var(--card);padding:20px;border:1px solid var(--border);border-radius:12px;margin-bottom:16px}
+.stat strong{display:block;font-size:25px;margin-top:10px;color:var(--primary)}
+label{display:block;font-weight:bold;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--border)}
+.table-wrap{overflow-x:auto}
+.income{color:#159447;font-weight:bold}
+.expense{color:#d04444;font-weight:bold}
+.delete{background:#fee2e2;color:#991b1b}
+canvas{max-height:320px}
+footer{text-align:center;padding:25px;color:var(--muted)}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">SMARTBIZ AI</div>
+<div class="actions">
+<a class="secondary" href="dashboard.html" id="homeLink">🏠 Tableau de bord</a>
+<button class="secondary" onclick="changeLanguage()">FR / EN</button>
+<button class="secondary" onclick="toggleDark()">🌙</button>
+</div>
+</header>
+
+<main class="container">
+
+<h1 data-fr="AI Business Budget" data-en="AI Business Budget">AI Business Budget</h1>
+<p class="muted" data-fr="Gérez les finances et le budget de votre entreprise."
+data-en="Manage your business finances and budget.">
+Gérez les finances et le budget de votre entreprise.
+</p>
+
+<section class="panel">
+<h2 data-fr="Informations de l'entreprise" data-en="Business information">Informations de l'entreprise</h2>
+<div class="form-grid">
+<div>
+<label data-fr="Nom de l'entreprise" data-en="Business name">Nom de l'entreprise</label>
+<input id="businessName" placeholder="Nom de votre entreprise">
+</div>
+<div>
+<label data-fr="Période du budget" data-en="Budget period">Période du budget</label>
+<select id="period">
+<option value="monthly">Mensuel / Monthly</option>
+<option value="quarterly">Trimestriel / Quarterly</option>
+<option value="yearly">Annuel / Yearly</option>
+</select>
+</div>
+<div>
+<label data-fr="Devise" data-en="Currency">Devise</label>
+<select id="currency">
+<option value="XOF">FCFA (XOF)</option>
+<option value="EUR">Euro (EUR)</option>
+<option value="USD">Dollar (USD)</option>
+<option value="GBP">Livre (GBP)</option>
+<option value="NGN">Naira (NGN)</option>
+<option value="GHS">Cedi (GHS)</option>
+</select>
+</div>
+</div>
+<button class="primary" onclick="saveSettings()" data-fr="Enregistrer les paramètres" data-en="Save settings">Enregistrer les paramètres</button>
+</section>
+
+<section class="grid">
+<div class="card stat">
+<span data-fr="Budget prévu" data-en="Planned budget">Budget prévu</span>
+<strong id="plannedDisplay">0</strong>
+</div>
+<div class="card stat">
+<span data-fr="Revenus" data-en="Income">Revenus</span>
+<strong id="incomeDisplay">0</strong>
+</div>
+<div class="card stat">
+<span data-fr="Dépenses" data-en="Expenses">Dépenses</span>
+<strong id="expenseDisplay">0</strong>
+</div>
+<div class="card stat">
+<span data-fr="Solde disponible" data-en="Available balance">Solde disponible</span>
+<strong id="balanceDisplay">0</strong>
+</div>
+</section>
+
+<section class="panel">
+<h2 data-fr="Définir mon budget" data-en="Set my budget">Définir mon budget</h2>
+<label data-fr="Budget total prévu" data-en="Total planned budget">Budget total prévu</label>
+<input type="number" id="plannedBudget" min="0" placeholder="Exemple : 500000">
+<button class="primary" onclick="saveBudget()" data-fr="Enregistrer le budget" data-en="Save budget">Enregistrer le budget</button>
+<p class="muted" id="budgetMessage"></p>
+</section>
+
+<section class="panel">
+<h2 data-fr="Ajouter une opération" data-en="Add a transaction">Ajouter une opération</h2>
+<div class="form-grid">
+<div>
+<label data-fr="Type" data-en="Type">Type</label>
+<select id="type">
+<option value="income">Revenu / Income</option>
+<option value="expense">Dépense / Expense</option>
+</select>
+</div>
+<div>
+<label data-fr="Description" data-en="Description">Description</label>
+<input id="description" placeholder="Exemple : Vente de produits">
+</div>
+<div>
+<label data-fr="Catégorie" data-en="Category">Catégorie</label>
+<select id="category">
+<option value="Ventes">Ventes / Sales</option>
+<option value="Services">Services</option>
+<option value="Salaires">Salaires / Salaries</option>
+<option value="Loyer">Loyer / Rent</option>
+<option value="Transport">Transport</option>
+<option value="Matériel">Matériel / Equipment</option>
+<option value="Marketing">Marketing</option>
+<option value="Alimentation">Alimentation / Supplies</option>
+<option value="Autre">Autre / Other</option>
+</select>
+</div>
+<div>
+<label data-fr="Montant" data-en="Amount">Montant</label>
+<input type="number" id="amount" min="0.01" step="0.01" placeholder="Montant">
+</div>
+<div>
+<label data-fr="Date" data-en="Date">Date</label>
+<input type="date" id="date">
+</div>
+</div>
+<div class="actions">
+<button class="primary" onclick="addTransaction()" data-fr="Ajouter" data-en="Add">Ajouter</button>
+<button class="secondary" onclick="resetForm()" data-fr="Effacer" data-en="Clear">Effacer</button>
+</div>
+<p id="message" class="muted"></p>
+</section>
+
+<section class="panel">
+<h2 data-fr="Historique des opérations" data-en="Transaction history">Historique des opérations</h2>
+<div class="form-grid">
+<div>
+<label data-fr="Filtrer par type" data-en="Filter by type">Filtrer par type</label>
+<select id="filterType" onchange="render()">
+<option value="all">Tout / All</option>
+<option value="income">Revenus / Income</option>
+<option value="expense">Dépenses / Expenses</option>
+</select>
+</div>
+<div>
+<label data-fr="Rechercher" data-en="Search">Rechercher</label>
+<input id="search" oninput="render()" placeholder="Rechercher...">
+</div>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th data-fr="Date" data-en="Date">Date</th>
+<th data-fr="Description" data-en="Description">Description</th>
+<th data-fr="Catégorie" data-en="Category">Catégorie</th>
+<th data-fr="Type" data-en="Type">Type</th>
+<th data-fr="Montant" data-en="Amount">Montant</th>
+<th data-fr="Action" data-en="Action">Action</th>
+</tr>
+</thead>
+<tbody id="transactions"></tbody>
+</table>
+</div>
+<div class="actions">
+<button class="secondary" onclick="exportCSV()">Exporter CSV</button>
+<button class="secondary" onclick="window.print()" data-fr="Imprimer / PDF" data-en="Print / PDF">Imprimer / PDF</button>
+<button class="delete" onclick="clearHistory()" data-fr="Effacer l'historique" data-en="Clear history">Effacer l'historique</button>
+</div>
+</section>
+
+<section class="panel">
+<h2 data-fr="Analyse du budget" data-en="Budget analysis">Analyse du budget</h2>
+<canvas id="budgetChart"></canvas>
+</section>
+
+<section class="panel">
+<h2 data-fr="Conseils de gestion" data-en="Management tips">Conseils de gestion</h2>
+<ul>
+<li data-fr="Enregistrez régulièrement toutes vos opérations." data-en="Record all your transactions regularly.">Enregistrez régulièrement toutes vos opérations.</li>
+<li data-fr="Comparez vos dépenses au budget prévu." data-en="Compare your expenses with your planned budget.">Comparez vos dépenses au budget prévu.</li>
+<li data-fr="Séparez les dépenses personnelles et professionnelles." data-en="Separate personal and business expenses.">Séparez les dépenses personnelles et professionnelles.</li>
+<li data-fr="Gardez une réserve pour les imprévus." data-en="Keep a reserve for unexpected expenses.">Gardez une réserve pour les imprévus.</li>
+</ul>
+</section>
+
+</main>
+
+<footer>© 2026 SmartBiz AI — Your Business, Smarter with AI.</footer>
+
+<script>
+const STORAGE_KEY="smartbiz-business-budget-v1";
+let language=localStorage.getItem("smartbiz-language")||"fr";
+let data={name:"",period:"monthly",currency:"XOF",budget:0,transactions:[]};
+let chart=null;
+let editingId=null;
+
+function load(){
+try{
+const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+if(saved)data={...data,...saved};
+}catch(e){}
+document.getElementById("businessName").value=data.name;
+document.getElementById("period").value=data.period;
+document.getElementById("currency").value=data.currency;
+document.getElementById("plannedBudget").value=data.budget||"";
+document.getElementById("date").value=new Date().toISOString().slice(0,10);
+render();
+applyLanguage();
+}
+
+function save(){
+localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+}
+
+function format(value){
+try{
+return new Intl.NumberFormat(language==="fr"?"fr-FR":"en-US",{
+style:"currency",currency:data.currency,
+maximumFractionDigits:2
+}).format(value);
+}catch(e){return value+" "+data.currency;}
+}
+
+function saveSettings(){
+data.name=document.getElementById("businessName").value.trim();
+data.period=document.getElementById("period").value;
+data.currency=document.getElementById("currency").value;
+save();render();
+alert(language==="fr"?"Paramètres enregistrés.":"Settings saved.");
+}
+
+function saveBudget(){
+const value=Number(document.getElementById("plannedBudget").value);
+if(!Number.isFinite(value)||value<0){
+alert(language==="fr"?"Saisissez un budget valide.":"Enter a valid budget.");
+return;
+}
+data.budget=value;
+save();render();
+document.getElementById("budgetMessage").textContent=
+language==="fr"?"Budget enregistré.":"Budget saved.";
+}
+
+function addTransaction(){
+const description=document.getElementById("description").value.trim();
+const amount=Number(document.getElementById("amount").value);
+const date=document.getElementById("date").value;
+if(!description||!date||!Number.isFinite(amount)||amount<=0){
+document.getElementById("message").textContent=
+language==="fr"?"Remplissez correctement tous les champs.":"Please complete all fields correctly.";
+return;
+}
+const transaction={
+id:editingId||Date.now(),
+type:document.getElementById("type").value,
+description,
+category:document.getElementById("category").value,
+amount,date
+};
+if(editingId){
+data.transactions=data.transactions.map(t=>t.id===editingId?transaction:t);
+editingId=null;
+}else{
+data.transactions.push(transaction);
+}
+save();resetForm();render();
+document.getElementById("message").textContent=
+language==="fr"?"Opération enregistrée.":"Transaction saved.";
+}
+
+function resetForm(){
+editingId=null;
+document.getElementById("description").value="";
+document.getElementById("amount").value="";
+document.getElementById("date").value=new Date().toISOString().slice(0,10);
+document.getElementById("type").value="income";
+document.getElementById("category").value="Ventes";
+}
+
+function editTransaction(id){
+const t=data.transactions.find(x=>x.id===id);
+if(!t)return;
+editingId=id;
+document.getElementById("type").value=t.type;
+document.getElementById("description").value=t.description;
+document.getElementById("category").value=t.category;
+document.getElementById("amount").value=t.amount;
+document.getElementById("date").value=t.date;
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteTransaction(id){
+if(!confirm(language==="fr"?"Supprimer cette opération ?":"Delete this transaction?"))return;
+data.transactions=data.transactions.filter(t=>t.id!==id);
+save();render();
+}
+
+function clearHistory(){
+if(!confirm(language==="fr"?"Effacer tout l'historique ?":"Clear all history?"))return;
+data.transactions=[];
+save();render();
+}
+
+function render(){
+const income=data.transactions.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0);
+const expense=data.transactions.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);
+const balance=income-expense;
+
+document.getElementById("plannedDisplay").textContent=format(data.budget);
+document.getElementById("incomeDisplay").textContent=format(income);
+document.getElementById("expenseDisplay").textContent=format(expense);
+document.getElementById("balanceDisplay").textContent=format(balance);
+document.getElementById("plannedBudget").value=data.budget||"";
+
+const filter=document.getElementById("filterType").value;
+const search=document.getElementById("search").value.toLowerCase();
+
+const list=data.transactions.filter(t=>
+(filter==="all"||t.type===filter)&&
+(t.description+" "+t.category).toLowerCase().includes(search)
+).sort((a,b)=>b.date.localeCompare(a.date));
+
+const tbody=document.getElementById("transactions");
+tbody.innerHTML="";
+list.forEach(t=>{
+const tr=document.createElement("tr");
+const values=[t.date,t.description,t.category,
+t.type==="income"?(language==="fr"?"Revenu":"Income"):(language==="fr"?"Dépense":"Expense"),
+(t.type==="income"?"+":"-")+format(t.amount)];
+values.forEach((value,i)=>{
+const td=document.createElement("td");
+td.textContent=value;
+if(i===4)td.className=t.type;
+tr.appendChild(td);
+});
+const actions=document.createElement("td");
+const edit=document.createElement("button");
+edit.textContent=language==="fr"?"Modifier":"Edit";
+edit.className="secondary";
+edit.onclick=()=>editTransaction(t.id);
+const del=document.createElement("button");
+del.textContent=language==="fr"?"Supprimer":"Delete";
+del.className="delete";
+del.onclick=()=>deleteTransaction(t.id);
+actions.append(edit,del);
+tr.appendChild(actions);
+tbody.appendChild(tr);
+});
+
+if(list.length===0){
+const tr=document.createElement("tr");
+const td=document.createElement("td");
+td.colSpan=6;
+td.textContent=language==="fr"?"Aucune opération enregistrée.":"No transactions recorded.";
+tr.appendChild(td);tbody.appendChild(tr);
+}
+updateChart(income,expense);
+}
+
+function updateChart(income,expense){
+const ctx=document.getElementById("budgetChart");
+if(chart)chart.destroy();
+chart=new Chart(ctx,{
+type:"doughnut",
+data:{
+labels:language==="fr"?["Revenus","Dépenses","Budget restant"]:["Income","Expenses","Remaining budget"],
+datasets:[{data:[income,expense,Math.max(0,data.budget-expense)],borderWidth:1}]
+},
+options:{responsive:true,plugins:{legend:{position:"bottom"}}}
+});
+}
+
+function exportCSV(){
+const rows=[["Date","Description","Categorie","Type","Montant","Devise"]];
+data.transactions.forEach(t=>rows.push([t.date,t.description,t.category,t.type,t.amount,data.currency]));
+const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\n");
+const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download="smartbiz-budget.csv";a.click();
+URL.revokeObjectURL(url);
+}
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+localStorage.setItem("smartbiz-dark",document.body.classList.contains("dark")?"yes":"no");
+}
+
+function changeLanguage(){
+language=language==="fr"?"en":"fr";
+localStorage.setItem("smartbiz-language",language);
+applyLanguage();render();
+}
+
+function applyLanguage(){
+document.documentElement.lang=language;
+document.querySelectorAll("[data-fr][data-en]").forEach(el=>{
+el.textContent=el.dataset[language];
+});
+}
+
+if(localStorage.getItem("smartbiz-dark")==="yes")document.body.classList.add("dark");
+load();
+</script>
+
+</body>
+</html>
