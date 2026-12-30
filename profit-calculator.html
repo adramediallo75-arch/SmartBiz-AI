@@ -610,7 +610,46 @@ data-en="📄 Export PDF">
 
 
 <!-- PIED DE PAGE -->
+<!-- COMPARAISON DE PRODUITS -->
+<section class="card" id="productComparison">
 
+    <h2>📊 Comparaison de produits</h2>
+
+    <p>Comparez la rentabilité de plusieurs produits.</p>
+
+    <div id="comparisonInputs">
+
+        <div class="comparison-item">
+            <h3>Produit 1</h3>
+            <input type="text" placeholder="Nom du produit">
+            <input type="number" placeholder="Quantité vendue" min="0">
+            <input type="number" placeholder="Prix de vente unitaire" min="0">
+            <input type="number" placeholder="Coût unitaire" min="0">
+            <input type="number" placeholder="Autres dépenses" min="0">
+        </div>
+
+        <div class="comparison-item">
+            <h3>Produit 2</h3>
+            <input type="text" placeholder="Nom du produit">
+            <input type="number" placeholder="Quantité vendue" min="0">
+            <input type="number" placeholder="Prix de vente unitaire" min="0">
+            <input type="number" placeholder="Coût unitaire" min="0">
+            <input type="number" placeholder="Autres dépenses" min="0">
+        </div>
+
+    </div>
+
+    <button type="button" onclick="addComparisonProduct()">
+        + Ajouter un produit
+    </button>
+
+    <button type="button" onclick="compareProducts()">
+        Comparer les produits
+    </button>
+
+    <div id="comparisonResults"></div>
+
+</section>
 </main>
 
 <footer>
