@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Advertisement Creator | SmartBiz AI</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#172033;--muted:#687386;--border:#e2e6ef;--primary:#6257e8;--input:#fff}
+body.dark{--bg:#111827;--card:#1f2937;--text:#f9fafb;--muted:#aab4c5;--border:#374151;--input:#111827}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--border);padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:bold;font-size:21px;color:var(--primary)}
+a{color:var(--primary);text-decoration:none}
+main{max-width:1050px;margin:28px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:20px;margin-bottom:20px}
+h1{margin-bottom:7px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.full{grid-column:1/-1}
+label{font-size:13px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin-top:7px;border:1px solid var(--border);border-radius:8px;background:var(--input);color:var(--text)}
+button{border:0;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:bold}
+.primary{background:var(--primary);color:white}
+.secondary{background:var(--border);color:var(--text)}
+.danger{background:#fee2e2;color:#b91c1c}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.output{white-space:pre-wrap;line-height:1.7;min-height:180px;background:var(--input);border:1px solid var(--border);padding:16px;border-radius:10px;overflow-wrap:anywhere}
+.history-item{border-bottom:1px solid var(--border);padding:13px 0}
+.badge{font-size:11px;background:var(--border);padding:4px 8px;border-radius:15px}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+@media print{header,.no-print,footer{display:none!important}body{background:white;color:black}.card{border:0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">SMARTBIZ AI</div>
+ <div class="row" style="margin:0">
+  <a href="dashboard.html">← Tableau de bord</a>
+  <button class="secondary" onclick="toggleTheme()">🌙</button>
+  <button class="secondary" onclick="toggleLanguage()" id="langBtn">EN</button>
+ </div>
+</header>
+
+<main>
+ <h1 id="pageTitle">AI Advertisement Creator</h1>
+ <p class="muted" id="intro">Créez des textes publicitaires adaptés à votre activité et à vos clients.</p>
+
+ <section class="card">
+  <h2 id="formTitle">Informations de la publicité</h2>
+  <form id="adForm">
+   <div class="grid">
+    <div>
+     <label id="lBusiness">Nom de l'entreprise ou du produit</label>
+     <input id="business" required placeholder="Ex : SmartBiz Store">
+    </div>
+    <div>
+     <label id="lSector">Secteur d'activité</label>
+     <select id="sector">
+      <option>Commerce</option><option>Alimentation</option>
+      <option>Agriculture et élevage</option><option>Technologie</option>
+      <option>Mode et beauté</option><option>Éducation et formation</option>
+      <option>Services</option><option>Immobilier</option>
+      <option>Transport</option><option>Autre</option>
+     </select>
+    </div>
+    <div>
+     <label id="lProduct">Produit ou service à promouvoir</label>
+     <input id="product" required placeholder="Ex : Formation en ligne">
+    </div>
+    <div>
+     <label id="lAudience">Public cible</label>
+     <input id="audience" placeholder="Ex : Entrepreneurs, étudiants...">
+    </div>
+    <div>
+     <label id="lPlatform">Plateforme</label>
+     <select id="platform">
+      <option>Facebook</option><option>Instagram</option><option>TikTok</option>
+      <option>WhatsApp</option><option>YouTube</option><option>LinkedIn</option>
+      <option>X / Twitter</option><option>Pinterest</option>
+      <option>Snapchat</option><option>Telegram</option><option>Publicité générale</option>
+     </select>
+    </div>
+    <div>
+     <label id="lObjective">Objectif publicitaire</label>
+     <select id="objective">
+      <option>Présenter un produit</option><option>Augmenter les ventes</option>
+      <option>Attirer des clients</option><option>Faire connaître une marque</option>
+      <option>Promouvoir une offre</option><option>Annoncer un événement</option>
+     </select>
+    </div>
+    <div>
+     <label id="lTone">Ton de la publicité</label>
+     <select id="tone">
+      <option>Professionnel</option><option>Persuasif</option>
+      <option>Amical</option><option>Créatif</option><option>Informatif</option>
+     </select>
+    </div>
+    <div>
+     <label id="lLength">Longueur</label>
+     <select id="length">
+      <option value="short">Courte</option>
+      <option value="medium">Moyenne</option>
+      <option value="long">Longue</option>
+     </select>
+    </div>
+    <div>
+     <label id="lPrice">Prix ou promotion (facultatif)</label>
+     <input id="price" placeholder="Ex : 5 000 FCFA">
+    </div>
+    <div>
+     <label id="lContact">Contact ou lien (facultatif)</label>
+     <input id="contact" placeholder="Téléphone, site web...">
+    </div>
+    <div class="full">
+     <label id="lDetails">Informations supplémentaires</label>
+     <textarea id="details" rows="4" placeholder="Décrivez les avantages réels de votre produit..."></textarea>
+    </div>
+   </div>
+   <div class="row">
+    <button type="submit" class="primary" id="generateBtn">✨ Générer la publicité</button>
+    <button type="reset" class="secondary" id="resetBtn">Effacer</button>
+   </div>
+  </form>
+ </section>
+
+ <section class="card">
+  <div class="row" style="justify-content:space-between;align-items:center">
+   <h2 id="resultTitle">Votre publicité</h2>
+   <span class="badge">SmartBiz AI</span>
+  </div>
+  <div id="output" class="output muted">Votre texte publicitaire apparaîtra ici.</div>
+  <div class="row no-print">
+   <button class="primary" onclick="copyAd()" id="copyBtn">Copier</button>
+   <button class="secondary" onclick="downloadAd()" id="downloadBtn">Télécharger TXT</button>
+   <button class="secondary" onclick="window.print()" id="printBtn">Imprimer / PDF</button>
+   <button class="secondary" onclick="saveAd()" id="saveBtn">Enregistrer</button>
+  </div>
+ </section>
+
+ <section class="card">
+  <div class="row" style="justify-content:space-between;align-items:center">
+   <h2 id="historyTitle">Historique des publicités</h2>
+   <button class="danger no-print" onclick="clearHistory()" id="clearBtn">Vider l'historique</button>
+  </div>
+  <div id="history"></div>
+ </section>
+</main>
+
+<footer>SMARTBIZ AI — Your Business, Smarter with AI.</footer>
+
+<script>
+const KEY="smartbiz-advertisements-v1";
+let history=JSON.parse(localStorage.getItem(KEY)||"[]");
+let currentAd="";
+let lang="fr";
+
+const words={
+ fr:{
+  intro:"Créez des textes publicitaires adaptés à votre activité et à vos clients.",
+  form:"Informations de la publicité",business:"Nom de l'entreprise ou du produit",
+  sector:"Secteur d'activité",product:"Produit ou service à promouvoir",
+  audience:"Public cible",platform:"Plateforme",objective:"Objectif publicitaire",
+  tone:"Ton de la publicité",length:"Longueur",price:"Prix ou promotion (facultatif)",
+  contact:"Contact ou lien (facultatif)",details:"Informations supplémentaires",
+  generate:"✨ Générer la publicité",reset:"Effacer",result:"Votre publicité",
+  placeholder:"Votre texte publicitaire apparaîtra ici.",copy:"Copier",
+  download:"Télécharger TXT",print:"Imprimer / PDF",save:"Enregistrer",
+  history:"Historique des publicités",clear:"Vider l'historique",
+  copied:"Publicité copiée.",saved:"Publicité enregistrée.",
+  empty:"Aucune publicité enregistrée.",delete:"Supprimer",
+  confirm:"Voulez-vous vider tout l'historique ?",
+  short:"Courte",medium:"Moyenne",long:"Longue",
+  headline:"✨ DÉCOUVREZ",offer:"🎯 POURQUOI CHOISIR CE PRODUIT ?",
+  audienceText:"👥 POUR QUI ?",call:"📩 PASSEZ À L'ACTION !",
+  tags:"🏷️ HASHTAGS",objectiveText:"Objectif",
+  error:"Veuillez renseigner le nom et le produit.",
+  draft:"Brouillon publicitaire"
+ },
+ en:{
+  intro:"Create advertising copy tailored to your business and customers.",
+  form:"Advertisement information",business:"Business or product name",
+  sector:"Business sector",product:"Product or service to promote",
+  audience:"Target audience",platform:"Platform",objective:"Advertising objective",
+  tone:"Advertising tone",length:"Length",price:"Price or offer (optional)",
+  contact:"Contact or link (optional)",details:"Additional information",
+  generate:"✨ Generate advertisement",reset:"Clear",result:"Your advertisement",
+  placeholder:"Your advertising text will appear here.",copy:"Copy",
+  download:"Download TXT",print:"Print / PDF",save:"Save",
+  history:"Advertisement history",clear:"Clear history",
+  copied:"Advertisement copied.",saved:"Advertisement saved.",
+  empty:"No saved advertisements.",delete:"Delete",
+  confirm:"Clear the entire history?",
+  short:"Short",medium:"Medium",long:"Long",
+  headline:"✨ DISCOVER",offer:"🎯 WHY CHOOSE THIS PRODUCT?",
+  audienceText:"👥 WHO IS IT FOR?",call:"📩 TAKE ACTION!",
+  tags:"🏷️ HASHTAGS",objectiveText:"Objective",
+  error:"Please enter the business name and product.",
+  draft:"Advertisement draft"
+ }
+};
+const $=id=>document.getElementById(id);
+function W(){return words[lang]}
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("smartbiz-ad-dark",document.body.classList.contains("dark")?"1":"0");
+}
+function toggleLanguage(){
+ lang=lang==="fr"?"en":"fr";
+ $("langBtn").textContent=lang==="fr"?"EN":"FR";
+ applyLanguage();
+}
+function applyLanguage(){
+ const w=W();
+ $("intro").textContent=w.intro;$("formTitle").textContent=w.form;
+ $("lBusiness").textContent=w.business;$("lSector").textContent=w.sector;
+ $("lProduct").textContent=w.product;$("lAudience").textContent=w.audience;
+ $("lPlatform").textContent=w.platform;$("lObjective").textContent=w.objective;
+ $("lTone").textContent=w.tone;$("lLength").textContent=w.length;
+ $("lPrice").textContent=w.price;$("lContact").textContent=w.contact;
+ $("lDetails").textContent=w.details;$("generateBtn").textContent=w.generate;
+ $("resetBtn").textContent=w.reset;$("resultTitle").textContent=w.result;
+ $("copyBtn").textContent=w.copy;$("downloadBtn").textContent=w.download;
+ $("printBtn").textContent=w.print;$("saveBtn").textContent=w.save;
+ $("historyTitle").textContent=w.history;$("clearBtn").textContent=w.clear;
+ if(!currentAd)$("output").textContent=w.placeholder;
+ renderHistory();
+}
+function hashtags(text){
+ const stop=["pour","avec","dans","votre","vous","nous","cette","that","your","with","from","this","the","and","les","des","une","aux"];
+ const wordsList=text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").match(/[a-z0-9]{4,}/g)||[];
+ return [...new Set(wordsList.filter(x=>!stop.includes(x)))].slice(0,5).map(x=>"#"+x).join(" ");
+}
+function generate(e){
+ e.preventDefault();
+ const w=W();
+ const business=$("business").value.trim();
+ const product=$("product").value.trim();
+ if(!business||!product){alert(w.error);return}
+ const audience=$("audience").value.trim();
+ const platform=$("platform").value;
+ const objective=$("objective").value;
+ const tone=$("tone").value;
+ const price=$("price").value.trim();
+ const contact=$("contact").value.trim();
+ const details=$("details").value.trim();
+ const length=$("length").value;
+ const opening=lang==="fr"?
+  ["Découvrez une nouvelle façon de profiter de nos services !","Vous recherchez une solution adaptée à vos besoins ?","Bonne nouvelle ! Nous vous présentons notre offre."]:
+  ["Discover a new way to enjoy our services!","Looking for a solution that meets your needs?","Good news! Discover our offer."];
+ let lines=[];
+ lines.push("📢 "+business.toUpperCase());
+ lines.push("");
+ lines.push(w.headline+" "+product+" !");
+ lines.push(opening[Math.floor(Math.random()*opening.length)]);
+ lines.push("");
+ if(details){
+  lines.push(w.offer);
+  lines.push(details);
+  lines.push("");
+ }
+ if(audience){
+  lines.push(w.audienceText);
+  lines.push(audience);
+  lines.push("");
+ }
+ if(price){
+  lines.push("💰 "+(lang==="fr"?"OFFRE / PRIX : ":"PRICE / OFFER: ")+price);
+  lines.push("");
+ }
+ if(length!=="short"){
+  lines.push((lang==="fr"?"Notre objectif : ":"Our goal: ")+objective+".");
+  lines.push((lang==="fr"?"Une communication ":"A ")+tone.toLowerCase()+" "+(lang==="fr"?"pour présenter ":"message to present ")+product+".");
+  lines.push("");
+ }
+ lines.push(w.call);
+ if(contact)lines.push(contact);
+ else lines.push(lang==="fr"?"Contactez-nous pour obtenir plus d'informations.":"Contact us for more information.");
+ lines.push("");
+ lines.push(w.tags);
+ lines.push(hashtags(business+" "+product+" "+$("sector").value));
+ lines.push("");
+ lines.push((lang==="fr"?"Plateforme : ":"Platform: ")+platform);
+ currentAd=lines.join("\n");
+ $("output").textContent=currentAd;
+}
+$("adForm").addEventListener("submit",generate);
+$("adForm").addEventListener("reset",()=>{currentAd="";setTimeout(()=>{$("output").textContent=W().placeholder},0)});
+async function copyAd(){
+ if(!currentAd)return;
+ try{await navigator.clipboard.writeText(currentAd);alert(W().copied)}
+ catch(e){alert("Copiez le texte manuellement.")}
+}
+function downloadAd(){
+ if(!currentAd)return;
+ const blob=new Blob([currentAd],{type:"text/plain;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="smartbiz-advertisement.txt";a.click();URL.revokeObjectURL(a.href);
+}
+function saveAd(){
+ if(!currentAd)return;
+ history.unshift({id:Date.now(),text:currentAd,date:new Date().toLocaleString()});
+ history=history.slice(0,100);
+ localStorage.setItem(KEY,JSON.stringify(history));
+ renderHistory();alert(W().saved);
+}
+function renderHistory(){
+ const box=$("history");box.innerHTML="";
+ if(!history.length){box.textContent=W().empty;box.className="muted";return}
+ box.className="";
+ history.forEach(item=>{
+  const div=document.createElement("div");div.className="history-item";
+  const title=document.createElement("strong");title.textContent=W().draft;
+  const date=document.createElement("div");date.className="muted";date.textContent=item.date;
+  const preview=document.createElement("p");preview.textContent=item.text.slice(0,180)+"...";
+  const actions=document.createElement("div");actions.className="row no-print";
+  const load=document.createElement("button");load.className="secondary";load.textContent=lang==="fr"?"Charger":"Load";
+  load.onclick=()=>{currentAd=item.text;$("output").textContent=currentAd;window.scrollTo({top:0,behavior:"smooth"})};
+  const del=document.createElement("button");del.className="danger";del.textContent=W().delete;
+  del.onclick=()=>{history=history.filter(x=>x.id!==item.id);localStorage.setItem(KEY,JSON.stringify(history));renderHistory()};
+  actions.append(load,del);div.append(title,date,preview,actions);box.appendChild(div);
+ });
+}
+function clearHistory(){
+ if(!confirm(W().confirm))return;
+ history=[];localStorage.setItem(KEY,"[]");renderHistory();
+}
+if(localStorage.getItem("smartbiz-ad-dark")==="1")document.body.classList.add("dark");
+applyLanguage();
+</script>
+</body>
+</html>
