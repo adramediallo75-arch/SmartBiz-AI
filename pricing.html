@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBiz AI - Pricing Plans</title><style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f7fc;
+ color:#172033;
+}
+
+header{
+ background:linear-gradient(120deg,#101d3a,#1769e0);
+ color:white;
+ padding:22px;
+}
+
+nav{
+ max-width:1100px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+
+nav h1{margin:0;font-size:25px}
+
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:8px;
+ padding:12px 18px;
+ font-weight:bold;
+}
+
+.language{
+ background:#ffffff20;
+ color:white;
+}
+
+.container{
+ max-width:1100px;
+ margin:45px auto;
+ padding:0 18px;
+ text-align:center;
+}
+
+h2{font-size:32px;margin-bottom:12px}
+
+.subtitle{
+ color:#718096;
+ line-height:1.7;
+ margin-bottom:35px;
+}
+
+.plans{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:22px;
+ text-align:left;
+}
+
+.plan{
+ background:white;
+ border:1px solid #e1e7f0;
+ border-radius:16px;
+ padding:28px;
+ box-shadow:0 5px 20px #00000008;
+ position:relative;
+}
+
+.plan.popular{
+ border:2px solid #1769e0;
+}
+
+.badge{
+ display:inline-block;
+ background:#1769e0;
+ color:white;
+ padding:7px 12px;
+ border-radius:20px;
+ font-size:12px;
+ margin-bottom:15px;
+}
+
+.plan h3{
+ font-size:23px;
+ margin:10px 0;
+}
+
+.price{
+ font-size:36px;
+ font-weight:bold;
+ color:#1769e0;
+ margin:18px 0;
+}
+
+.price small{
+ font-size:14px;
+ color:#718096;
+ font-weight:normal;
+}
+
+.plan-description{
+ color:#718096;
+ min-height:42px;
+ line-height:1.5;
+}
+
+ul{
+ padding-left:20px;
+ line-height:2.2;
+ color:#46546a;
+}
+
+.plan button{
+ width:100%;
+ background:#1769e0;
+ color:white;
+ margin-top:15px;
+ font-size:15px;
+}
+
+.plan button:hover{background:#1054ba}
+
+.plan:first-child button{
+ background:#e8efff;
+ color:#1769e0;
+}
+
+.notice{
+ background:#eaf1ff;
+ color:#24436f;
+ padding:18px;
+ border-radius:12px;
+ margin-top:30px;
+ line-height:1.6;
+ font-size:14px;
+}
+
+footer{
+ text-align:center;
+ padding:30px 15px;
+ color:#718096;
+ font-size:13px;
+}
+
+@media(max-width:600px){
+ h2{font-size:26px}
+ nav{align-items:flex-start}
+}
+</style></head><body><header>
+<nav>
+<h1>⚡ SmartBiz AI</h1>
+<button class="language" id="languageBtn">🇬🇧 English</button>
+</nav>
+</header><main class="container"><h2 id="title">Choisissez votre abonnement</h2><p class="subtitle" id="subtitle">
+Des outils numériques pour accompagner le développement de votre entreprise.
+Choisissez la formule qui correspond à vos besoins.
+</p><section class="plans"><div class="plan">
+<h3 id="freeName">Free</h3><div class="price">
+$0 <small id="freePeriod">/ mois</small>
+</div><p class="plan-description" id="freeDescription">
+Découvrez les outils SmartBiz AI gratuitement.
+</p><ul id="freeFeatures">
+<li>Accès limité à AI Writer</li>
+<li>Accès limité à AI Marketing</li>
+<li>Outils de base</li>
+<li>Support standard</li>
+</ul><button onclick="selectPlan('Free')" id="freeButton">
+Commencer gratuitement
+</button>
+</div><div class="plan popular"><span class="badge" id="popularBadge">LE PLUS POPULAIRE</span>
+
+<h3 id="proName">Pro</h3><div class="price">
+$9.99 <small id="proPeriod">/ mois</small>
+</div><p class="plan-description" id="proDescription">
+Pour les entrepreneurs qui veulent développer leur activité.
+</p><ul id="proFeatures">
+<li>Accès aux six outils</li>
+<li>Limites d'utilisation supérieures</li>
+<li>Création de factures</li>
+<li>Plans d'affaires</li>
+<li>Support standard</li>
+</ul><button onclick="selectPlan('Pro')" id="proButton">
+Choisir Pro
+</button>
+</div><div class="plan"><h3 id="businessName">Business</h3><div class="price">
+$19.99 <small id="businessPeriod">/ mois</small>
+</div><p class="plan-description" id="businessDescription">
+Pour les entreprises et les équipes qui ont besoin de plus.
+</p><ul id="businessFeatures">
+<li>Accès aux six outils</li>
+<li>Limites d'utilisation supérieures</li>
+<li>Fonctionnalités professionnelles</li>
+<li>Assistance prioritaire</li>
+<li>Offre adaptée aux entreprises</li>
+</ul><button onclick="selectPlan('Business')" id="businessButton">
+Choisir Business
+</button>
+</div></section><div class="notice" id="notice">
+<strong>Information :</strong>
+Les abonnements sont actuellement en préparation.
+Les prix et les fonctionnalités sont des propositions et aucun paiement n'est effectué sur cette page.
+</div></main><footer>
+<p>⚡ SmartBiz AI</p>
+<p>Your Business, Smarter with AI.</p>
+<p>© 2026 SmartBiz AI. All rights reserved.</p>
+</footer><script>
+let language=localStorage.getItem("smartbiz-language")||"fr";
+
+const translations={
+
+fr:{
+ title:"Choisissez votre abonnement",
+ subtitle:"Des outils numériques pour accompagner le développement de votre entreprise. Choisissez la formule qui correspond à vos besoins.",
+ period:"/ mois",
+ freeDescription:"Découvrez les outils SmartBiz AI gratuitement.",
+ freeFeatures:[
+  "Accès limité à AI Writer",
+  "Accès limité à AI Marketing",
+  "Outils de base",
+  "Support standard"
+ ],
+ proDescription:"Pour les entrepreneurs qui veulent développer leur activité.",
+ proFeatures:[
+  "Accès aux six outils",
+  "Limites d'utilisation supérieures",
+  "Création de factures",
+  "Plans d'affaires",
+  "Support standard"
+ ],
+ businessDescription:"Pour les entreprises et les équipes qui ont besoin de plus.",
+ businessFeatures:[
+  "Accès aux six outils",
+  "Limites d'utilisation supérieures",
+  "Fonctionnalités professionnelles",
+  "Assistance prioritaire",
+  "Offre adaptée aux entreprises"
+ ],
+ popular:"LE PLUS POPULAIRE",
+ freeButton:"Commencer gratuitement",
+ proButton:"Choisir Pro",
+ businessButton:"Choisir Business",
+ notice:"Information : Les abonnements sont actuellement en préparation. Les prix et les fonctionnalités sont des propositions et aucun paiement n'est effectué sur cette page.",
+ selected:"Vous avez choisi la formule ",
+ message:"Cette formule est en préparation. Aucun paiement n'a été effectué.",
+ languageButton:"🇬🇧 English"
+},
+
+en:{
+ title:"Choose Your Subscription",
+ subtitle:"Digital tools to help your business grow. Choose the plan that fits your needs.",
+ period:"/ month",
+ freeDescription:"Explore SmartBiz AI tools for free.",
+ freeFeatures:[
+  "Limited access to AI Writer",
+  "Limited access to AI Marketing",
+  "Basic tools",
+  "Standard support"
+ ],
+ proDescription:"For entrepreneurs who want to grow their business.",
+ proFeatures:[
+  "Access to all six tools",
+  "Higher usage limits",
+  "Invoice creation",
+  "Business plans",
+  "Standard support"
+ ],
+ businessDescription:"For businesses and teams that need more.",
+ businessFeatures:[
+  "Access to all six tools",
+  "Higher usage limits",
+  "Professional features",
+  "Priority assistance",
+  "Business-oriented offer"
+ ],
+ popular:"MOST POPULAR",
+ freeButton:"Start for Free",
+ proButton:"Choose Pro",
+ businessButton:"Choose Business",
+ notice:"Information: Subscriptions are currently being prepared. Prices and features are proposals. No payment is processed on this page.",
+ selected:"You selected the ",
+ message:"This plan is being prepared. No payment has been made.",
+ languageButton:"🇫🇷 Français"
+}
+
+};
+
+function renderLanguage(){
+
+ const t=translations[language];
+
+ document.documentElement.lang=language;
+
+ document.getElementById("title").textContent=t.title;
+ document.getElementById("subtitle").textContent=t.subtitle;
+
+ document.getElementById("freePeriod").textContent=t.period;
+ document.getElementById("proPeriod").textContent=t.period;
+ document.getElementById("businessPeriod").textContent=t.period;
+
+ document.getElementById("freeDescription").textContent=t.freeDescription;
+ document.getElementById("proDescription").textContent=t.proDescription;
+ document.getElementById("businessDescription").textContent=t.businessDescription;
+
+ document.getElementById("freeFeatures").innerHTML=
+ t.freeFeatures.map(x=>"<li>"+x+"</li>").join("");
+
+ document.getElementById("proFeatures").innerHTML=
+ t.proFeatures.map(x=>"<li>"+x+"</li>").join("");
+
+ document.getElementById("businessFeatures").innerHTML=
+ t.businessFeatures.map(x=>"<li>"+x+"</li>").join("");
+
+ document.getElementById("popularBadge").textContent=t.popular;
+
+ document.getElementById("freeButton").textContent=t.freeButton;
+ document.getElementById("proButton").textContent=t.proButton;
+ document.getElementById("businessButton").textContent=t.businessButton;
+
+ document.getElementById("notice").innerHTML="<strong>"+
+ (language==="fr"?"Information :":"Information:")+
+ "</strong> "+t.notice.split(": ").slice(1).join(": ");
+
+ document.getElementById("languageBtn").textContent=t.languageButton;
+}
+
+function selectPlan(plan){
+
+ const t=translations[language];
+
+ alert(t.selected+plan+". "+t.message);
+
+}
+
+document.getElementById("languageBtn").addEventListener("click",()=>{
+
+ language=language==="fr"?"en":"fr";
+
+ localStorage.setItem("smartbiz-language",language);
+
+ renderLanguage();
+
+});
+
+renderLanguage();
+</script></body>
+</html>
