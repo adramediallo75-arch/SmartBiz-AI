@@ -3,525 +3,464 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartBiz AI - Marketing</title>
+<title>SmartBiz AI - Marketing Studio</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    background: #f4f6fa;
-    color: #222;
-}
-
-.container {
-    max-width: 850px;
-    margin: 30px auto;
-    background: white;
-    padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
-}
-
-h1 {
-    color: #2563eb;
-    text-align: center;
-}
-
-label {
-    display: block;
-    margin-top: 16px;
-    font-weight: bold;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    margin-top: 7px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-    font-size: 15px;
-}
-
-button {
-    padding: 12px 18px;
-    margin-top: 18px;
-    border: none;
-    border-radius: 7px;
-    background: #2563eb;
-    color: white;
-    cursor: pointer;
-    font-size: 15px;
-}
-
-button:hover {
-    background: #1d4ed8;
-}
-
-.result {
-    margin-top: 25px;
-    padding: 18px;
-    background: #f1f5f9;
-    border-radius: 8px;
-    white-space: pre-wrap;
-    line-height: 1.6;
-    min-height: 80px;
-}
-
-.top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-#app {
-    display: none;
-}
-
-#loading {
-    text-align: center;
-    margin: 80px auto;
-}
-
-a {
-    color: #2563eb;
-}
-
-.actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.secondary {
-    background: #475569;
-}
-
-@media(max-width:600px) {
-    .container {
-        padding: 17px;
-    }
-}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172033}
+header{background:#111827;color:white;padding:20px;text-align:center}
+header h1{margin:0;color:#60a5fa}
+.container{max-width:950px;margin:25px auto;padding:20px}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 3px 15px #00000010;margin-bottom:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+label{display:block;font-weight:bold;margin:17px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:white}
+textarea{resize:vertical}
+button{border:0;padding:13px 18px;border-radius:8px;background:#2563eb;color:white;font-weight:bold;cursor:pointer;margin:8px 5px 0 0}
+button:hover{background:#1d4ed8}
+.secondary{background:#475569}
+.green{background:#059669}
+.result{white-space:pre-wrap;line-height:1.7;background:#f8fafc;padding:20px;border-radius:10px;min-height:160px;border:1px solid #e2e8f0}
+#app{display:none}
+#loading{text-align:center;margin:100px 15px}
+a{color:#2563eb}
+small{color:#64748b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.container{padding:12px}.card{padding:17px}}
 </style>
 </head>
 
 <body>
 
+<header>
+<h1>SmartBiz AI</h1>
+<p id="subtitle">Marketing Studio — Votre assistant marketing</p>
+</header>
+
 <div id="loading">
-    <h2>SmartBiz AI</h2>
-    <p id="loadingText">Vérification de votre connexion...</p>
+<h2>SmartBiz AI</h2>
+<p id="loadingText">Vérification de votre connexion...</p>
 </div>
 
-<div class="container" id="app">
+<main class="container" id="app">
 
-    <div class="top">
-        <a href="dashboard.html" id="backLink">← Tableau de bord</a>
-
-        <select id="language" onchange="updateLanguage()"
-                style="width:auto;">
-            <option value="fr">Français</option>
-            <option value="en">English</option>
-        </select>
-    </div>
-
-    <h1 id="title">AI Marketing</h1>
-
-    <p id="intro">
-        Créez des contenus marketing pour développer votre activité.
-    </p>
-
-    <label id="productLabel">Nom du produit ou service</label>
-    <input type="text" id="product"
-           placeholder="Exemple : Formation en élevage">
-
-    <label id="descriptionLabel">Description du produit</label>
-    <textarea id="description" rows="3"
-              placeholder="Décrivez votre produit ou service"></textarea>
-
-    <label id="audienceLabel">Public cible</label>
-    <input type="text" id="audience"
-           placeholder="Exemple : Entrepreneurs, clients...">
-
-    <label id="platformLabel">Plateforme</label>
-    <select id="platform">
-        <option value="Facebook">Facebook</option>
-        <option value="Instagram">Instagram</option>
-        <option value="WhatsApp">WhatsApp</option>
-        <option value="LinkedIn">LinkedIn</option>
-        <option value="TikTok">TikTok</option>
-    </select>
-
-    <label id="toneLabel">Style du message</label>
-    <select id="tone">
-        <option value="professional" id="tone1">Professionnel</option>
-        <option value="persuasive" id="tone2">Persuasif</option>
-        <option value="friendly" id="tone3">Amical</option>
-        <option value="creative" id="tone4">Créatif</option>
-    </select>
-
-    <label id="lengthLabel">Longueur du contenu</label>
-    <select id="length">
-        <option value="short" id="length1">Court</option>
-        <option value="medium" id="length2">Moyen</option>
-        <option value="long" id="length3">Long</option>
-    </select>
-
-    <button onclick="generateMarketing()" id="generateButton">
-        Générer le contenu
-    </button>
-
-    <h3 id="resultTitle">Résultat</h3>
-
-    <div class="result" id="result">
-        Votre contenu marketing apparaîtra ici.
-    </div>
-
-    <div class="actions">
-        <button onclick="copyResult()" id="copyButton">
-            Copier
-        </button>
-
-        <button onclick="downloadResult()" class="secondary"
-                id="downloadButton">
-            Télécharger
-        </button>
-    </div>
-
-    <p style="font-size:12px;color:#64748b;margin-top:20px;"
-       id="notice">
-        Version de démonstration : les textes sont créés à partir de modèles.
-        Ce générateur n'est pas encore connecté à une IA générative.
-    </p>
-
+<div class="card">
+<div class="top">
+<a href="dashboard.html" id="back">← Tableau de bord</a>
+<select id="language" style="width:auto" onchange="updateLanguage()">
+<option value="fr">Français</option>
+<option value="en">English</option>
+</select>
 </div>
+
+<h2 id="pageTitle">Créateur de contenu marketing</h2>
+<p id="intro">Créez des contenus professionnels pour promouvoir votre entreprise, vos produits et vos services.</p>
+
+<label id="categoryLabel">Type de contenu</label>
+<select id="category">
+<option value="facebook">Publication Facebook</option>
+<option value="instagram">Publication Instagram</option>
+<option value="tiktok">Script vidéo TikTok</option>
+<option value="whatsapp">Message WhatsApp Business</option>
+<option value="advert">Publicité commerciale</option>
+<option value="product">Description de produit</option>
+<option value="calendar">Calendrier éditorial</option>
+<option value="campaign">Campagne marketing</option>
+<option value="email">Email marketing</option>
+<option value="brand">Stratégie de marque</option>
+</select>
+
+<label id="nameLabel">Nom de l'entreprise ou du produit</label>
+<input id="business" placeholder="Exemple : SmartBiz AI">
+
+<label id="descriptionLabel">Décrivez votre activité, produit ou service</label>
+<textarea id="description" rows="4" placeholder="Présentez votre offre, ses avantages et ses caractéristiques."></textarea>
+
+<div class="grid">
+<div>
+<label id="audienceLabel">Public cible</label>
+<input id="audience" placeholder="Exemple : entrepreneurs, étudiants...">
+</div>
+<div>
+<label id="objectiveLabel">Objectif marketing</label>
+<select id="objective">
+<option value="sales">Augmenter les ventes</option>
+<option value="visibility">Gagner en visibilité</option>
+<option value="launch">Lancer un produit</option>
+<option value="engagement">Obtenir des interactions</option>
+<option value="loyalty">Fidéliser les clients</option>
+</select>
+</div>
+</div>
+
+<div class="grid">
+<div>
+<label id="toneLabel">Style rédactionnel</label>
+<select id="tone">
+<option value="professional">Professionnel</option>
+<option value="persuasive">Persuasif</option>
+<option value="friendly">Amical</option>
+<option value="creative">Créatif</option>
+<option value="premium">Premium</option>
+</select>
+</div>
+
+<div>
+<label id="lengthLabel">Longueur</label>
+<select id="length">
+<option value="short">Court</option>
+<option value="medium">Moyen</option>
+<option value="long">Détaillé</option>
+</select>
+</div>
+</div>
+
+<label id="extraLabel">Informations supplémentaires (facultatif)</label>
+<textarea id="extra" rows="2" placeholder="Prix, promotion, contact, date, lieu..."></textarea>
+
+<button onclick="generateContent()" id="generateButton">✨ Générer mon contenu</button>
+<button class="secondary" onclick="clearForm()" id="clearButton">Effacer</button>
+</div>
+
+<div class="card">
+<h2 id="resultHeading">Votre contenu marketing</h2>
+<div id="result" class="result">Votre résultat apparaîtra ici.</div>
+
+<button onclick="copyContent()" id="copyButton">Copier le contenu</button>
+<button class="green" onclick="downloadContent()" id="downloadButton">Télécharger</button>
+<button class="secondary" onclick="generateContent()" id="againButton">Régénérer</button>
+
+<p><small id="demoNotice">Version actuelle : génération à partir de modèles. La connexion à une véritable IA sera ajoutée dans une prochaine étape.</small></p>
+</div>
+
+</main>
 
 <script>
+const loading=document.getElementById("loading");
+const app=document.getElementById("app");
 
-const loading = document.getElementById("loading");
-const app = document.getElementById("app");
+let lang="fr";
+let lastContent="";
 
-let currentLanguage = "fr";
-
-const translations = {
-    fr: {
-        loading: "Vérification de votre connexion...",
-        back: "← Tableau de bord",
-        title: "Marketing IA",
-        intro: "Créez des contenus marketing pour développer votre activité.",
-        product: "Nom du produit ou service",
-        description: "Description du produit",
-        audience: "Public cible",
-        platform: "Plateforme",
-        tone: "Style du message",
-        tone1: "Professionnel",
-        tone2: "Persuasif",
-        tone3: "Amical",
-        tone4: "Créatif",
-        length: "Longueur du contenu",
-        length1: "Court",
-        length2: "Moyen",
-        length3: "Long",
-        generate: "Générer le contenu",
-        result: "Résultat",
-        placeholder: "Votre contenu marketing apparaîtra ici.",
-        copy: "Copier",
-        download: "Télécharger",
-        notice: "Version de démonstration : les textes sont créés à partir de modèles. Ce générateur n'est pas encore connecté à une IA générative.",
-        productPlaceholder: "Exemple : Formation en élevage",
-        descriptionPlaceholder: "Décrivez votre produit ou service",
-        audiencePlaceholder: "Exemple : Entrepreneurs, clients...",
-        error: "Veuillez remplir le nom et la description du produit.",
-        copied: "Contenu copié !",
-        disabledTitle: "Marketing IA temporairement indisponible",
-        disabledText: "Cet outil a été désactivé par l'administrateur.",
-        dashboard: "Retour au tableau de bord",
-        connection: "Erreur de connexion",
-        refresh: "Veuillez actualiser la page et réessayer."
-    },
-
-    en: {
-        loading: "Checking your connection...",
-        back: "← Dashboard",
-        title: "AI Marketing",
-        intro: "Create marketing content to grow your business.",
-        product: "Product or service name",
-        description: "Product description",
-        audience: "Target audience",
-        platform: "Platform",
-        tone: "Message tone",
-        tone1: "Professional",
-        tone2: "Persuasive",
-        tone3: "Friendly",
-        tone4: "Creative",
-        length: "Content length",
-        length1: "Short",
-        length2: "Medium",
-        length3: "Long",
-        generate: "Generate content",
-        result: "Result",
-        placeholder: "Your marketing content will appear here.",
-        copy: "Copy",
-        download: "Download",
-        notice: "Demo version: texts are created from templates. This generator is not yet connected to a generative AI.",
-        productPlaceholder: "Example: Poultry farming course",
-        descriptionPlaceholder: "Describe your product or service",
-        audiencePlaceholder: "Example: Entrepreneurs, customers...",
-        error: "Please enter the product name and description.",
-        copied: "Content copied!",
-        disabledTitle: "AI Marketing temporarily unavailable",
-        disabledText: "This tool has been disabled by the administrator.",
-        dashboard: "Return to Dashboard",
-        connection: "Connection error",
-        refresh: "Please refresh the page and try again."
-    }
+const words={
+fr:{
+loading:"Vérification de votre connexion...",
+back:"← Tableau de bord",
+subtitle:"Marketing Studio — Votre assistant marketing",
+title:"Créateur de contenu marketing",
+intro:"Créez des contenus professionnels pour promouvoir votre entreprise, vos produits et vos services.",
+category:"Type de contenu",
+business:"Nom de l'entreprise ou du produit",
+description:"Décrivez votre activité, produit ou service",
+audience:"Public cible",
+objective:"Objectif marketing",
+tone:"Style rédactionnel",
+length:"Longueur",
+extra:"Informations supplémentaires (facultatif)",
+generate:"✨ Générer mon contenu",
+clear:"Effacer",
+result:"Votre contenu marketing",
+placeholder:"Votre résultat apparaîtra ici.",
+copy:"Copier le contenu",
+download:"Télécharger",
+again:"Régénérer",
+notice:"Version actuelle : génération à partir de modèles. La connexion à une véritable IA sera ajoutée dans une prochaine étape.",
+error:"Veuillez renseigner le nom et la description de votre activité.",
+copied:"Contenu copié !",
+disabled:"Cet outil a été désactivé par l'administrateur.",
+connection:"Erreur de connexion. Veuillez réessayer.",
+categories:["Publication Facebook","Publication Instagram","Script vidéo TikTok","Message WhatsApp Business","Publicité commerciale","Description de produit","Calendrier éditorial","Campagne marketing","Email marketing","Stratégie de marque"],
+objectives:["Augmenter les ventes","Gagner en visibilité","Lancer un produit","Obtenir des interactions","Fidéliser les clients"],
+tones:["Professionnel","Persuasif","Amical","Créatif","Premium"],
+lengths:["Court","Moyen","Détaillé"]
+},
+en:{
+loading:"Checking your connection...",
+back:"← Dashboard",
+subtitle:"Marketing Studio — Your marketing assistant",
+title:"Marketing Content Creator",
+intro:"Create professional content to promote your business, products and services.",
+category:"Content type",
+business:"Business or product name",
+description:"Describe your business, product or service",
+audience:"Target audience",
+objective:"Marketing objective",
+tone:"Writing style",
+length:"Length",
+extra:"Additional information (optional)",
+generate:"✨ Generate my content",
+clear:"Clear",
+result:"Your marketing content",
+placeholder:"Your result will appear here.",
+copy:"Copy content",
+download:"Download",
+again:"Regenerate",
+notice:"Current version: template-based generation. A connection to real AI will be added in a later step.",
+error:"Please enter your business name and description.",
+copied:"Content copied!",
+disabled:"This tool has been disabled by the administrator.",
+connection:"Connection error. Please try again.",
+categories:["Facebook Post","Instagram Post","TikTok Video Script","WhatsApp Business Message","Commercial Advertisement","Product Description","Editorial Calendar","Marketing Campaign","Marketing Email","Brand Strategy"],
+objectives:["Increase sales","Improve visibility","Launch a product","Increase engagement","Build customer loyalty"],
+tones:["Professional","Persuasive","Friendly","Creative","Premium"],
+lengths:["Short","Medium","Detailed"]
+}
 };
 
-function updateLanguage() {
+function updateLanguage(){
+lang=document.getElementById("language").value;
+const w=words[lang];
+document.documentElement.lang=lang;
 
-    currentLanguage = document.getElementById("language").value;
+const ids={
+subtitle:"subtitle",back:"back",title:"pageTitle",intro:"intro",
+category:"categoryLabel",business:"nameLabel",description:"descriptionLabel",
+audience:"audienceLabel",objective:"objectiveLabel",tone:"toneLabel",
+length:"lengthLabel",extra:"extraLabel",generate:"generateButton",
+clear:"clearButton",result:"resultHeading",copy:"copyButton",
+download:"downloadButton",again:"againButton",notice:"demoNotice"
+};
 
-    const t = translations[currentLanguage];
+Object.keys(ids).forEach(k=>{
+document.getElementById(ids[k]).textContent=w[k];
+});
 
-    document.documentElement.lang = currentLanguage;
+const category=document.getElementById("category");
+w.categories.forEach((v,i)=>category.options[i].textContent=v);
 
-    document.getElementById("loadingText").textContent = t.loading;
-    document.getElementById("backLink").textContent = t.back;
-    document.getElementById("title").textContent = t.title;
-    document.getElementById("intro").textContent = t.intro;
+const objective=document.getElementById("objective");
+w.objectives.forEach((v,i)=>objective.options[i].textContent=v);
 
-    document.getElementById("productLabel").textContent = t.product;
-    document.getElementById("descriptionLabel").textContent = t.description;
-    document.getElementById("audienceLabel").textContent = t.audience;
-    document.getElementById("platformLabel").textContent = t.platform;
-    document.getElementById("toneLabel").textContent = t.tone;
-    document.getElementById("lengthLabel").textContent = t.length;
+const tone=document.getElementById("tone");
+w.tones.forEach((v,i)=>tone.options[i].textContent=v);
 
-    document.getElementById("tone1").textContent = t.tone1;
-    document.getElementById("tone2").textContent = t.tone2;
-    document.getElementById("tone3").textContent = t.tone3;
-    document.getElementById("tone4").textContent = t.tone4;
+const length=document.getElementById("length");
+w.lengths.forEach((v,i)=>length.options[i].textContent=v);
 
-    document.getElementById("length1").textContent = t.length1;
-    document.getElementById("length2").textContent = t.length2;
-    document.getElementById("length3").textContent = t.length3;
-
-    document.getElementById("generateButton").textContent = t.generate;
-    document.getElementById("resultTitle").textContent = t.result;
-    document.getElementById("copyButton").textContent = t.copy;
-    document.getElementById("downloadButton").textContent = t.download;
-    document.getElementById("notice").textContent = t.notice;
-
-    document.getElementById("product").placeholder = t.productPlaceholder;
-    document.getElementById("description").placeholder = t.descriptionPlaceholder;
-    document.getElementById("audience").placeholder = t.audiencePlaceholder;
-
-    if (!document.getElementById("result").dataset.generated) {
-        document.getElementById("result").textContent = t.placeholder;
-    }
+if(!lastContent)document.getElementById("result").textContent=w.placeholder;
 }
 
-async function checkUser() {
+async function checkUser(){
+try{
+if(typeof supabaseClient==="undefined")throw new Error("Supabase client unavailable");
 
-    try {
+const {data,error}=await supabaseClient.auth.getSession();
+if(error)throw error;
 
-        if (typeof supabaseClient === "undefined") {
-            throw new Error("Supabase client unavailable");
-        }
-
-        const { data, error } = await supabaseClient.auth.getSession();
-
-        if (error) throw error;
-
-        if (!data.session) {
-            window.location.replace("login.html");
-            return;
-        }
-
-        const { data: enabled, error: toolError } =
-            await supabaseClient.rpc(
-                "check_ai_tool",
-                { p_tool_key: "marketing" }
-            );
-
-        if (toolError) throw toolError;
-
-        if (!enabled) {
-
-            loading.innerHTML = `
-                <h2>${translations[currentLanguage].disabledTitle}</h2>
-                <p>${translations[currentLanguage].disabledText}</p>
-                <a href="dashboard.html">
-                    ${translations[currentLanguage].dashboard}
-                </a>
-            `;
-
-            return;
-        }
-
-        loading.style.display = "none";
-        app.style.display = "block";
-
-    } catch (error) {
-
-        console.error(error);
-
-        loading.innerHTML = `
-            <h2>${translations[currentLanguage].connection}</h2>
-            <p>${translations[currentLanguage].refresh}</p>
-            <a href="dashboard.html">Dashboard</a>
-        `;
-    }
+if(!data.session){
+window.location.replace("login.html");
+return;
 }
 
-function generateMarketing() {
+const {data:enabled,error:toolError}=await supabaseClient.rpc(
+"check_ai_tool",{p_tool_key:"marketing"}
+);
 
-    const t = translations[currentLanguage];
+if(toolError)throw toolError;
 
-    const product = document.getElementById("product").value.trim();
-    const description = document.getElementById("description").value.trim();
-    const audience = document.getElementById("audience").value.trim();
-    const platform = document.getElementById("platform").value;
-    const tone = document.getElementById("tone").value;
-    const length = document.getElementById("length").value;
-
-    if (!product || !description) {
-        alert(t.error);
-        return;
-    }
-
-    let content = "";
-
-    if (currentLanguage === "fr") {
-
-        const opening = tone === "professional"
-            ? `Découvrez ${product} !`
-            : tone === "persuasive"
-            ? `Vous recherchez une solution ? Découvrez ${product} !`
-            : tone === "friendly"
-            ? `Bonjour à tous ! Nous vous présentons ${product}.`
-            : `Une nouvelle opportunité arrive avec ${product} !`;
-
-        content = `${opening}
-
-${description}
-
-${audience ? "Ce message s'adresse à : " + audience + ".\n" : ""}
-Disponible dès maintenant !
-
-Contactez-nous pour en savoir plus.
-
-#Marketing #Business #Entrepreneuriat`;
-
-        if (length === "medium") {
-            content += `
-
-N'attendez plus pour découvrir les avantages de notre offre.
-Partagez cette publication avec vos proches et vos contacts !`;
-        }
-
-        if (length === "long") {
-            content += `
-
-Notre objectif est de vous proposer une solution adaptée à vos besoins.
-Nous mettons notre engagement et notre expérience à votre disposition.
-
-Pour obtenir davantage d'informations, contactez-nous directement.
-
-Merci pour votre confiance !`;
-        }
-
-    } else {
-
-        const opening = tone === "professional"
-            ? `Discover ${product}!`
-            : tone === "persuasive"
-            ? `Looking for a solution? Discover ${product}!`
-            : tone === "friendly"
-            ? `Hello everyone! Let us introduce ${product}.`
-            : `A new opportunity is here with ${product}!`;
-
-        content = `${opening}
-
-${description}
-
-${audience ? "This message is for: " + audience + ".\n" : ""}
-Available now!
-
-Contact us to learn more.
-
-#Marketing #Business #Entrepreneurship`;
-
-        if (length === "medium") {
-            content += `
-
-Don't wait to discover the benefits of our offer.
-Share this post with your friends and contacts!`;
-        }
-
-        if (length === "long") {
-            content += `
-
-Our goal is to provide a solution that meets your needs.
-We are committed to offering you a useful service.
-
-For more information, contact us directly.
-
-Thank you for your trust!`;
-        }
-    }
-
-    content += `\n\n${platform}`;
-
-    const result = document.getElementById("result");
-    result.textContent = content;
-    result.dataset.generated = "true";
+if(!enabled){
+loading.innerHTML=`<h2>${words[lang].disabled}</h2><a href="dashboard.html">${words[lang].back}</a>`;
+return;
 }
 
-async function copyResult() {
+loading.style.display="none";
+app.style.display="block";
 
-    const result = document.getElementById("result").textContent;
-
-    try {
-        await navigator.clipboard.writeText(result);
-        alert(translations[currentLanguage].copied);
-    } catch (error) {
-        alert("Copy failed. Please select and copy the text manually.");
-    }
+}catch(error){
+console.error(error);
+loading.innerHTML=`<h2>${words[lang].connection}</h2><a href="dashboard.html">${words[lang].back}</a>`;
+}
 }
 
-function downloadResult() {
+function generateContent(){
+const w=words[lang];
+const business=document.getElementById("business").value.trim();
+const description=document.getElementById("description").value.trim();
+const audience=document.getElementById("audience").value.trim();
+const extra=document.getElementById("extra").value.trim();
+const category=document.getElementById("category").value;
+const objective=document.getElementById("objective").value;
+const tone=document.getElementById("tone").value;
+const length=document.getElementById("length").value;
 
-    const result = document.getElementById("result").textContent;
-
-    const blob = new Blob([result], {
-        type: "text/plain;charset=utf-8"
-    });
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "smartbiz-marketing.txt";
-    link.click();
-
-    URL.revokeObjectURL(url);
+if(!business||!description){
+alert(w.error);
+return;
 }
 
-document.getElementById("language").addEventListener("change", updateLanguage);
+const data={business,description,audience,extra,category,objective,tone,length};
+lastContent=buildContent(data);
+document.getElementById("result").textContent=lastContent;
+}
+
+function buildContent(d){
+const fr=lang==="fr";
+const short=d.length==="short";
+const long=d.length==="long";
+
+const objectiveText=fr?{
+sales:"encourager les ventes",
+visibility:"développer la visibilité",
+launch:"faire connaître une nouvelle offre",
+engagement:"encourager les échanges avec le public",
+loyalty:"renforcer la relation avec les clients"
+}:{
+sales:"encourage sales",
+visibility:"increase visibility",
+launch:"introduce a new offer",
+engagement:"encourage audience interaction",
+loyalty:"strengthen customer relationships"
+};
+
+const toneText=fr?{
+professional:"Adoptez un ton clair, professionnel et crédible.",
+persuasive:"Mettez en avant les bénéfices et donnez envie de passer à l'action.",
+friendly:"Utilisez un ton chaleureux, simple et proche du public.",
+creative:"Utilisez une approche originale et mémorable.",
+premium:"Adoptez une communication élégante et soignée."
+}:{
+professional:"Use a clear, professional and credible tone.",
+persuasive:"Highlight benefits and encourage action.",
+friendly:"Use a warm, simple and approachable tone.",
+creative:"Use an original and memorable approach.",
+premium:"Use elegant and polished communication."
+};
+
+const heading=fr?"DÉCOUVREZ":"DISCOVER";
+const call=fr?"Contactez-nous pour obtenir plus d'informations.":"Contact us to get more information.";
+const audienceLine=d.audience?(fr?"Public concerné : ":"Target audience: ")+d.audience+".":"";
+const extraLine=d.extra?(fr?"Informations complémentaires : ":"Additional information: ")+d.extra:"";
+
+let content="";
+
+if(d.category==="calendar"){
+const days=long?30:short?7:15;
+content=fr?`CALENDRIER ÉDITORIAL — ${d.business}\n\nObjectif : ${objectiveText[d.objective]}\nPublic cible : ${d.audience||"À définir"}\n\n`:`EDITORIAL CALENDAR — ${d.business}\n\nObjective: ${objectiveText[d.objective]}\nTarget audience: ${d.audience||"To define"}\n\n`;
+for(let i=1;i<=days;i++){
+content+=(fr?`Jour ${i}`:`Day ${i}`)+": "+(fr?
+["Présenter votre activité et votre histoire.","Partager un conseil utile à votre public.","Mettre en avant un avantage de votre offre.","Répondre à une question fréquente.","Présenter un témoignage réel de client, avec son accord.","Expliquer comment fonctionne votre produit.","Inviter le public à vous contacter."][(i-1)%7]:
+["Introduce your business and its story.","Share a useful tip with your audience.","Highlight a benefit of your offer.","Answer a frequently asked question.","Share a genuine customer testimonial with permission.","Explain how your product works.","Invite your audience to contact you."][(i-1)%7])+"\n\n";
+}
+return content;
+}
+
+if(d.category==="campaign"){
+return (fr?"PLAN DE CAMPAGNE MARKETING":"MARKETING CAMPAIGN PLAN")+
+`\n${d.business}\n\n`+
+(fr?"1. OBJECTIF\n":"1. OBJECTIVE\n")+objectiveText[d.objective]+
+`\n\n${fr?"2. PUBLIC CIBLE\n":"2. TARGET AUDIENCE\n"}${d.audience|| (fr?"À définir":"To be defined")}`+
+`\n\n${fr?"3. POSITIONNEMENT\n":"3. POSITIONING\n"}${d.description}`+
+`\n\n${fr?"4. MESSAGES CLÉS\n":"4. KEY MESSAGES\n"}\n• ${fr?"Présenter clairement l'offre":"Clearly present the offer"}\n• ${fr?"Expliquer les bénéfices réels":"Explain genuine benefits"}\n• ${fr?"Répondre aux questions du public":"Answer audience questions"}\n\n${fr?"5. CANAUX DE COMMUNICATION\n":"5. COMMUNICATION CHANNELS\n"}Facebook, Instagram, WhatsApp Business, TikTok (selon votre public).\n\n${fr?"6. APPEL À L'ACTION\n":"6. CALL TO ACTION\n"}${call}\n\n${extraLine}`;
+}
+
+if(d.category==="brand"){
+return (fr?"STRATÉGIE DE MARQUE":"BRAND STRATEGY")+`\n${d.business}\n\n`+
+(fr?"IDENTITÉ\n":"IDENTITY\n")+d.description+
+`\n\n${fr?"PUBLIC CIBLE\n":"TARGET AUDIENCE\n"}${d.audience||"À définir"}\n\n`+
+(fr?"POSITIONNEMENT\n":"POSITIONING\n")+ (fr?"Votre marque doit communiquer clairement sa proposition de valeur, ses différences et les besoins auxquels elle répond.":"Your brand should clearly communicate its value proposition, differentiators and the needs it addresses.")+
+`\n\n${fr?"TON DE COMMUNICATION\n":"COMMUNICATION TONE\n"}${toneText[d.tone]}\n\n`+
+(fr?"OBJECTIF\n":"OBJECTIVE\n")+objectiveText[d.objective]+
+`\n\n${fr?"CONSEIL\n":"RECOMMENDATION\n"}${fr?"Utilisez une identité visuelle cohérente et un message reconnaissable sur tous vos canaux.":"Use a consistent visual identity and recognizable message across all channels."}`;
+}
+
+const intros=fr?{
+professional:`${heading} ${d.business} !`,
+persuasive:`Vous cherchez une solution intéressante ? Découvrez ${d.business} !`,
+friendly:`Bonjour à tous ! Nous sommes heureux de vous présenter ${d.business}.`,
+creative:`Et si vous découvriez une nouvelle façon de faire ? ${d.business} est à découvrir !`,
+premium:`Découvrez l'univers de ${d.business}, pensé pour répondre à vos attentes.`
+}:{
+professional:`${heading} ${d.business}!`,
+persuasive:`Looking for a valuable solution? Discover ${d.business}!`,
+friendly:`Hello everyone! We are pleased to introduce ${d.business}.`,
+creative:`What if there were a new way to do things? Discover ${d.business}!`,
+premium:`Discover the world of ${d.business}, designed with your expectations in mind.`
+};
+
+const platform={
+facebook:"Facebook",
+instagram:"Instagram",
+tiktok:"TikTok",
+whatsapp:"WhatsApp Business",
+advert:fr?"Publicité commerciale":"Commercial advertisement",
+product:fr?"Description de produit":"Product description",
+email:fr?"Email marketing":"Marketing email"
+};
+
+let title=fr?"CONTENU MARKETING":"MARKETING CONTENT";
+let body="";
+
+if(d.category==="product"){
+body=fr?
+`PRÉSENTATION\n${d.business}\n\nDESCRIPTION\n${d.description}\n\nPOUR QUI ?\n${d.audience||"Pour les personnes intéressées par cette offre."}\n\nPOURQUOI S'Y INTÉRESSER ?\nPrésentez ici les caractéristiques et les avantages réels de votre produit. Expliquez clairement ce que le client peut en attendre.\n\nINFORMATIONS PRATIQUES\n${d.extra||"Ajoutez ici le prix, les conditions et les moyens de contact."}\n\nCONTACT\n${call}`:
+`INTRODUCTION\n${d.business}\n\nDESCRIPTION\n${d.description}\n\nWHO IS IT FOR?\n${d.audience||"For people interested in this offer."}\n\nWHY CONSIDER IT?\nPresent the real features and benefits of your product. Clearly explain what customers can expect.\n\nPRACTICAL INFORMATION\n${d.extra||"Add the price, conditions and contact details here."}\n\nCONTACT\n${call}`;
+}else if(d.category==="email"){
+body=fr?
+`OBJET : Découvrez ${d.business}\n\nBonjour,\n\nNous souhaitons vous présenter ${d.business}.\n\n${d.description}\n\nCette offre s'adresse notamment à : ${d.audience||"notre public intéressé"}.\n\n${extraLine}\n\nN'hésitez pas à nous contacter pour obtenir davantage d'informations.\n\nCordialement,\n${d.business}`:
+`SUBJECT: Discover ${d.business}\n\nHello,\n\nWe would like to introduce ${d.business}.\n\n${d.description}\n\nThis offer is intended for: ${d.audience||"our interested audience"}.\n\n${extraLine}\n\nFeel free to contact us for more information.\n\nBest regards,\n${d.business}`;
+}else if(d.category==="tiktok"){
+body=fr?
+`SCRIPT VIDÉO — ${d.business}\n\nSCÈNE 1 — ACCROCHE\n${intros[d.tone]}\n\nSCÈNE 2 — PRÉSENTATION\n${d.description}\n\nSCÈNE 3 — PUBLIC CIBLE\n${audienceLine}\n\nSCÈNE 4 — APPEL À L'ACTION\n${call}\n\nTEXTE À L'ÉCRAN\n${d.business} | Découvrez notre offre\n\nLÉGENDE\n${d.description}\n\n#TikTok #Business #Découverte`:
+`VIDEO SCRIPT — ${d.business}\n\nSCENE 1 — HOOK\n${intros[d.tone]}\n\nSCENE 2 — INTRODUCTION\n${d.description}\n\nSCENE 3 — TARGET AUDIENCE\n${audienceLine}\n\nSCENE 4 — CALL TO ACTION\n${call}\n\nON-SCREEN TEXT\n${d.business} | Discover our offer\n\nCAPTION\n${d.description}\n\n#TikTok #Business #Discover`;
+}else{
+body=intros[d.tone]+"\n\n"+d.description+"\n\n"+audienceLine+"\n\n"+
+(fr?"NOTRE OBJECTIF\n":"OUR OBJECTIVE\n")+objectiveText[d.objective]+"\n\n"+
+(fr?"POURQUOI NOUS CONTACTER ?\n":"WHY CONTACT US?\n")+
+(fr?"Pour découvrir les caractéristiques de notre offre, poser vos questions et obtenir des informations adaptées à vos besoins.":"To learn about our offer, ask questions and get information suited to your needs.")+"\n\n"+
+extraLine+"\n\n"+call+"\n\n";
+if(d.category==="advert")body=(fr?"PUBLICITÉ — ":"ADVERTISEMENT — ")+d.business+"\n\n"+body;
+if(d.category==="whatsapp")body=(fr?"MESSAGE WHATSAPP\n\n":"WHATSAPP MESSAGE\n\n")+body;
+if(d.category==="instagram")body=(fr?"LÉGENDE INSTAGRAM\n\n":"INSTAGRAM CAPTION\n\n")+body;
+if(d.category==="facebook")body=(fr?"PUBLICATION FACEBOOK\n\n":"FACEBOOK POST\n\n")+body;
+}
+
+if(!short){
+body+="\n\n"+(fr?"NOTRE ENGAGEMENT\n":"OUR COMMITMENT\n")+
+(fr?"Nous souhaitons vous apporter une information claire et vous aider à découvrir une offre qui correspond à vos attentes.":"We aim to provide clear information and help you discover an offer that matches your expectations.")+
+"\n\n"+(fr?"PASSEZ À L'ACTION\n":"TAKE ACTION\n")+call;
+}
+if(long){
+body+="\n\n"+(fr?"CONSEIL DE COMMUNICATION\n":"COMMUNICATION TIP\n")+
+(fr?"Adaptez le message à votre public, utilisez des informations vérifiables et ajoutez une photo ou une vidéo pertinente. Répondez aux commentaires et aux questions pour entretenir la relation avec votre audience.":"Adapt the message to your audience, use verifiable information and add a relevant photo or video. Respond to comments and questions to build relationships with your audience.")+
+"\n\n"+(fr?"HASHTAGS SUGGÉRÉS\n":"SUGGESTED HASHTAGS\n")+"#Business #Marketing #Entrepreneuriat #Innovation";
+}
+return title+"\n"+platform[d.category]+"\n\n"+body;
+}
+
+async function copyContent(){
+if(!lastContent){alert(words[lang].placeholder);return;}
+try{
+await navigator.clipboard.writeText(lastContent);
+alert(words[lang].copied);
+}catch(e){
+alert("Copy unavailable. Select the text and copy it manually.");
+}
+}
+
+function downloadContent(){
+if(!lastContent)return;
+const blob=new Blob([lastContent],{type:"text/plain;charset=utf-8"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="SmartBiz-Marketing.txt";
+a.click();
+URL.revokeObjectURL(url);
+}
+
+function clearForm(){
+["business","description","audience","extra"].forEach(id=>{
+document.getElementById(id).value="";
+});
+lastContent="";
+document.getElementById("result").textContent=words[lang].placeholder;
+}
 
 updateLanguage();
 checkUser();
-
 </script>
-
 </body>
 </html>
