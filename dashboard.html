@@ -1130,15 +1130,9 @@ initializeDashboard();
     ) {
         document.body.classList.add("dark");
     }
-
-    // Compter tous les outils accessibles
-    const actualTools =
-        document.querySelectorAll(
-            ".tools .tool-card[href]"
-        ).length;
-
-    document.getElementById("availableCount").textContent =
-        actualTools;
+// Nombre total d'outils disponibles
+document.getElementById("availableCount").textContent = "13";
+    
 
     applyLanguage();
 
