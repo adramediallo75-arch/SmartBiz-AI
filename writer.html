@@ -1,38 +1,85 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartBiz AI Writer</title><style>
+<title>SmartBiz AI | Professional Writer</title>
+
+<style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5fa;color:#172033}
-header{background:#101d3a;color:white;padding:22px 16px;text-align:center}
-header h1{margin:0 0 8px;font-size:27px}
-header p{margin:0;color:#d8e2ff}
-.container{max-width:850px;margin:25px auto;padding:0 15px}
-.card{background:white;padding:22px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 15px #17203312}
-h2{margin-top:0;color:#172b55}
-label{display:block;font-weight:bold;margin:15px 0 7px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:8px;font-size:15px;background:white}
-textarea{min-height:115px;resize:vertical}
-button{border:0;padding:13px 18px;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;margin:7px 5px 0 0}
-.primary{background:#1769e0;color:white;width:100%;margin-top:20px}
-.secondary{background:#e8efff;color:#17458d}
-.output{white-space:pre-wrap;line-height:1.7;font-size:15px;overflow-wrap:anywhere}
-.notice{font-size:13px;color:#68748a;line-height:1.5}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f3f6fc;color:#172033;
+}
+header{
+ background:linear-gradient(120deg,#101d3a,#1769e0);
+ color:white;padding:30px 18px;text-align:center;
+}
+header h1{margin:0 0 8px;font-size:29px}
+header p{margin:0;color:#dce8ff}
+.container{max-width:900px;margin:28px auto;padding:0 15px}
+.card{
+ background:white;padding:24px;border-radius:16px;
+ margin-bottom:20px;
+ box-shadow:0 5px 20px #17203312;
+}
+h2{color:#17356d;margin-top:0}
+label{display:block;font-weight:bold;margin:17px 0 7px}
+input,select,textarea{
+ width:100%;padding:13px;border:1px solid #ccd5e4;
+ border-radius:9px;font-size:15px;background:white;
+}
+textarea{min-height:120px;resize:vertical}
+button{
+ border:0;padding:13px 18px;border-radius:9px;
+ font-size:14px;font-weight:bold;cursor:pointer;
+ margin:7px 5px 0 0;
+}
+.primary{background:#1769e0;color:white;width:100%;margin-top:22px}
+.secondary{background:#e9f0ff;color:#17458d}
+.danger{background:#fff0f0;color:#b42318}
+button:hover{opacity:.88}
+.notice{font-size:13px;color:#68748a;line-height:1.6}
 #result{display:none}
-footer{text-align:center;color:#7a8495;padding:20px}
+.output{
+ white-space:pre-wrap;line-height:1.8;font-size:15px;
+ overflow-wrap:anywhere;padding:18px;
+ background:#f7f9fd;border-radius:10px;
+}
+.badge{
+ display:inline-block;background:#eaf1ff;color:#1769e0;
+ padding:6px 10px;border-radius:20px;font-size:12px;
+ margin-bottom:12px;
+}
+footer{text-align:center;color:#7a8495;padding:25px}
 #app{display:none}
-</style></head><body><div id="loading" style="text-align:center;padding:60px">
+a{color:#1769e0}
+</style>
+</head>
+
+<body>
+
+<div id="loading" style="text-align:center;padding:60px">
 <h2>Loading SmartBiz AI...</h2>
 <p>Please wait.</p>
-</div><div id="app"><header>
+</div>
+
+<div id="app">
+
+<header>
 <h1>✍️ SmartBiz AI Writer</h1>
 <p>Your Business, Smarter with AI.</p>
-</header><div class="container"><div class="card">
-<h2>Create professional business content</h2>
-<p>Generate structured content for your business, products and customers.</p><label>What do you want to create?</label>
-<select id="type">
+</header>
 
+<div class="container">
+
+<div class="card">
+<span class="badge">PROFESSIONAL CONTENT STUDIO</span>
+<h2>Create professional content</h2>
+<p>Prepare business documents, marketing messages and professional communications.</p>
+
+<label>Content category</label>
+<select id="type">
 <option value="facebook">Facebook Post</option>
 <option value="instagram">Instagram Caption</option>
 <option value="advertisement">Business Advertisement</option>
@@ -40,107 +87,127 @@ footer{text-align:center;color:#7a8495;padding:20px}
 <option value="email">Professional Email</option>
 <option value="blog">Blog Article</option>
 <option value="presentation">Business Presentation</option>
-<option value="marketing">Marketing Message</option>
-</select><label>Language</label>
-<select id="language">
+<option value="marketing">Marketing Strategy Message</option>
+<option value="letter">Professional Letter</option>
+<option value="proposal">Business Proposal</option>
+<option value="report">Business Report</option>
+<option value="cv">Professional Profile / CV Summary</option>
+<option value="motivation">Motivation Letter</option>
+</select>
 
+<label>Language</label>
+<select id="language">
 <option value="en">English</option>
 <option value="fr">French</option>
-</select><label>Writing Style</label>
+</select>
+
+<label>Writing tone</label>
 <select id="style">
-
 <option value="professional">Professional</option>
-<option value="creative">Creative</option>
+<option value="formal">Formal</option>
 <option value="persuasive">Persuasive</option>
+<option value="creative">Creative</option>
 <option value="friendly">Friendly</option>
-</select><label>Content Length</label>
-<select id="length">
+</select>
 
+<label>Content length</label>
+<select id="length">
 <option value="short">Short</option>
 <option value="medium" selected>Medium</option>
-<option value="long">Long</option>
-</select><label>Business or brand name</label>
+<option value="long">Detailed</option>
+</select>
+
+<label>Business or brand name</label>
 <input id="brand" placeholder="Example: SmartBiz AI">
 
 <label>Target audience</label>
 <input id="audience" placeholder="Example: Entrepreneurs, customers, companies">
 
 <label>Product, service or subject</label>
-<input id="subject" placeholder="What is your content about?">
+<input id="subject" placeholder="Enter your subject">
 
 <label>Describe your idea and important details</label>
+<textarea id="idea" placeholder="Explain your objectives, offer, benefits, important information..."></textarea>
 
-<textarea id="idea" placeholder="Explain what you want to communicate, your offer, benefits, price or objective..."></textarea><label>Call to action (optional)</label>
-<input id="action" placeholder="Example: Contact us today, Order now, Learn more">
+<label>Call to action (optional)</label>
+<input id="action" placeholder="Example: Contact us today">
 
-<button class="primary" onclick="generateContent()">✨ Generate Professional Content</button>
+<button class="primary" onclick="generateContent()">
+✨ Generate Professional Content
+</button>
 
-<p class="notice">This version uses built-in content templates. Real AI generation will be connected in a later update.</p>
-</div><div class="card" id="result">
+<p class="notice">
+This version uses built-in writing templates. Real AI generation will require a secure AI service connection.
+</p>
+</div>
+
+<div class="card" id="result">
 <h2>Generated Content</h2>
 <div id="output" class="output"></div>
-<button class="secondary" onclick="copyContent()">📋 Copy Content</button>
-<button class="secondary" onclick="generateContent()">🔄 Regenerate</button>
-</div></div><footer>SmartBiz AI – Your Business, Smarter with AI.</footer>
-</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
 
+<button class="secondary" onclick="copyContent()">📋 Copy</button>
+<button class="secondary" onclick="downloadContent()">⬇️ Download TXT</button>
+<button class="secondary" onclick="generateContent()">🔄 Regenerate</button>
+<button class="danger" onclick="clearResult()">✖ Clear</button>
+</div>
+
+<div style="text-align:center;margin:20px">
+<a href="dashboard.html">← Back to Dashboard</a>
+</div>
+
+</div>
+
+<footer>
+SmartBiz AI | Your Business, Smarter with AI.
+</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
 const loading=document.getElementById("loading");
 const app=document.getElementById("app");
 
 async function checkUser(){
+ try{
+  if(typeof supabaseClient==="undefined"){
+   throw new Error("Supabase unavailable");
+  }
 
-try{
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error)throw error;
 
-if(typeof supabaseClient==="undefined"){
-throw new Error("Supabase client unavailable");
-}
+  if(!data.session){
+   window.location.replace("login.html");
+   return;
+  }
 
-const {data,error}=await supabaseClient.auth.getSession();
+  const {data:enabled,error:toolError}=
+  await supabaseClient.rpc("check_ai_tool",{
+   p_tool_key:"writer"
+  });
 
-if(error)throw error;
+  if(toolError)throw toolError;
 
-if(!data.session){
-window.location.replace("login.html");
-return;
-}
+  if(enabled!==true){
+   loading.innerHTML=`
+   <h2>Temporarily unavailable</h2>
+   <p>AI Writer is currently disabled.</p>
+   <a href="dashboard.html">Return to Dashboard</a>`;
+   return;
+  }
 
-// Check whether AI Writer is enabled
-const {data:enabled,error:toolError}=
-await supabaseClient.rpc("check_ai_tool",{
-p_tool_key:"writer"
-});
+  loading.style.display="none";
+  app.style.display="block";
 
-if(toolError){
-throw toolError;
-}
-
-if(enabled!==true){
-
-loading.innerHTML=`
-<div style="max-width:450px;margin:auto;padding:25px">
-<h2>Temporarily unavailable</h2>
-<p>AI Writer is currently disabled by the administrator.</p>
-<a href="dashboard.html">Return to Dashboard</a>
-</div>`;
-
-return;
-}
-
-loading.style.display="none";
-app.style.display="block";
-
-}catch(error){
-
-console.error("Writer access error:",error);
-
-loading.innerHTML=`
-<h2>Connection error</h2>
-<p>Unable to verify AI Writer availability.</p>
-<p>Please refresh the page or try again later.</p>
-<a href="dashboard.html">Return to Dashboard</a>`;
-
-}
-
+ }catch(error){
+  console.error(error);
+  loading.innerHTML=`
+  <h2>Connection error</h2>
+  <p>Unable to verify access.</p>
+  <a href="dashboard.html">Return to Dashboard</a>`;
+ }
 }
 
 checkUser();
@@ -149,121 +216,179 @@ let lastContent="";
 
 function generateContent(){
 
-const type=document.getElementById("type").value;
-const lang=document.getElementById("language").value;
-const style=document.getElementById("style").value;
-const length=document.getElementById("length").value;
+ const type=document.getElementById("type").value;
+ const lang=document.getElementById("language").value;
+ const style=document.getElementById("style").value;
+ const length=document.getElementById("length").value;
 
-const brand=document.getElementById("brand").value.trim()||"Our Business";
-const audience=document.getElementById("audience").value.trim()||"our customers";
-const subject=document.getElementById("subject").value.trim();
-const idea=document.getElementById("idea").value.trim();
-const action=document.getElementById("action").value.trim();
+ const brand=document.getElementById("brand").value.trim()||"Our Business";
+ const audience=document.getElementById("audience").value.trim()||"our customers";
+ const subject=document.getElementById("subject").value.trim();
+ const idea=document.getElementById("idea").value.trim();
+ const action=document.getElementById("action").value.trim();
 
-if(!subject||!idea){
-alert(lang==="fr"?"Veuillez remplir le sujet et décrire votre idée.":"Please enter the subject and describe your idea.");
-return;
-}
+ const fr=lang==="fr";
 
-const fr=lang==="fr";
+ if(!subject||!idea){
+  alert(fr?
+  "Veuillez remplir le sujet et les détails de votre idée.":
+  "Please enter the subject and describe your idea.");
+  return;
+ }
 
-const opening={
-professional:fr?"Nous sommes heureux de vous présenter":"We are pleased to introduce",
-creative:fr?"Découvrez une nouvelle façon de":"Discover a new way to",
-persuasive:fr?"Vous recherchez une solution efficace pour":"Are you looking for an effective way to",
-friendly:fr?"Bonjour à tous ! Aujourd'hui, nous souhaitons vous présenter":"Hello everyone! Today, we would like to introduce"
-};
+ const words={
+  professional:fr?"Nous avons le plaisir de vous présenter":"We are pleased to present",
+  formal:fr?"Nous souhaitons porter à votre attention":"We would like to bring to your attention",
+  persuasive:fr?"Découvrez les avantages de":"Discover the benefits of",
+  creative:fr?"Découvrez une nouvelle opportunité autour de":"Discover a new opportunity with",
+  friendly:fr?"Nous sommes heureux de partager avec vous":"We are happy to share with you"
+ };
 
-const call=action||(fr?"Contactez-nous pour en savoir plus.":"Contact us to learn more.");
+ const cta=action||(fr?
+ "Contactez-nous pour obtenir davantage d'informations.":
+ "Contact us for more information.");
 
-let detail=idea;
+ const intro=words[style]+" "+subject+".";
+ const details=idea;
 
-if(length==="long"){
-detail=idea+"\n\n"+(fr?
-"Notre objectif est de proposer une solution adaptée aux besoins de notre public, en mettant l'accent sur la qualité, la valeur et la satisfaction des clients.":
-"Our goal is to provide a solution adapted to our audience's needs, with a focus on quality, value and customer satisfaction.");
-}
+ const benefit=fr?
+ "Notre approche vise à proposer une réponse adaptée aux besoins du public, avec une attention particulière portée à la qualité, à la clarté et à la satisfaction des clients.":
+ "Our approach focuses on addressing audience needs, with particular attention to quality, clarity and customer satisfaction.";
 
-let content="";
+ const conclusion=fr?
+ "Une communication claire et une bonne préparation contribuent à construire une relation professionnelle durable.":
+ "Clear communication and proper preparation help build lasting professional relationships.";
 
-switch(type){
+ let content="";
 
-case "facebook":
-content=fr?
-`${brand}\n\n${opening[style]} ${subject} !\n\n${detail}\n\nNotre engagement : apporter de la valeur à ${audience}.\n\n${call}\n\n#Entreprise #Innovation #Business`:
-`${brand}\n\n${opening[style]} ${subject}!\n\n${detail}\n\nOur commitment is to bring value to ${audience}.\n\n${call}\n\n#Business #Innovation #Entrepreneurship`;
-break;
+ const titles={
+  facebook:fr?"PUBLICATION PROFESSIONNELLE":"PROFESSIONAL POST",
+  instagram:fr?"LÉGENDE INSTAGRAM":"INSTAGRAM CAPTION",
+  advertisement:fr?"ANNONCE COMMERCIALE":"BUSINESS ADVERTISEMENT",
+  product:fr?"DESCRIPTION DU PRODUIT":"PRODUCT DESCRIPTION",
+  email:fr?"COURRIEL PROFESSIONNEL":"PROFESSIONAL EMAIL",
+  blog:fr?"ARTICLE":"BLOG ARTICLE",
+  presentation:fr?"PRÉSENTATION":"BUSINESS PRESENTATION",
+  marketing:fr?"MESSAGE MARKETING":"MARKETING MESSAGE",
+  letter:fr?"LETTRE PROFESSIONNELLE":"PROFESSIONAL LETTER",
+  proposal:fr?"PROPOSITION COMMERCIALE":"BUSINESS PROPOSAL",
+  report:fr?"RAPPORT PROFESSIONNEL":"BUSINESS REPORT",
+  cv:fr?"PROFIL PROFESSIONNEL":"PROFESSIONAL PROFILE",
+  motivation:fr?"LETTRE DE MOTIVATION":"MOTIVATION LETTER"
+ };
 
-case "instagram":
-content=fr?
-`✨ ${subject}\n\n${detail}\n\n💡 Une solution pensée pour ${audience}.\n\n📩 ${call}\n\n#Business #Entrepreneuriat #Innovation #Entrepreneur`:
-`✨ ${subject}\n\n${detail}\n\n💡 A solution designed for ${audience}.\n\n📩 ${call}\n\n#Business #Entrepreneurship #Innovation #Success`;
-break;
+ const heading=titles[type];
 
-case "advertisement":
-content=fr?
-`📢 ${brand.toUpperCase()} – ${subject.toUpperCase()}\n\n${opening[style]} ${subject}.\n\nCE QUE NOUS PROPOSONS\n${detail}\n\nPOUR QUI ?\nNotre offre s'adresse à ${audience}.\n\nPOURQUOI NOUS CHOISIR ?\n• Une présentation claire de notre offre.\n• Une attention portée aux besoins des clients.\n• Un engagement envers la qualité du service.\n\n📞 ${call}\n\n${brand}`:
-`📢 ${brand.toUpperCase()} – ${subject.toUpperCase()}\n\n${opening[style]} ${subject}.\n\nWHAT WE OFFER\n${detail}\n\nWHO IS IT FOR?\nOur offer is designed for ${audience}.\n\nWHY CHOOSE US?\n• Clear information about our offer.\n• Attention to customer needs.\n• Commitment to service quality.\n\n📞 ${call}\n\n${brand}`;
-break;
+ switch(type){
 
-case "product":
-content=fr?
-`FICHE PRODUIT : ${subject}\n\nMarque : ${brand}\nPublic cible : ${audience}\n\nPRÉSENTATION\n${detail}\n\nAVANTAGES\n• Une solution répondant à un besoin précis.\n• Une proposition adaptée au public ciblé.\n• Une présentation claire de sa valeur.\n\nINFORMATIONS IMPORTANTES\nContactez notre équipe pour connaître les caractéristiques et la disponibilité.\n\n${call}`:
-`PRODUCT DESCRIPTION: ${subject}\n\nBrand: ${brand}\nTarget audience: ${audience}\n\nOVERVIEW\n${detail}\n\nKEY BENEFITS\n• Designed to address a specific need.\n• A proposal adapted to the target audience.\n• Clear presentation of its value.\n\nMORE INFORMATION\nContact our team for specifications and availability.\n\n${call}`;
-break;
+ case "facebook":
+ case "instagram":
+ case "advertisement":
+ case "marketing":
+ content=
+ `${brand.toUpperCase()}\n\n${heading}\n\n${intro}\n\n${details}\n\n${benefit}\n\n${cta}\n\n#Business #Innovation #Entrepreneurship`;
+ break;
 
-case "email":
-content=fr?
-`Objet : Informations concernant ${subject}\n\nBonjour,\n\nJe vous contacte au nom de ${brand} afin de vous présenter ${subject}.\n\n${detail}\n\nCette proposition pourrait intéresser ${audience}.\n\nJe reste disponible pour toute information complémentaire ou pour échanger sur les prochaines étapes.\n\n${call}\n\nCordialement,\n${brand}`:
-`Subject: Information about ${subject}\n\nDear Sir/Madam,\n\nI am contacting you on behalf of ${brand} to introduce ${subject}.\n\n${detail}\n\nThis proposal may be relevant to ${audience}.\n\nPlease feel free to contact us for further information or to discuss the next steps.\n\n${call}\n\nKind regards,\n${brand}`;
-break;
+ case "product":
+ content=
+ `${heading}\n\nPRODUCT / SERVICE: ${subject}\nBRAND: ${brand}\nTARGET AUDIENCE: ${audience}\n\nOVERVIEW\n${details}\n\nKEY VALUE\n${benefit}\n\nFURTHER INFORMATION\nContact our team for verified specifications, pricing and availability.\n\n${cta}`;
+ if(fr)content=
+ `${heading}\n\nPRODUIT / SERVICE : ${subject}\nMARQUE : ${brand}\nPUBLIC CIBLE : ${audience}\n\nPRÉSENTATION\n${details}\n\nVALEUR PROPOSÉE\n${benefit}\n\nINFORMATIONS COMPLÉMENTAIRES\nContactez notre équipe pour connaître les caractéristiques, les prix et la disponibilité.\n\n${cta}`;
+ break;
 
-case "blog":
-content=fr?
-`${subject}\n\nINTRODUCTION\nDans un environnement professionnel en constante évolution, ${subject.toLowerCase()} représente un sujet important pour ${audience}.\n\n1. COMPRENDRE LE SUJET\n${detail}\n\n2. LES POINTS IMPORTANTS\nIl est essentiel de définir clairement les objectifs, de comprendre les besoins du public et de proposer une démarche cohérente.\n\n3. CONSEILS PRATIQUES\n• Identifier les besoins prioritaires.\n• Préparer une stratégie adaptée.\n• Suivre les résultats.\n• Améliorer progressivement les actions.\n\nCONCLUSION\nUne bonne préparation permet de mieux organiser ses activités et de prendre des décisions adaptées.\n\n${call}\n\nArticle préparé par ${brand}.`:
-`${subject}\n\nINTRODUCTION\nIn a constantly evolving business environment, ${subject.toLowerCase()} is an important topic for ${audience}.\n\n1. UNDERSTANDING THE TOPIC\n${detail}\n\n2. KEY CONSIDERATIONS\nIt is important to define clear objectives, understand audience needs and develop a consistent approach.\n\n3. PRACTICAL TIPS\n• Identify priorities.\n• Prepare an appropriate strategy.\n• Monitor results.\n• Improve your actions over time.\n\nCONCLUSION\nGood preparation helps businesses organize their activities and make informed decisions.\n\n${call}\n\nArticle prepared by ${brand}.`;
-break;
+ case "email":
+ content=fr?
+ `Objet : ${subject}\n\nMadame, Monsieur,\n\nJe vous contacte au nom de ${brand} au sujet de ${subject}.\n\n${details}\n\nCette proposition pourrait présenter un intérêt pour ${audience}.\n\nJe reste à votre disposition pour toute information complémentaire et pour échanger sur les prochaines étapes.\n\n${cta}\n\nCordialement,\n${brand}`:
+ `Subject: ${subject}\n\nDear Sir or Madam,\n\nI am writing on behalf of ${brand} regarding ${subject}.\n\n${details}\n\nThis proposal may be of interest to ${audience}.\n\nI remain available to provide further information and discuss the next steps.\n\n${cta}\n\nKind regards,\n${brand}`;
+ break;
 
-case "presentation":
-content=fr?
-`PRÉSENTATION : ${subject}\n${brand}\n\nDIAPOSITIVE 1 – INTRODUCTION\nPrésentation de ${subject}.\n\nDIAPOSITIVE 2 – CONTEXTE\nPublic concerné : ${audience}.\n\nDIAPOSITIVE 3 – DESCRIPTION\n${detail}\n\nDIAPOSITIVE 4 – OBJECTIFS\n• Répondre aux besoins identifiés.\n• Présenter une proposition claire.\n• Développer une relation durable avec les clients.\n\nDIAPOSITIVE 5 – ACTIONS\n• Organiser les activités.\n• Communiquer auprès du public.\n• Suivre les résultats.\n\nDIAPOSITIVE 6 – CONCLUSION\n${call}\n\n${brand}`:
-`PRESENTATION: ${subject}\n${brand}\n\nSLIDE 1 – INTRODUCTION\nIntroduction to ${subject}.\n\nSLIDE 2 – CONTEXT\nTarget audience: ${audience}.\n\nSLIDE 3 – DESCRIPTION\n${detail}\n\nSLIDE 4 – OBJECTIVES\n• Address identified needs.\n• Present a clear proposal.\n• Build lasting customer relationships.\n\nSLIDE 5 – ACTION PLAN\n• Organize activities.\n• Communicate with the audience.\n• Monitor results.\n\nSLIDE 6 – CONCLUSION\n${call}\n\n${brand}`;
-break;
+ case "blog":
+ content=fr?
+ `${subject}\n\nINTRODUCTION\n${intro}\n\n1. PRÉSENTATION DU SUJET\n${details}\n\n2. POINTS ESSENTIELS\n${benefit}\n\n3. RECOMMANDATIONS\n• Définir clairement les objectifs.\n• Identifier les besoins prioritaires.\n• Préparer une démarche adaptée.\n• Évaluer les résultats et améliorer les actions.\n\nCONCLUSION\n${conclusion}\n\n${cta}\n\nArticle préparé par ${brand}.`:
+ `${subject}\n\nINTRODUCTION\n${intro}\n\n1. UNDERSTANDING THE TOPIC\n${details}\n\n2. KEY CONSIDERATIONS\n${benefit}\n\n3. PRACTICAL RECOMMENDATIONS\n• Define clear objectives.\n• Identify priority needs.\n• Develop an appropriate approach.\n• Evaluate results and improve actions.\n\nCONCLUSION\n${conclusion}\n\n${cta}\n\nArticle prepared by ${brand}.`;
+ break;
 
-case "marketing":
-content=fr?
-`MESSAGE MARKETING – ${subject}\n\nPUBLIC CIBLE\n${audience}\n\nACCROCHE\n${opening[style]} ${subject} !\n\nMESSAGE PRINCIPAL\n${detail}\n\nOBJECTIF\nPrésenter clairement notre proposition et encourager les personnes intéressées à découvrir notre offre.\n\nAPPEL À L'ACTION\n${call}\n\n${brand}`:
-`MARKETING MESSAGE – ${subject}\n\nTARGET AUDIENCE\n${audience}\n\nHOOK\n${opening[style]} ${subject}!\n\nMAIN MESSAGE\n${detail}\n\nOBJECTIVE\nClearly present our proposal and encourage interested people to discover our offer.\n\nCALL TO ACTION\n${call}\n\n${brand}`;
-break;
+ case "presentation":
+ content=fr?
+ `PRÉSENTATION : ${subject}\n${brand}\n\nDIAPOSITIVE 1 – INTRODUCTION\n${intro}\n\nDIAPOSITIVE 2 – CONTEXTE\nPublic cible : ${audience}.\n\nDIAPOSITIVE 3 – DESCRIPTION\n${details}\n\nDIAPOSITIVE 4 – OBJECTIFS\n• Répondre aux besoins identifiés.\n• Présenter une proposition claire.\n• Développer une démarche cohérente.\n\nDIAPOSITIVE 5 – VALEUR PROPOSÉE\n${benefit}\n\nDIAPOSITIVE 6 – CONCLUSION\n${cta}`:
+ `PRESENTATION: ${subject}\n${brand}\n\nSLIDE 1 – INTRODUCTION\n${intro}\n\nSLIDE 2 – CONTEXT\nTarget audience: ${audience}.\n\nSLIDE 3 – DESCRIPTION\n${details}\n\nSLIDE 4 – OBJECTIVES\n• Address identified needs.\n• Present a clear proposal.\n• Develop a consistent approach.\n\nSLIDE 5 – VALUE PROPOSITION\n${benefit}\n\nSLIDE 6 – CONCLUSION\n${cta}`;
+ break;
 
-}
+ case "letter":
+ content=fr?
+ `Objet : ${subject}\n\nMadame, Monsieur,\n\nPar la présente, je souhaite vous écrire concernant ${subject}.\n\n${details}\n\nJe reste disponible pour tout échange ou renseignement complémentaire.\n\nJe vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.\n\n${brand}`:
+ `Subject: ${subject}\n\nDear Sir or Madam,\n\nI am writing to you regarding ${subject}.\n\n${details}\n\nI remain available for any further discussion or information.\n\nYours faithfully,\n\n${brand}`;
+ break;
 
-if(length==="long"){
-content+="\n\n"+(fr?
-"NOTE : Avant publication, vérifiez les informations commerciales, les prix, les caractéristiques et les coordonnées.":
-"NOTE: Before publishing, verify all business information, prices, specifications and contact details.");
-}
+ case "proposal":
+ content=fr?
+ `PROPOSITION COMMERCIALE\n\nPrésentée par : ${brand}\nSujet : ${subject}\nPublic cible : ${audience}\n\n1. CONTEXTE\n${intro}\n\n2. PROPOSITION\n${details}\n\n3. VALEUR AJOUTÉE\n${benefit}\n\n4. PROCHAINES ÉTAPES\n• Examiner les besoins.\n• Valider les modalités.\n• Définir les prochaines actions.\n\n5. CONCLUSION\n${cta}`:
+ `BUSINESS PROPOSAL\n\nPrepared by: ${brand}\nSubject: ${subject}\nTarget audience: ${audience}\n\n1. BACKGROUND\n${intro}\n\n2. PROPOSAL\n${details}\n\n3. VALUE PROPOSITION\n${benefit}\n\n4. NEXT STEPS\n• Review requirements.\n• Confirm the terms.\n• Define the next actions.\n\n5. CONCLUSION\n${cta}`;
+ break;
 
-lastContent=content;
+ case "report":
+ content=fr?
+ `RAPPORT PROFESSIONNEL\n\nOrganisation : ${brand}\nSujet : ${subject}\n\n1. OBJET DU RAPPORT\n${intro}\n\n2. INFORMATIONS DISPONIBLES\n${details}\n\n3. OBSERVATIONS\nLes informations doivent être analysées en fonction des objectifs et du contexte de l'activité.\n\n4. RECOMMANDATIONS\n• Vérifier les données disponibles.\n• Identifier les priorités.\n• Définir les actions à mener.\n\n5. CONCLUSION\n${conclusion}`:
+ `PROFESSIONAL REPORT\n\nOrganization: ${brand}\nSubject: ${subject}\n\n1. PURPOSE\n${intro}\n\n2. AVAILABLE INFORMATION\n${details}\n\n3. OBSERVATIONS\nInformation should be assessed according to business objectives and context.\n\n4. RECOMMENDATIONS\n• Verify available data.\n• Identify priorities.\n• Define appropriate actions.\n\n5. CONCLUSION\n${conclusion}`;
+ break;
 
-document.getElementById("output").textContent=content;
-document.getElementById("result").style.display="block";
-document.getElementById("result").scrollIntoView({behavior:"smooth"});
+ case "cv":
+ content=fr?
+ `PROFIL PROFESSIONNEL\n\n${brand}\n\nOBJECTIF\nPrésenter un profil professionnel adapté à ${subject}.\n\nRÉSUMÉ\n${details}\n\nCOMPÉTENCES ET VALEUR\nCe profil met en avant les éléments pertinents pour le domaine concerné : ${audience}.\n\nOBJECTIF PROFESSIONNEL\nContribuer efficacement aux activités d'une organisation et développer ses compétences.`:
+ `PROFESSIONAL PROFILE\n\n${brand}\n\nOBJECTIVE\nPresent a professional profile relevant to ${subject}.\n\nSUMMARY\n${details}\n\nSKILLS AND VALUE\nThis profile highlights relevant strengths for ${audience}.\n\nCAREER OBJECTIVE\nContribute effectively to an organization and continue developing professional skills.`;
+ break;
 
+ case "motivation":
+ content=fr?
+ `Objet : Candidature – ${subject}\n\nMadame, Monsieur,\n\nJe souhaite vous soumettre ma candidature concernant ${subject}.\n\n${details}\n\nMotivé(e), sérieux(se) et déterminé(e), je souhaite mettre mes compétences au service de votre organisation et contribuer à ses objectifs.\n\nJe serais heureux(se) de pouvoir vous rencontrer afin de vous présenter davantage ma motivation.\n\nJe vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.\n\n${brand}`:
+ `Subject: Application – ${subject}\n\nDear Sir or Madam,\n\nI would like to submit my application regarding ${subject}.\n\n${details}\n\nI am motivated and committed to contributing my skills to your organization and supporting its objectives.\n\nI would welcome the opportunity to discuss my application further.\n\nYours faithfully,\n\n${brand}`;
+ break;
+ }
+
+ if(length==="short"){
+ content=content.split("\n").slice(0,9).join("\n");
+ }
+
+ if(length==="long"){
+ content+="\n\n"+(fr?
+ `POINTS À VÉRIFIER\n• Exactitude des informations.\n• Coordonnées et références.\n• Prix et caractéristiques, si concernés.\n\nNote : Ce contenu est un modèle à personnaliser avant utilisation.`:
+ `FINAL CHECKLIST\n• Accuracy of information.\n• Contact details and references.\n• Prices and specifications, where relevant.\n\nNote: This is a template that should be customized before use.`);
+ }
+
+ lastContent=content;
+
+ document.getElementById("output").textContent=content;
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
 }
 
 async function copyContent(){
-
-if(!lastContent)return;
-
-try{
-await navigator.clipboard.writeText(lastContent);
-alert("Content copied successfully!");
-}catch(error){
-alert("Copy unavailable. Please select and copy the text manually.");
+ if(!lastContent)return;
+ try{
+  await navigator.clipboard.writeText(lastContent);
+  alert("Content copied successfully!");
+ }catch(e){
+  alert("Please select and copy the content manually.");
+ }
 }
 
+function downloadContent(){
+ if(!lastContent)return;
+ const blob=new Blob([lastContent],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="SmartBiz-AI-Content.txt";
+ a.click();
+ URL.revokeObjectURL(url);
 }
 
-</script></body>
+function clearResult(){
+ lastContent="";
+ document.getElementById("output").textContent="";
+ document.getElementById("result").style.display="none";
+}
+</script>
+
+</body>
 </html>
