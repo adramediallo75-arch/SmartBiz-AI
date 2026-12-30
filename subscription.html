@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBiz AI - My Subscription</title><style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fc;
+ color:#172033;
+}
+
+header{
+ background:linear-gradient(120deg,#101d3a,#1769e0);
+ color:white;
+ padding:22px;
+}
+
+nav{
+ max-width:1000px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+
+nav h1{margin:0;font-size:24px}
+
+button{
+ border:0;
+ border-radius:8px;
+ padding:12px 16px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+.language{
+ background:#ffffff20;
+ color:white;
+}
+
+.container{
+ max-width:850px;
+ margin:40px auto;
+ padding:0 18px;
+}
+
+h2{font-size:27px}
+
+.subtitle{color:#718096;line-height:1.6}
+
+.card{
+ background:white;
+ border:1px solid #e3e9f2;
+ border-radius:15px;
+ padding:25px;
+ margin-top:22px;
+ box-shadow:0 5px 20px #00000008;
+}
+
+.card h3{margin-top:0}
+
+.status{
+ display:inline-block;
+ padding:8px 13px;
+ border-radius:20px;
+ background:#e0f2e8;
+ color:#16834b;
+ font-size:13px;
+ font-weight:bold;
+}
+
+.plan-name{
+ font-size:30px;
+ color:#1769e0;
+ font-weight:bold;
+ margin:15px 0;
+}
+
+.price{
+ font-size:25px;
+ font-weight:bold;
+ margin:12px 0;
+}
+
+.detail{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ padding:14px 0;
+ border-bottom:1px solid #e5eaf2;
+ flex-wrap:wrap;
+}
+
+.detail:last-child{border-bottom:0}
+
+.label{color:#718096}
+
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:20px;
+}
+
+.primary{
+ background:#1769e0;
+ color:white;
+}
+
+.secondary{
+ background:#eaf1ff;
+ color:#1769e0;
+}
+
+.notice{
+ background:#fff8e6;
+ color:#76571c;
+ padding:16px;
+ border-radius:10px;
+ margin-top:22px;
+ line-height:1.6;
+ font-size:14px;
+}
+
+footer{
+ text-align:center;
+ padding:30px;
+ color:#718096;
+ font-size:13px;
+}
+
+@media(max-width:550px){
+ .detail{flex-direction:column;gap:5px}
+}
+</style></head><body><header>
+<nav>
+<h1>⚡ SmartBiz AI</h1>
+<button class="language" id="languageBtn">🇬🇧 English</button>
+</nav>
+</header><main class="container"><h2 id="title">Mon abonnement</h2><p class="subtitle" id="subtitle">
+Consultez votre formule et les informations relatives à votre abonnement.
+</p><section class="card"><h3 id="currentTitle">Votre formule actuelle</h3><span class="status" id="status">GRATUIT</span>
+
+<div class="plan-name" id="planName">Free</div><div class="price" id="price">$0 / mois</div><div class="detail">
+<span class="label" id="statusLabel">Statut</span>
+<strong id="statusValue">Gratuit</strong>
+</div><div class="detail">
+<span class="label" id="startLabel">Date de début</span>
+<strong id="startValue">Non disponible</strong>
+</div><div class="detail">
+<span class="label" id="renewLabel">Prochain renouvellement</span>
+<strong id="renewValue">Aucun</strong>
+</div><div class="detail">
+<span class="label" id="paymentLabel">Mode de paiement</span>
+<strong id="paymentValue">Aucun</strong>
+</div><div class="actions">
+<button class="primary" id="plansButton">
+Voir les abonnements
+</button><button class="secondary" id="dashboardButton">
+Tableau de bord
+</button>
+</div></section><div class="notice" id="notice">
+<strong>Information :</strong>
+Les informations affichées sont actuellement des données de démonstration.
+Aucun paiement ni abonnement payant n'est activé par cette page.
+</div></main><footer>
+<p>⚡ SmartBiz AI</p>
+<p>Your Business, Smarter with AI.</p>
+<p>© 2026 SmartBiz AI</p>
+</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
+let language=localStorage.getItem("smartbiz-language")||"fr";
+
+const translations={
+
+fr:{
+ title:"Mon abonnement",
+ subtitle:"Consultez votre formule et les informations relatives à votre abonnement.",
+ current:"Votre formule actuelle",
+ status:"GRATUIT",
+ statusLabel:"Statut",
+ statusValue:"Gratuit",
+ start:"Date de début",
+ renew:"Prochain renouvellement",
+ payment:"Mode de paiement",
+ none:"Non disponible",
+ noRenew:"Aucun",
+ noPayment:"Aucun",
+ plans:"Voir les abonnements",
+ dashboard:"Tableau de bord",
+ notice:"Information : Les informations affichées sont actuellement des données de démonstration. Aucun paiement ni abonnement payant n'est activé par cette page.",
+ language:"🇬🇧 English"
+},
+
+en:{
+ title:"My Subscription",
+ subtitle:"View your plan and subscription information.",
+ current:"Your Current Plan",
+ status:"FREE",
+ statusLabel:"Status",
+ statusValue:"Free",
+ start:"Start Date",
+ renew:"Next Renewal",
+ payment:"Payment Method",
+ none:"Not available",
+ noRenew:"None",
+ noPayment:"None",
+ plans:"View Plans",
+ dashboard:"Dashboard",
+ notice:"Information: The information displayed is currently demonstration data. No payment or paid subscription is activated by this page.",
+ language:"🇫🇷 Français"
+}
+
+};
+
+function renderLanguage(){
+
+ const t=translations[language];
+
+ document.documentElement.lang=language;
+
+ document.getElementById("title").textContent=t.title;
+ document.getElementById("subtitle").textContent=t.subtitle;
+ document.getElementById("currentTitle").textContent=t.current;
+
+ document.getElementById("status").textContent=t.status;
+ document.getElementById("statusLabel").textContent=t.statusLabel;
+ document.getElementById("statusValue").textContent=t.statusValue;
+
+ document.getElementById("startLabel").textContent=t.start;
+ document.getElementById("startValue").textContent=t.none;
+
+ document.getElementById("renewLabel").textContent=t.renew;
+ document.getElementById("renewValue").textContent=t.noRenew;
+
+ document.getElementById("paymentLabel").textContent=t.payment;
+ document.getElementById("paymentValue").textContent=t.noPayment;
+
+ document.getElementById("plansButton").textContent=t.plans;
+ document.getElementById("dashboardButton").textContent=t.dashboard;
+
+ document.getElementById("notice").innerHTML="<strong>"+
+ (language==="fr"?"Information :":"Information:")+
+ "</strong> "+t.notice.split(": ").slice(1).join(": ");
+
+ document.getElementById("languageBtn").textContent=t.language;
+
+}
+
+document.getElementById("languageBtn").addEventListener("click",()=>{
+
+ language=language==="fr"?"en":"fr";
+
+ localStorage.setItem("smartbiz-language",language);
+
+ renderLanguage();
+
+});
+
+document.getElementById("plansButton").addEventListener("click",()=>{
+ window.location.href="pricing.html";
+});
+
+document.getElementById("dashboardButton").addEventListener("click",()=>{
+ window.location.href="dashboard.html";
+});
+
+async function checkUser(){
+
+ try{
+
+  if(typeof supabaseClient==="undefined"){
+   throw new Error("Supabase client unavailable");
+  }
+
+  const {data,error}=await supabaseClient.auth.getSession();
+
+  if(error)throw error;
+
+  if(!data.session){
+   window.location.replace("login.html");
+   return;
+  }
+
+ }catch(error){
+
+  console.error(error);
+
+  document.getElementById("subtitle").textContent=
+   "Impossible de vérifier votre compte. Actualisez la page.";
+
+ }
+
+}
+
+renderLanguage();
+checkUser();
+
+</script></body>
+</html>
