@@ -17,6 +17,7 @@ h2{font-size:27px}
 .card{background:white;border:1px solid #e3e9f2;border-radius:15px;padding:25px;margin-top:22px;box-shadow:0 5px 20px #00000008}
 .card h3{margin-top:0}
 .status{display:inline-block;padding:8px 13px;border-radius:20px;background:#e0f2e8;color:#16834b;font-size:13px;font-weight:bold}
+.status.expired{background:#ffe8e8;color:#b42318}
 .plan-name{font-size:30px;color:#1769e0;font-weight:bold;margin:15px 0}
 .price{font-size:25px;font-weight:bold;margin:12px 0}
 .detail{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #e5eaf2;flex-wrap:wrap}
@@ -29,6 +30,7 @@ h2{font-size:27px}
 .test{background:#fff3cd;color:#76571c;padding:13px;border-radius:9px;font-weight:bold;margin-bottom:18px}
 .history-item{padding:12px 0;border-bottom:1px solid #e5eaf2;line-height:1.6}
 .history-item:last-child{border:0}
+.history-expired{color:#b42318;font-weight:bold}
 footer{text-align:center;padding:30px;color:#718096;font-size:13px}
 @media(max-width:550px){.detail{flex-direction:column;gap:5px}}
 </style>
@@ -38,49 +40,43 @@ footer{text-align:center;padding:30px;color:#718096;font-size:13px}
 <h1>⚡ SmartBiz AI</h1>
 <button class="language" id="languageBtn">🇬🇧 English</button>
 </nav>
-</header><main class="container">
-<h2 id="title">Mon abonnement</h2>
-<p class="subtitle" id="subtitle">Consultez votre formule et les informations relatives à votre abonnement.</p><section class="card">
-<div class="test" id="testLabel">MODE TEST — ABONNEMENT DE DÉMONSTRATION</div>
-<h3 id="currentTitle">Votre formule actuelle</h3>
-<span class="status" id="status">GRATUIT</span><div class="plan-name" id="planName">Free</div>
+</header><main class="container"><h2 id="title">Mon abonnement</h2>
+<p class="subtitle" id="subtitle">Consultez votre formule et les informations relatives à votre abonnement.</p><section class="card"><div class="test" id="testLabel">MODE TEST — ABONNEMENT DE DÉMONSTRATION</div><h3 id="currentTitle">Votre formule actuelle</h3><span class="status" id="status">GRATUIT</span>
+
+<div class="plan-name" id="planName">Free</div>
 <div class="price" id="price">$0</div><div class="detail">
 <span class="label" id="statusLabel">Statut</span>
 <strong id="statusValue">Gratuit</strong>
-</div>
-<div class="detail">
+</div><div class="detail">
 <span class="label" id="startLabel">Date de début</span>
 <strong id="startValue">Non disponible</strong>
-</div>
-<div class="detail">
+</div><div class="detail">
 <span class="label" id="renewLabel">Fin de la période simulée</span>
-<strong id="renewValue">Aucun</strong>
-</div>
-<div class="detail">
+<strong id="renewValue">Aucune</strong>
+</div><div class="detail">
 <span class="label" id="paymentLabel">Mode de paiement</span>
 <strong id="paymentValue">Aucun</strong>
-</div>
-<div class="detail">
+</div><div class="detail">
 <span class="label" id="periodLabel">Durée</span>
 <strong id="periodValue">Aucune</strong>
 </div><div class="actions">
 <button class="primary" id="plansButton">Voir les abonnements</button>
 <button class="secondary" id="dashboardButton">Tableau de bord</button>
-</div>
-</section><section class="card">
+</div></section><section class="card">
 <h3 id="historyTitle">Historique des simulations</h3>
 <div id="historyList">Aucune simulation enregistrée.</div>
 </section><div class="notice" id="notice">
 Les informations affichées sont des données locales de démonstration. Aucun paiement réel n'a été effectué. Elles ne donnent aucun droit à un abonnement payant en production.
-</div>
-</main><footer>
+</div></main><footer>
 <p>⚡ SmartBiz AI</p>
 <p>Your Business, Smarter with AI.</p>
 <p>© 2026 SmartBiz AI</p>
 </footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
+
 let language=localStorage.getItem("smartbiz-language")||"fr";
 
 const translations={
+
 fr:{
 title:"Mon abonnement",
 subtitle:"Consultez votre formule et les informations relatives à votre abonnement.",
@@ -88,6 +84,7 @@ test:"MODE TEST — ABONNEMENT DE DÉMONSTRATION",
 current:"Votre formule actuelle",
 free:"GRATUIT",
 demo:"SIMULATION ACCEPTÉE",
+expired:"ABONNEMENT EXPIRÉ",
 status:"Statut",
 start:"Date de début",
 renew:"Fin de la période simulée",
@@ -105,10 +102,12 @@ history:"Historique des simulations",
 empty:"Aucune simulation enregistrée.",
 accepted:"Acceptée — simulation",
 declined:"Refusée — simulation",
+expiredHistory:"Expirée — simulation",
 notice:"Les informations affichées sont des données locales de démonstration. Aucun paiement réel n'a été effectué. Elles ne donnent aucun droit à un abonnement payant en production.",
 language:"🇬🇧 English",
-expired:"Période de démonstration terminée"
+expiredMessage:"Votre période de démonstration est terminée. Choisissez une nouvelle formule pour effectuer un autre test."
 },
+
 en:{
 title:"My Subscription",
 subtitle:"View your plan and subscription information.",
@@ -116,6 +115,7 @@ test:"TEST MODE — DEMONSTRATION SUBSCRIPTION",
 current:"Your Current Plan",
 free:"FREE",
 demo:"SIMULATION ACCEPTED",
+expired:"SUBSCRIPTION EXPIRED",
 status:"Status",
 start:"Start Date",
 renew:"End of simulated period",
@@ -133,26 +133,63 @@ history:"Simulation History",
 empty:"No simulation recorded.",
 accepted:"Accepted — simulation",
 declined:"Declined — simulation",
+expiredHistory:"Expired — simulation",
 notice:"The displayed information is local demonstration data. No real payment has been made. It grants no paid subscription rights in production.",
 language:"🇫🇷 Français",
-expired:"Demonstration period ended"
+expiredMessage:"Your demonstration period has ended. Choose a new plan to perform another test."
 }
+
 };
 
 function formatDate(value){
+
 if(!value)return translations[language].none;
-return new Date(value).toLocaleDateString(language==="fr"?"fr-FR":"en-US");
+
+const date=new Date(value);
+
+if(isNaN(date.getTime()))return translations[language].none;
+
+return date.toLocaleDateString(language==="fr"?"fr-FR":"en-US");
+
+}
+
+function getSubscription(){
+
+try{
+
+return JSON.parse(
+localStorage.getItem("smartbiz-demo-subscription")||"null"
+);
+
+}catch(error){
+
+console.error("Subscription data error:",error);
+return null;
+
+}
+
+}
+
+function isSubscriptionExpired(record){
+
+if(!record || !record.end)return false;
+
+const expiration=new Date(record.end);
+
+if(isNaN(expiration.getTime()))return false;
+
+return expiration.getTime()<=Date.now();
+
 }
 
 function renderSubscription(){
-const t=translations[language];
-let record=null;
 
-try{
-record=JSON.parse(localStorage.getItem("smartbiz-demo-subscription")||"null");
-}catch(e){record=null;}
+const t=translations[language];
+
+let record=getSubscription();
 
 if(!record){
+
 record={
 plan:"Free",
 price:0,
@@ -162,107 +199,208 @@ end:null,
 period:"none",
 payment:"Aucun — formule gratuite de démonstration"
 };
+
 }
 
-let isFree=record.plan==="Free";
-let expired=record.end && new Date(record.end)<new Date();
+const isFree=record.plan==="Free";
+const expired=!isFree && isSubscriptionExpired(record);
+
+const statusElement=document.getElementById("status");
+
+if(expired){
+
+statusElement.textContent=t.expired;
+statusElement.classList.add("expired");
+
+}else{
+
+statusElement.classList.remove("expired");
+statusElement.textContent=isFree?t.free:t.demo;
+
+}
 
 document.getElementById("planName").textContent=record.plan;
-document.getElementById("price").textContent="$"+Number(record.price||0);
-document.getElementById("status").textContent=isFree?t.free:t.demo;
+
+document.getElementById("price").textContent=
+"$"+Number(record.price||0);
+
 document.getElementById("statusValue").textContent=
 expired?t.expired:(isFree?t.free:t.demo);
-document.getElementById("startValue").textContent=formatDate(record.start);
-document.getElementById("renewValue").textContent=record.end?formatDate(record.end):t.noRenew;
-document.getElementById("paymentValue").textContent=record.payment||t.noPayment;
+
+document.getElementById("startValue").textContent=
+formatDate(record.start);
+
+document.getElementById("renewValue").textContent=
+record.end?formatDate(record.end):t.noRenew;
+
+document.getElementById("paymentValue").textContent=
+record.payment||t.noPayment;
+
 document.getElementById("periodValue").textContent=
 record.period==="monthly"?t.monthly:
 record.period==="yearly"?t.yearly:t.noPeriod;
+
 }
 
 function renderHistory(){
+
 const t=translations[language];
+
 let history=[];
 
 try{
-history=JSON.parse(localStorage.getItem("smartbiz-demo-history")||"[]");
-}catch(e){history=[];}
+
+history=JSON.parse(
+localStorage.getItem("smartbiz-demo-history")||"[]"
+);
+
+if(!Array.isArray(history))history=[];
+
+}catch(error){
+
+history=[];
+
+}
 
 const container=document.getElementById("historyList");
 
 if(!history.length){
+
 container.textContent=t.empty;
 return;
+
 }
 
 container.innerHTML=history.map(item=>{
-let result=item.result==="ACCEPTED"?"accepted":
-item.result==="DECLINED"?"declined":"accepted";
-return '<div class="history-item"><strong>'+escapeHTML(item.plan)+'</strong><br>'+
-t[result]+'<br><small>'+formatDate(item.date)+'</small></div>';
+
+let result;
+
+if(item.result==="DECLINED"){
+
+result=t.declined;
+
+}else{
+
+result=t.accepted;
+
+}
+
+return `
+<div class="history-item">
+<strong>${escapeHTML(item.plan)}</strong><br>
+${result}<br>
+<small>${formatDate(item.date)}</small>
+</div>
+`;
+
 }).join("");
+
 }
 
 function escapeHTML(value){
+
 return String(value).replace(/[&<>"']/g,function(c){
-return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c];
+
 });
+
 }
 
 function renderLanguage(){
+
 const t=translations[language];
+
 document.documentElement.lang=language;
+
 document.getElementById("title").textContent=t.title;
 document.getElementById("subtitle").textContent=t.subtitle;
 document.getElementById("testLabel").textContent=t.test;
 document.getElementById("currentTitle").textContent=t.current;
+
 document.getElementById("statusLabel").textContent=t.status;
 document.getElementById("startLabel").textContent=t.start;
 document.getElementById("renewLabel").textContent=t.renew;
 document.getElementById("paymentLabel").textContent=t.payment;
 document.getElementById("periodLabel").textContent=t.period;
+
 document.getElementById("plansButton").textContent=t.plans;
 document.getElementById("dashboardButton").textContent=t.dashboard;
 document.getElementById("historyTitle").textContent=t.history;
+
 document.getElementById("notice").textContent=t.notice;
+
 document.getElementById("languageBtn").textContent=t.language;
+
 renderSubscription();
 renderHistory();
+
 }
 
 document.getElementById("languageBtn").addEventListener("click",()=>{
+
 language=language==="fr"?"en":"fr";
+
 localStorage.setItem("smartbiz-language",language);
+
 renderLanguage();
+
 });
 
 document.getElementById("plansButton").addEventListener("click",()=>{
+
 window.location.href="pricing.html";
+
 });
 
 document.getElementById("dashboardButton").addEventListener("click",()=>{
+
 window.location.href="dashboard.html";
+
 });
 
 async function checkUser(){
+
 try{
+
 if(typeof supabaseClient==="undefined"){
+
 throw new Error("Supabase client unavailable");
+
 }
+
 const {data,error}=await supabaseClient.auth.getSession();
+
 if(error)throw error;
+
 if(!data.session){
+
 window.location.replace("login.html");
 return;
+
 }
+
 }catch(error){
+
 console.error(error);
+
 document.getElementById("subtitle").textContent=
-language==="fr"?"Impossible de vérifier votre compte. Actualisez la page.":"Unable to verify your account. Refresh the page.";
+language==="fr"
+?"Impossible de vérifier votre compte. Actualisez la page."
+:"Unable to verify your account. Refresh the page.";
+
 }
+
 }
 
 renderLanguage();
 checkUser();
+
 </script></body>
 </html>
