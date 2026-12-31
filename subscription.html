@@ -1,8 +1,10 @@
-<!DOCTYPE html><html lang="fr">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SmartBiz AI - My Subscription</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172033}
@@ -26,54 +28,128 @@ h2{font-size:27px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .primary{background:#1769e0;color:white}
 .secondary{background:#eaf1ff;color:#1769e0}
+.test-button{background:#fff3cd;color:#76571c}
+.restore-button{background:#e0f2e8;color:#16834b}
 .notice{background:#fff8e6;color:#76571c;padding:16px;border-radius:10px;margin-top:22px;line-height:1.6;font-size:14px}
 .test{background:#fff3cd;color:#76571c;padding:13px;border-radius:9px;font-weight:bold;margin-bottom:18px}
 .history-item{padding:12px 0;border-bottom:1px solid #e5eaf2;line-height:1.6}
 .history-item:last-child{border:0}
 .history-expired{color:#b42318;font-weight:bold}
-footer{text-align:center;padding:30px;color:#718096;font-size:13px}
+.test-message{display:none;background:#e0f2e8;color:#16834b;padding:14px;border-radius:9px;margin-top:15px;line-height:1.5}
 @media(max-width:550px){.detail{flex-direction:column;gap:5px}}
 </style>
 </head>
-<body><header>
+
+<body>
+
+<header>
 <nav>
 <h1>⚡ SmartBiz AI</h1>
 <button class="language" id="languageBtn">🇬🇧 English</button>
 </nav>
-</header><main class="container"><h2 id="title">Mon abonnement</h2>
-<p class="subtitle" id="subtitle">Consultez votre formule et les informations relatives à votre abonnement.</p><section class="card"><div class="test" id="testLabel">MODE TEST — ABONNEMENT DE DÉMONSTRATION</div><h3 id="currentTitle">Votre formule actuelle</h3><span class="status" id="status">GRATUIT</span>
+</header>
+
+<main class="container">
+
+<h2 id="title">Mon abonnement</h2>
+
+<p class="subtitle" id="subtitle">
+Consultez votre formule et les informations relatives à votre abonnement.
+</p>
+
+<section class="card">
+
+<div class="test" id="testLabel">
+MODE TEST — ABONNEMENT DE DÉMONSTRATION
+</div>
+
+<h3 id="currentTitle">Votre formule actuelle</h3>
+
+<span class="status" id="status">GRATUIT</span>
 
 <div class="plan-name" id="planName">Free</div>
-<div class="price" id="price">$0</div><div class="detail">
+
+<div class="price" id="price">$0</div>
+
+<div class="detail">
 <span class="label" id="statusLabel">Statut</span>
 <strong id="statusValue">Gratuit</strong>
-</div><div class="detail">
+</div>
+
+<div class="detail">
 <span class="label" id="startLabel">Date de début</span>
 <strong id="startValue">Non disponible</strong>
-</div><div class="detail">
+</div>
+
+<div class="detail">
 <span class="label" id="renewLabel">Fin de la période simulée</span>
 <strong id="renewValue">Aucune</strong>
-</div><div class="detail">
+</div>
+
+<div class="detail">
 <span class="label" id="paymentLabel">Mode de paiement</span>
 <strong id="paymentValue">Aucun</strong>
-</div><div class="detail">
+</div>
+
+<div class="detail">
 <span class="label" id="periodLabel">Durée</span>
 <strong id="periodValue">Aucune</strong>
-</div><div class="actions">
-<button class="primary" id="plansButton">Voir les abonnements</button>
-<button class="secondary" id="dashboardButton">Tableau de bord</button>
-</div></section><section class="card">
+</div>
+
+<div class="actions">
+
+<button class="primary" id="plansButton">
+Voir les abonnements
+</button>
+
+<button class="secondary" id="dashboardButton">
+Tableau de bord
+</button>
+
+<button class="test-button" id="testExpirationButton">
+Tester l'expiration
+</button>
+
+<button class="restore-button" id="restoreSubscriptionButton">
+Restaurer mon abonnement
+</button>
+
+</div>
+
+<div class="test-message" id="testMessage"></div>
+
+</section>
+
+<section class="card">
+
 <h3 id="historyTitle">Historique des simulations</h3>
+
 <div id="historyList">Aucune simulation enregistrée.</div>
-</section><div class="notice" id="notice">
-Les informations affichées sont des données locales de démonstration. Aucun paiement réel n'a été effectué. Elles ne donnent aucun droit à un abonnement payant en production.
-</div></main><footer>
+
+</section>
+
+<div class="notice" id="notice">
+Les informations affichées sont des données locales de démonstration.
+Aucun paiement réel n'a été effectué.
+Elles ne donnent aucun droit à un abonnement payant en production.
+</div>
+
+</main>
+
+<footer style="text-align:center;padding:30px;color:#718096;font-size:13px">
 <p>⚡ SmartBiz AI</p>
 <p>Your Business, Smarter with AI.</p>
 <p>© 2026 SmartBiz AI</p>
-</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
 
 let language=localStorage.getItem("smartbiz-language")||"fr";
+
+const TEST_KEY="smartbiz-expiration-test";
 
 const translations={
 
@@ -102,10 +178,13 @@ history:"Historique des simulations",
 empty:"Aucune simulation enregistrée.",
 accepted:"Acceptée — simulation",
 declined:"Refusée — simulation",
-expiredHistory:"Expirée — simulation",
 notice:"Les informations affichées sont des données locales de démonstration. Aucun paiement réel n'a été effectué. Elles ne donnent aucun droit à un abonnement payant en production.",
 language:"🇬🇧 English",
-expiredMessage:"Votre période de démonstration est terminée. Choisissez une nouvelle formule pour effectuer un autre test."
+testExpiration:"Tester l'expiration",
+restore:"Restaurer mon abonnement",
+testStarted:"Test effectué ! L'abonnement est maintenant affiché comme expiré. Ton abonnement original est conservé.",
+restored:"Ton abonnement original a été restauré.",
+noSubscription:"Aucun abonnement à tester. Active d'abord une formule de démonstration."
 },
 
 en:{
@@ -133,10 +212,13 @@ history:"Simulation History",
 empty:"No simulation recorded.",
 accepted:"Accepted — simulation",
 declined:"Declined — simulation",
-expiredHistory:"Expired — simulation",
 notice:"The displayed information is local demonstration data. No real payment has been made. It grants no paid subscription rights in production.",
 language:"🇫🇷 Français",
-expiredMessage:"Your demonstration period has ended. Choose a new plan to perform another test."
+testExpiration:"Test expiration",
+restore:"Restore my subscription",
+testStarted:"Test complete! The subscription is now displayed as expired. Your original subscription is preserved.",
+restored:"Your original subscription has been restored.",
+noSubscription:"No subscription to test. Activate a demonstration plan first."
 }
 
 };
@@ -149,11 +231,13 @@ const date=new Date(value);
 
 if(isNaN(date.getTime()))return translations[language].none;
 
-return date.toLocaleDateString(language==="fr"?"fr-FR":"en-US");
+return date.toLocaleDateString(
+language==="fr"?"fr-FR":"en-US"
+);
 
 }
 
-function getSubscription(){
+function getOriginalSubscription(){
 
 try{
 
@@ -163,10 +247,32 @@ localStorage.getItem("smartbiz-demo-subscription")||"null"
 
 }catch(error){
 
-console.error("Subscription data error:",error);
+console.error(error);
 return null;
 
 }
+
+}
+
+function getSubscription(){
+
+try{
+
+const testRecord=JSON.parse(
+localStorage.getItem(TEST_KEY)||"null"
+);
+
+if(testRecord && testRecord.active){
+return testRecord.record;
+}
+
+}catch(error){
+
+console.error(error);
+
+}
+
+return getOriginalSubscription();
 
 }
 
@@ -179,6 +285,15 @@ const expiration=new Date(record.end);
 if(isNaN(expiration.getTime()))return false;
 
 return expiration.getTime()<=Date.now();
+
+}
+
+function showTestMessage(message){
+
+const box=document.getElementById("testMessage");
+
+box.textContent=message;
+box.style.display="block";
 
 }
 
@@ -203,6 +318,7 @@ payment:"Aucun — formule gratuite de démonstration"
 }
 
 const isFree=record.plan==="Free";
+
 const expired=!isFree && isSubscriptionExpired(record);
 
 const statusElement=document.getElementById("status");
@@ -215,6 +331,7 @@ statusElement.classList.add("expired");
 }else{
 
 statusElement.classList.remove("expired");
+
 statusElement.textContent=isFree?t.free:t.demo;
 
 }
@@ -334,14 +451,63 @@ document.getElementById("plansButton").textContent=t.plans;
 document.getElementById("dashboardButton").textContent=t.dashboard;
 document.getElementById("historyTitle").textContent=t.history;
 
-document.getElementById("notice").textContent=t.notice;
+document.getElementById("testExpirationButton").textContent=t.testExpiration;
+document.getElementById("restoreSubscriptionButton").textContent=t.restore;
 
+document.getElementById("notice").textContent=t.notice;
 document.getElementById("languageBtn").textContent=t.language;
 
 renderSubscription();
 renderHistory();
 
 }
+
+document.getElementById("testExpirationButton").addEventListener("click",()=>{
+
+const t=translations[language];
+
+const original=getOriginalSubscription();
+
+if(!original || original.plan==="Free"){
+
+showTestMessage(t.noSubscription);
+return;
+
+}
+
+// Création d'une copie temporaire.
+// L'abonnement original n'est jamais modifié.
+
+const temporaryRecord={...original};
+
+temporaryRecord.end=new Date(
+Date.now()-24*60*60*1000
+).toISOString();
+
+localStorage.setItem(TEST_KEY,JSON.stringify({
+active:true,
+record:temporaryRecord
+}));
+
+renderSubscription();
+
+showTestMessage(t.testStarted);
+
+});
+
+document.getElementById("restoreSubscriptionButton").addEventListener("click",()=>{
+
+const t=translations[language];
+
+// Supprime uniquement la copie temporaire de test.
+
+localStorage.removeItem(TEST_KEY);
+
+renderSubscription();
+
+showTestMessage(t.restored);
+
+});
 
 document.getElementById("languageBtn").addEventListener("click",()=>{
 
@@ -402,5 +568,7 @@ language==="fr"
 renderLanguage();
 checkUser();
 
-</script></body>
+</script>
+
+</body>
 </html>
