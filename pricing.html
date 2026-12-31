@@ -1,8 +1,10 @@
-<!DOCTYPE html><html lang="fr">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SmartBiz AI - Pricing Plans</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#172033}
@@ -41,91 +43,154 @@ footer{text-align:center;padding:30px 15px;color:#718096;font-size:13px}
 @media(max-width:600px){h2{font-size:26px}}
 </style>
 </head>
-<body><header>
+
+<body>
+
+<header>
 <nav>
 <h1>⚡ SmartBiz AI</h1>
 <button class="language" id="languageBtn">🇬🇧 English</button>
 </nav>
-</header><main class="container">
+</header>
+
+<main class="container">
+
 <h2 id="title">Choisissez votre abonnement</h2>
-<p class="subtitle" id="subtitle">Des outils numériques pour accompagner le développement de votre entreprise.</p><div class="test-label" id="testLabel">
+
+<p class="subtitle" id="subtitle">
+Des outils numériques pour accompagner le développement de votre entreprise.
+</p>
+
+<div class="test-label" id="testLabel">
 MODE TEST — AUCUN ARGENT RÉEL N'EST ENCAISSÉ
-</div><div class="billing">
+</div>
+
+<div class="billing">
 <strong id="billingLabel">Durée de l'abonnement</strong>
 <select id="billingPeriod">
 <option value="monthly">Mensuel</option>
 <option value="yearly">Annuel</option>
 </select>
-</div><section class="plans"><div class="plan">
+</div>
+
+<section class="plans">
+
+<div class="plan">
 <h3>Free</h3>
 <div class="price">$0 <small id="freePeriod">/ mois</small></div>
-<p class="plan-description" id="freeDescription">Découvrez les outils SmartBiz AI gratuitement.</p>
-<ul id="freeFeatures">
+<p class="plan-description" id="freeDescription">
+Découvrez les outils SmartBiz AI gratuitement.
+</p>
+<ul>
 <li>Accès limité à AI Writer</li>
 <li>Accès limité à AI Marketing</li>
 <li>Outils de base</li>
 <li>Support standard</li>
 </ul>
-<button onclick="selectPlan('Free')" id="freeButton">Commencer gratuitement</button>
-</div><div class="plan popular">
+<button onclick="selectPlan('Free')" id="freeButton">
+Commencer gratuitement
+</button>
+</div>
+
+<div class="plan popular">
 <span class="badge" id="popularBadge">LE PLUS POPULAIRE</span>
 <h3>Pro</h3>
 <div class="price" id="proPrice">$9.99 <small>/ mois</small></div>
-<p class="plan-description" id="proDescription">Pour les entrepreneurs qui veulent développer leur activité.</p>
-<ul id="proFeatures">
+<p class="plan-description" id="proDescription">
+Pour les entrepreneurs qui veulent développer leur activité.
+</p>
+<ul>
 <li>Accès aux outils disponibles</li>
 <li>Limites d'utilisation supérieures</li>
 <li>Création de factures</li>
 <li>Plans d'affaires</li>
 <li>Support standard</li>
 </ul>
-<button onclick="selectPlan('Pro')" id="proButton">Choisir Pro</button>
-</div><div class="plan">
+<button onclick="selectPlan('Pro')" id="proButton">
+Choisir Pro
+</button>
+</div>
+
+<div class="plan">
 <h3>Business</h3>
 <div class="price" id="businessPrice">$19.99 <small>/ mois</small></div>
-<p class="plan-description" id="businessDescription">Pour les entreprises et les équipes qui ont besoin de plus.</p>
-<ul id="businessFeatures">
+<p class="plan-description" id="businessDescription">
+Pour les entreprises et les équipes qui ont besoin de plus.
+</p>
+<ul>
 <li>Accès aux outils disponibles</li>
 <li>Limites d'utilisation supérieures</li>
 <li>Fonctionnalités professionnelles</li>
 <li>Assistance prioritaire</li>
 <li>Offre adaptée aux entreprises</li>
 </ul>
-<button onclick="selectPlan('Business')" id="businessButton">Choisir Business</button>
-</div></section><div class="notice" id="notice">
-<strong>Information :</strong> Les tarifs sont des propositions. Cette page utilise uniquement une simulation locale.
+<button onclick="selectPlan('Business')" id="businessButton">
+Choisir Business
+</button>
 </div>
-</main><div class="modal" id="testModal">
+
+</section>
+
+<div class="notice" id="notice">
+Information : Les tarifs sont des propositions. Cette page utilise uniquement une simulation locale.
+</div>
+
+</main>
+
+<div class="modal" id="testModal">
 <div class="modal-content">
+
 <h3 id="modalTitle">Simulation de paiement</h3>
+
 <p id="modalDescription"></p>
-<p id="modalWarning"><strong>Attention :</strong> aucune transaction réelle ne sera effectuée.</p>
-<button class="accept" onclick="simulatePayment(true)" id="acceptButton">Simuler un paiement accepté</button>
-<button class="refuse" onclick="simulatePayment(false)" id="refuseButton">Simuler un paiement refusé</button>
-<button class="cancel" onclick="closeModal()" id="cancelButton">Annuler</button>
+
+<p id="modalWarning">
+<strong>Attention :</strong> aucune transaction réelle ne sera effectuée.
+</p>
+
+<button class="accept" onclick="simulatePayment(true)" id="acceptButton">
+Simuler un paiement accepté
+</button>
+
+<button class="refuse" onclick="simulatePayment(false)" id="refuseButton">
+Simuler un paiement refusé
+</button>
+
+<button class="cancel" onclick="closeModal()" id="cancelButton">
+Annuler
+</button>
+
 </div>
-</div><footer>
+</div>
+
+<footer>
 <p>⚡ SmartBiz AI</p>
 <p>Your Business, Smarter with AI.</p>
 <p>© 2026 SmartBiz AI. All rights reserved.</p>
-</footer><script>
+</footer>
+
+<script>
+
 let language=localStorage.getItem("smartbiz-language")||"fr";
 let selectedPlan=null;
 let selectedPeriod="monthly";
 
 const prices={
- Free:{monthly:0,yearly:0},
- Pro:{monthly:9.99,yearly:99},
- Business:{monthly:19.99,yearly:199}
+Free:{monthly:0,yearly:0},
+Pro:{monthly:9.99,yearly:99},
+Business:{monthly:19.99,yearly:199}
 };
 
 const translations={
+
 fr:{
 title:"Choisissez votre abonnement",
 subtitle:"Des outils numériques pour accompagner le développement de votre entreprise.",
 billing:"Durée de l'abonnement",
-monthly:"Mensuel",yearly:"Annuel",
-month:"/ mois",year:"/ an",
+monthly:"Mensuel",
+yearly:"Annuel",
+month:"/ mois",
+year:"/ an",
 freeDescription:"Découvrez les outils SmartBiz AI gratuitement.",
 proDescription:"Pour les entrepreneurs qui veulent développer leur activité.",
 businessDescription:"Pour les entreprises et les équipes qui ont besoin de plus.",
@@ -145,15 +210,17 @@ periodMonthly:"mensuel",
 periodYearly:"annuel",
 freeMessage:"Votre formule Free de démonstration est activée.",
 accepted:"Simulation acceptée ! Votre formule de démonstration est enregistrée.",
-refused:"Simulation refusée. Aucun abonnement de démonstration n'a été activé.",
-history:"Résultat de simulation"
+refused:"Simulation refusée. Aucun abonnement de démonstration n'a été activé."
 },
+
 en:{
 title:"Choose Your Subscription",
 subtitle:"Digital tools to help your business grow.",
 billing:"Subscription duration",
-monthly:"Monthly",yearly:"Yearly",
-month:"/ month",year:"/ year",
+monthly:"Monthly",
+yearly:"Yearly",
+month:"/ month",
+year:"/ year",
 freeDescription:"Explore SmartBiz AI tools for free.",
 proDescription:"For entrepreneurs who want to grow their business.",
 businessDescription:"For businesses and teams that need more.",
@@ -173,52 +240,80 @@ periodMonthly:"monthly",
 periodYearly:"yearly",
 freeMessage:"Your Free demonstration plan is activated.",
 accepted:"Simulation accepted! Your demonstration plan has been saved.",
-refused:"Simulation declined. No demonstration subscription was activated.",
-history:"Simulation result"
+refused:"Simulation declined. No demonstration subscription was activated."
 }
+
 };
 
 function renderLanguage(){
+
 const t=translations[language];
+
 document.documentElement.lang=language;
+
 document.getElementById("title").textContent=t.title;
 document.getElementById("subtitle").textContent=t.subtitle;
 document.getElementById("billingLabel").textContent=t.billing;
+
 document.getElementById("billingPeriod").options[0].text=t.monthly;
 document.getElementById("billingPeriod").options[1].text=t.yearly;
+
 document.getElementById("freePeriod").textContent=t.month;
 document.getElementById("freeDescription").textContent=t.freeDescription;
 document.getElementById("proDescription").textContent=t.proDescription;
 document.getElementById("businessDescription").textContent=t.businessDescription;
+
 document.getElementById("popularBadge").textContent=t.popular;
+
 document.getElementById("freeButton").textContent=t.freeButton;
 document.getElementById("proButton").textContent=t.proButton;
 document.getElementById("businessButton").textContent=t.businessButton;
+
 document.getElementById("testLabel").textContent=t.test;
 document.getElementById("notice").textContent=t.notice;
+
 document.getElementById("modalTitle").textContent=t.modalTitle;
 document.getElementById("modalWarning").textContent=t.warning;
 document.getElementById("acceptButton").textContent=t.accept;
 document.getElementById("refuseButton").textContent=t.refuse;
 document.getElementById("cancelButton").textContent=t.cancel;
-document.getElementById("languageBtn").textContent=language==="fr"?"🇬🇧 English":"🇫🇷 Français";
+
+document.getElementById("languageBtn").textContent=
+language==="fr"?"🇬🇧 English":"🇫🇷 Français";
+
 updatePrices();
+
 }
 
 function updatePrices(){
+
 selectedPeriod=document.getElementById("billingPeriod").value;
+
 const t=translations[language];
-document.getElementById("proPrice").innerHTML="$"+prices.Pro[selectedPeriod]+" <small>"+(selectedPeriod==="monthly"?t.month:t.year)+"</small>";
-document.getElementById("businessPrice").innerHTML="$"+prices.Business[selectedPeriod]+" <small>"+(selectedPeriod==="monthly"?t.month:t.year)+"</small>";
+
+document.getElementById("proPrice").innerHTML=
+"$"+prices.Pro[selectedPeriod]+" <small>"+
+(selectedPeriod==="monthly"?t.month:t.year)+
+"</small>";
+
+document.getElementById("businessPrice").innerHTML=
+"$"+prices.Business[selectedPeriod]+" <small>"+
+(selectedPeriod==="monthly"?t.month:t.year)+
+"</small>";
+
 }
 
 function selectPlan(plan){
+
 selectedPlan=plan;
 selectedPeriod=document.getElementById("billingPeriod").value;
+
 const t=translations[language];
 
 if(plan==="Free"){
+
 const now=new Date();
+
 const record={
 plan:"Free",
 period:"none",
@@ -229,50 +324,108 @@ end:null,
 payment:"Aucune — formule gratuite de démonstration",
 updated:now.toISOString()
 };
-localStorage.setItem("smartbiz-demo-subscription",JSON.stringify(record));
+
+localStorage.setItem(
+"smartbiz-demo-subscription",
+JSON.stringify(record)
+);
+
 addHistory("Free","ACTIVATED");
+
 alert(t.freeMessage);
+
 window.location.href="subscription.html";
 return;
+
 }
 
-const periodText=selectedPeriod==="monthly"?t.periodMonthly:t.periodYearly;
+const periodText=
+selectedPeriod==="monthly"
+?t.periodMonthly
+:t.periodYearly;
+
 document.getElementById("modalDescription").textContent=
-t.selected+plan+" — $"+prices[plan][selectedPeriod]+" / "+periodText;
+t.selected+plan+" — $"+
+prices[plan][selectedPeriod]+" / "+periodText;
+
 document.getElementById("testModal").style.display="flex";
+
 }
 
 function addHistory(plan,result){
-let history=JSON.parse(localStorage.getItem("smartbiz-demo-history")||"[]");
+
+let history=[];
+
+try{
+history=JSON.parse(
+localStorage.getItem("smartbiz-demo-history")||"[]"
+);
+
+if(!Array.isArray(history))history=[];
+
+}catch(error){
+history=[];
+}
+
 history.unshift({
 plan:plan,
 result:result,
 date:new Date().toISOString()
 });
+
 history=history.slice(0,30);
-localStorage.setItem("smartbiz-demo-history",JSON.stringify(history));
+
+localStorage.setItem(
+"smartbiz-demo-history",
+JSON.stringify(history)
+);
+
 }
 
 function simulatePayment(accepted){
+
 if(!selectedPlan)return;
+
 const now=new Date();
 const t=translations[language];
 
 if(!accepted){
+
 addHistory(selectedPlan,"DECLINED");
+
 closeModal();
+
 alert(t.refused);
+
 return;
+
 }
 
 const end=new Date(now);
+
 if(selectedPeriod==="monthly"){
+
+const day=end.getDate();
+
+end.setDate(1);
 end.setMonth(end.getMonth()+1);
+
+const lastDay=new Date(
+end.getFullYear(),
+end.getMonth()+1,
+0
+).getDate();
+
+end.setDate(Math.min(day,lastDay));
+
 }else{
+
 end.setFullYear(end.getFullYear()+1);
+
 }
 
 const record={
+
 plan:selectedPlan,
 period:selectedPeriod,
 price:prices[selectedPlan][selectedPeriod],
@@ -281,26 +434,48 @@ start:now.toISOString(),
 end:end.toISOString(),
 payment:"SIMULATION — aucun paiement réel",
 updated:now.toISOString()
+
 };
 
-localStorage.setItem("smartbiz-demo-subscription",JSON.stringify(record));
+localStorage.setItem(
+"smartbiz-demo-subscription",
+JSON.stringify(record)
+);
+
 addHistory(selectedPlan,"ACCEPTED");
+
 closeModal();
+
 alert(t.accepted);
+
 window.location.href="subscription.html";
+
 }
 
 function closeModal(){
+
 document.getElementById("testModal").style.display="none";
+
 }
 
-document.getElementById("billingPeriod").addEventListener("change",updatePrices);
+document.getElementById("billingPeriod").addEventListener(
+"change",
+updatePrices
+);
+
 document.getElementById("languageBtn").addEventListener("click",()=>{
+
 language=language==="fr"?"en":"fr";
+
 localStorage.setItem("smartbiz-language",language);
+
 renderLanguage();
+
 });
 
 renderLanguage();
-</script></body>
+
+</script>
+
+</body>
 </html>
